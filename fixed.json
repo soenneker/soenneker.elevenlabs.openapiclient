@@ -85744,7 +85744,8 @@
         "required": [
           "procedure_id",
           "name",
-          "content"
+          "content",
+          "type"
         ],
         "type": "object",
         "properties": {
@@ -85775,7 +85776,6 @@
           },
           "type": {
             "description": "Procedure type",
-            "default": "free_form",
             "$ref": "#/components/schemas/ProcedureType"
           },
           "trigger": {
@@ -85828,7 +85828,8 @@
         "required": [
           "procedure_id",
           "name",
-          "content"
+          "content",
+          "type"
         ],
         "type": "object",
         "properties": {
@@ -85851,7 +85852,6 @@
           },
           "type": {
             "description": "Procedure type",
-            "default": "free_form",
             "$ref": "#/components/schemas/ProcedureType"
           },
           "trigger": {
@@ -85884,6 +85884,7 @@
         "title": "ProcedureListItemResponseModel",
         "required": [
           "procedure_id",
+          "type",
           "has_draft"
         ],
         "type": "object",
@@ -85909,7 +85910,6 @@
           },
           "type": {
             "description": "Procedure type",
-            "default": "free_form",
             "$ref": "#/components/schemas/ProcedureType"
           },
           "trigger": {
@@ -85917,11 +85917,6 @@
             "type": "string",
             "description": "When the agent should use this procedure. Empty string means this is a sub-procedure that should only start when another procedure references it.",
             "default": ""
-          },
-          "has_draft": {
-            "title": "Has Draft",
-            "type": "boolean",
-            "description": "True when the procedure has unpublished draft changes on this branch (a newly created or edited procedure not yet published). When true, the name, type, and trigger reflect that draft."
           },
           "referenced_tool_ids": {
             "title": "Referenced Tool Ids",
@@ -85973,6 +85968,11 @@
           },
           "visibility": {
             "$ref": "#/components/schemas/ProcedureAtVersionResponseModelVisibility"
+          },
+          "has_draft": {
+            "title": "Has Draft",
+            "type": "boolean",
+            "description": "True when the procedure has unpublished draft changes on this branch (a newly created or edited procedure not yet published). When true, the name, type, and trigger reflect that draft."
           }
         },
         "example": {
@@ -85999,7 +85999,8 @@
       "ProcedureRefResponseModel": {
         "title": "ProcedureRefResponseModel",
         "required": [
-          "procedure_id"
+          "procedure_id",
+          "type"
         ],
         "type": "object",
         "properties": {
@@ -86024,7 +86025,6 @@
           },
           "type": {
             "description": "Procedure type",
-            "default": "free_form",
             "$ref": "#/components/schemas/ProcedureType"
           },
           "trigger": {

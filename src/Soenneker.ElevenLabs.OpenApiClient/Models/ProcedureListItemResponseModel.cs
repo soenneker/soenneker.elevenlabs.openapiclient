@@ -169,7 +169,6 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public ProcedureListItemResponseModel()
         {
             AdditionalData = new Dictionary<string, object>();
-            Type = global::Soenneker.ElevenLabs.OpenApiClient.Models.ProcedureType.FreeForm;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
