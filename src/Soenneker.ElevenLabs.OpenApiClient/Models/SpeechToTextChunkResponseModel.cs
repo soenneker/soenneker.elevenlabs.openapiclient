@@ -32,6 +32,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("language_code") is { } nullNodeLanguageCode && nullNodeLanguageCode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LanguageCode = null;
             if (parseNode.GetChildNode("language_probability") is null) { _explicitNullValueLanguageProbability = default!; _explicitNullProperties?.Remove("language_probability"); }
             else if (parseNode.GetChildNode("language_probability") is { } nullNodeLanguageProbability && nullNodeLanguageProbability.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LanguageProbability = null;
+            if (parseNode.GetChildNode("speaker_names") is null) { _explicitNullValueSpeakerNames = default!; _explicitNullProperties?.Remove("speaker_names"); }
+            else if (parseNode.GetChildNode("speaker_names") is { } nullNodeSpeakerNames && nullNodeSpeakerNames.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SpeakerNames = null;
             if (parseNode.GetChildNode("text") is null) { _explicitNullValueText = default!; _explicitNullProperties?.Remove("text"); }
             else if (parseNode.GetChildNode("text") is { } nullNodeText && nullNodeText.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Text = null;
             if (parseNode.GetChildNode("transcription_id") is null) { _explicitNullValueTranscriptionId = default!; _explicitNullProperties?.Remove("transcription_id"); }
@@ -91,6 +93,16 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>The confidence score of the language detection (0 to 1).</summary>
         public double? LanguageProbability { get => _explicitNullValueLanguageProbability; set { _explicitNullValueLanguageProbability = value; AdditionalData?.Remove("language_probability"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("language_probability"); else _explicitNullProperties?.Remove("language_probability"); } }
         private double? _explicitNullValueLanguageProbability = default!;
+        /// <summary>Names inferred for diarized speakers, keyed by speaker_id. Only set when infer_speaker_names is true. If several speakers get the same name, later ones get a &apos; (2)&apos;, &apos; (3)&apos;, ... suffix.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.SpeechToTextChunkResponseModelSpeakerNamesProperty? SpeakerNames { get => _explicitNullValueSpeakerNames; set { _explicitNullValueSpeakerNames = value; AdditionalData?.Remove("speaker_names"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("speaker_names"); else _explicitNullProperties?.Remove("speaker_names"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.SpeechToTextChunkResponseModelSpeakerNamesProperty? _explicitNullValueSpeakerNames = default!;
+#nullable restore
+#else
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.SpeechToTextChunkResponseModelSpeakerNamesProperty SpeakerNames { get => _explicitNullValueSpeakerNames; set { _explicitNullValueSpeakerNames = value; AdditionalData?.Remove("speaker_names"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("speaker_names"); else _explicitNullProperties?.Remove("speaker_names"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.SpeechToTextChunkResponseModelSpeakerNamesProperty _explicitNullValueSpeakerNames = default!;
+#endif
         /// <summary>The raw text of the transcription.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -144,7 +156,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
                 { "additional_formats", n => { AdditionalFormats = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.SpeechToTextChunkResponseModelAdditionalFormatsItem>(global::Soenneker.ElevenLabs.OpenApiClient.Models.SpeechToTextChunkResponseModelAdditionalFormatsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "audio_duration_secs", n => { AudioDurationSecs = n.GetDoubleValue(); } },
@@ -153,6 +165,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
                 { "entities", n => { Entities = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.DetectedEntity>(global::Soenneker.ElevenLabs.OpenApiClient.Models.DetectedEntity.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "language_code", n => { LanguageCode = n.GetStringValue(); } },
                 { "language_probability", n => { LanguageProbability = n.GetDoubleValue(); } },
+                { "speaker_names", n => { SpeakerNames = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.SpeechToTextChunkResponseModelSpeakerNamesProperty>(global::Soenneker.ElevenLabs.OpenApiClient.Models.SpeechToTextChunkResponseModelSpeakerNamesProperty.CreateFromDiscriminatorValue); } },
                 { "text", n => { Text = n.GetStringValue(); } },
                 { "transcription_id", n => { TranscriptionId = n.GetStringValue(); } },
                 { "words", n => { Words = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.SpeechToTextWordResponseModel>(global::Soenneker.ElevenLabs.OpenApiClient.Models.SpeechToTextWordResponseModel.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -172,6 +185,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.DetectedEntity>("entities", Entities);
             writer.WriteStringValue("language_code", LanguageCode);
             writer.WriteDoubleValue("language_probability", LanguageProbability);
+            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.SpeechToTextChunkResponseModelSpeakerNamesProperty>("speaker_names", SpeakerNames);
             writer.WriteStringValue("text", Text);
             writer.WriteStringValue("transcription_id", TranscriptionId);
             writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.SpeechToTextWordResponseModel>("words", Words);

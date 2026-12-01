@@ -30,7 +30,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Preferred US or Canadian area codes, e.g. `[&quot;415&quot;, &quot;628&quot;]`. Codes outside the business&apos;s country are ignored, and any number is given when none of these is available.</summary>
+        /// <summary>Preferred area codes, e.g. `[&quot;415&quot;, &quot;628&quot;]`. In the US and Canada, codes outside the business&apos;s country are ignored, and any number is given when none of these is available. For a local number in a country that requires paperwork, give the code as dialed in that country, e.g. `[&quot;020&quot;]` for London, and only a number in one of the first five of these areas is issued. Ignored where a local number has to be in the business address&apos;s own area, or where numbers have no area.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? AreaCodes { get => _explicitNullValueAreaCodes; set { _explicitNullValueAreaCodes = value; AdditionalData?.Remove("area_codes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("area_codes"); else _explicitNullProperties?.Remove("area_codes"); } }

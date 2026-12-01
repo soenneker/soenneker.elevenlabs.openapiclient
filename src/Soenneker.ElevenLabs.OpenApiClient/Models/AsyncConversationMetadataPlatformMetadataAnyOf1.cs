@@ -52,6 +52,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             return mappingValue switch
             {
                 "plain_integration" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.AsyncConversationMetadataPlatformMetadataAnyOf1OneOf1Variant(),
+                "slack_integration" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.AsyncConversationMetadataPlatformMetadataAnyOf1OneOf3Variant(),
                 "zendesk_integration" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.AsyncConversationMetadataPlatformMetadataAnyOf1OneOf2Variant(),
                 _ => new global::Soenneker.ElevenLabs.OpenApiClient.Models.AsyncConversationMetadataPlatformMetadataAnyOf1(),
             };

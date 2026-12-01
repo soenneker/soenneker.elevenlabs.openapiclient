@@ -157,7 +157,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.Branches
             /// <summary>Whether archived branches should be included</summary>
             [QueryParameter("include_archived")]
             public bool? IncludeArchived { get; set; }
-            /// <summary>Whether to compute how far each branch has diverged from main (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.</summary>
+            /// <summary>Whether to compute how far each branch has diverged from its base branch: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.</summary>
             [QueryParameter("include_commit_status")]
             public bool? IncludeCommitStatus { get; set; }
             /// <summary>How many results at most should be returned</summary>

@@ -138,7 +138,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             MergeWithDefaultIgnoreTerms = false;
             Mode = global::Soenneker.ElevenLabs.OpenApiClient.Models.TurnMode.Turn;
             NoisyEnvironmentDetection = false;
-            NoisyEnvironmentMessage = "Uhh ... sorry, I'm picking up some noise in the background. Could you move somewhere quieter?";
+            NoisyEnvironmentMessage = "Sorry, I am hearing other people around you. Could you move to a quiet place?";
             RetranscribeOnTurnTimeout = false;
             SilenceEndCallTimeout = -1;
             SpeculativeTurn = false;

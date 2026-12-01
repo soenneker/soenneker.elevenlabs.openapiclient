@@ -72,7 +72,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Convai.OutboundCampaigns.Campaig
             return await RequestAdapter.SendAsync<global::Soenneker.ElevenLabs.OpenApiClient.Models.CampaignLeadsResponse>(requestInfo, global::Soenneker.ElevenLabs.OpenApiClient.Models.CampaignLeadsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Add recipients to an outbound campaign that isn&apos;t stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
+        /// Add recipients to an outbound campaign that isn&apos;t a draft, stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.AddLeadsResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -118,7 +118,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Convai.OutboundCampaigns.Campaig
             return requestInfo;
         }
         /// <summary>
-        /// Add recipients to an outbound campaign that isn&apos;t stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
+        /// Add recipients to an outbound campaign that isn&apos;t a draft, stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -23,6 +23,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("agent_id") is { } nullNodeAgentId && nullNodeAgentId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgentId = null;
             if (parseNode.GetChildNode("auto_rebase") is null) { _explicitNullValueAutoRebase = default!; _explicitNullProperties?.Remove("auto_rebase"); }
             else if (parseNode.GetChildNode("auto_rebase") is { } nullNodeAutoRebase && nullNodeAutoRebase.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AutoRebase = null;
+            if (parseNode.GetChildNode("base_branch_id") is null) { _explicitNullValueBaseBranchId = default!; _explicitNullProperties?.Remove("base_branch_id"); }
+            else if (parseNode.GetChildNode("base_branch_id") is { } nullNodeBaseBranchId && nullNodeBaseBranchId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BaseBranchId = null;
             if (parseNode.GetChildNode("calls_7d") is null) { _explicitNullValueCalls7d = default!; _explicitNullProperties?.Remove("calls_7d"); }
             else if (parseNode.GetChildNode("calls_7d") is { } nullNodeCalls7d && nullNodeCalls7d.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Calls7d = null;
             if (parseNode.GetChildNode("commits_ahead") is null) { _explicitNullValueCommitsAhead = default!; _explicitNullProperties?.Remove("commits_ahead"); }
@@ -84,13 +86,23 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>The auto_rebase property</summary>
         public bool? AutoRebase { get => _explicitNullValueAutoRebase; set { _explicitNullValueAutoRebase = value; AdditionalData?.Remove("auto_rebase"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_rebase"); else _explicitNullProperties?.Remove("auto_rebase"); } }
         private bool? _explicitNullValueAutoRebase = default!;
+        /// <summary>ID of the branch `commits_ahead` and `commits_behind` compare against: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Null for main itself.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? BaseBranchId { get => _explicitNullValueBaseBranchId; set { _explicitNullValueBaseBranchId = value; AdditionalData?.Remove("base_branch_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("base_branch_id"); else _explicitNullProperties?.Remove("base_branch_id"); } }
+        private string? _explicitNullValueBaseBranchId = default!;
+#nullable restore
+#else
+        public string BaseBranchId { get => _explicitNullValueBaseBranchId; set { _explicitNullValueBaseBranchId = value; AdditionalData?.Remove("base_branch_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("base_branch_id"); else _explicitNullProperties?.Remove("base_branch_id"); } }
+        private string _explicitNullValueBaseBranchId = default!;
+#endif
         /// <summary>Number of calls in the last 7 days</summary>
         public int? Calls7d { get => _explicitNullValueCalls7d; set { _explicitNullValueCalls7d = value; AdditionalData?.Remove("calls_7d"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("calls_7d"); else _explicitNullProperties?.Remove("calls_7d"); } }
         private int? _explicitNullValueCalls7d = default!;
-        /// <summary>Number of commits on this branch not yet on main, relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).</summary>
+        /// <summary>Number of commits on this branch not yet on its base branch: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).</summary>
         public int? CommitsAhead { get => _explicitNullValueCommitsAhead; set { _explicitNullValueCommitsAhead = value; AdditionalData?.Remove("commits_ahead"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("commits_ahead"); else _explicitNullProperties?.Remove("commits_ahead"); } }
         private int? _explicitNullValueCommitsAhead = default!;
-        /// <summary>Number of commits on main not yet incorporated into this branch, relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).</summary>
+        /// <summary>Number of commits on its base branch not yet incorporated into this branch. The base branch is the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).</summary>
         public int? CommitsBehind { get => _explicitNullValueCommitsBehind; set { _explicitNullValueCommitsBehind = value; AdditionalData?.Remove("commits_behind"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("commits_behind"); else _explicitNullProperties?.Remove("commits_behind"); } }
         private int? _explicitNullValueCommitsBehind = default!;
         /// <summary>The created_at property</summary>
@@ -206,11 +218,12 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(20)
+            return new Dictionary<string, Action<IParseNode>>(21)
             {
                 { "access_info", n => { AccessInfo = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentBranchResponseAccessInfo>(global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentBranchResponseAccessInfo.CreateFromDiscriminatorValue); } },
                 { "agent_id", n => { AgentId = n.GetStringValue(); } },
                 { "auto_rebase", n => { AutoRebase = n.GetBoolValue(); } },
+                { "base_branch_id", n => { BaseBranchId = n.GetStringValue(); } },
                 { "calls_7d", n => { Calls7d = n.GetIntValue(); } },
                 { "commits_ahead", n => { CommitsAhead = n.GetIntValue(); } },
                 { "commits_behind", n => { CommitsBehind = n.GetIntValue(); } },
@@ -240,6 +253,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentBranchResponseAccessInfo>("access_info", AccessInfo);
             writer.WriteStringValue("agent_id", AgentId);
             writer.WriteBoolValue("auto_rebase", AutoRebase);
+            writer.WriteStringValue("base_branch_id", BaseBranchId);
             writer.WriteIntValue("calls_7d", Calls7d);
             writer.WriteIntValue("commits_ahead", CommitsAhead);
             writer.WriteIntValue("commits_behind", CommitsBehind);

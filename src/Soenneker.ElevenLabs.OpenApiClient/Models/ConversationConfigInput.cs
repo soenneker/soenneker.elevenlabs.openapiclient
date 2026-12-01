@@ -27,6 +27,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("file_input") is { } nullNodeFileInput && nullNodeFileInput.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FileInput = null;
             if (parseNode.GetChildNode("max_duration_seconds") is null) { _explicitNullValueMaxDurationSeconds = default!; _explicitNullProperties?.Remove("max_duration_seconds"); }
             else if (parseNode.GetChildNode("max_duration_seconds") is { } nullNodeMaxDurationSeconds && nullNodeMaxDurationSeconds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MaxDurationSeconds = null;
+            if (parseNode.GetChildNode("max_duration_warning_seconds") is null) { _explicitNullValueMaxDurationWarningSeconds = default!; _explicitNullProperties?.Remove("max_duration_warning_seconds"); }
+            else if (parseNode.GetChildNode("max_duration_warning_seconds") is { } nullNodeMaxDurationWarningSeconds && nullNodeMaxDurationWarningSeconds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MaxDurationWarningSeconds = null;
             if (parseNode.GetChildNode("monitoring_enabled") is null) { _explicitNullValueMonitoringEnabled = default!; _explicitNullProperties?.Remove("monitoring_enabled"); }
             else if (parseNode.GetChildNode("monitoring_enabled") is { } nullNodeMonitoringEnabled && nullNodeMonitoringEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MonitoringEnabled = null;
             if (parseNode.GetChildNode("monitoring_events") is null) { _explicitNullValueMonitoringEvents = default!; _explicitNullProperties?.Remove("monitoring_events"); }
@@ -82,6 +84,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>The maximum duration of a conversation in seconds</summary>
         public int? MaxDurationSeconds { get => _explicitNullValueMaxDurationSeconds; set { _explicitNullValueMaxDurationSeconds = value; AdditionalData?.Remove("max_duration_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_duration_seconds"); else _explicitNullProperties?.Remove("max_duration_seconds"); } }
         private int? _explicitNullValueMaxDurationSeconds = default!;
+        /// <summary>How many seconds before the maximum duration the agent tells the user the conversation is about to end. Must be less than max_duration_seconds. Null disables the warning.</summary>
+        public int? MaxDurationWarningSeconds { get => _explicitNullValueMaxDurationWarningSeconds; set { _explicitNullValueMaxDurationWarningSeconds = value; AdditionalData?.Remove("max_duration_warning_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_duration_warning_seconds"); else _explicitNullProperties?.Remove("max_duration_warning_seconds"); } }
+        private int? _explicitNullValueMaxDurationWarningSeconds = default!;
         /// <summary>Enable real-time monitoring of conversations via WebSocket</summary>
         public bool? MonitoringEnabled { get => _explicitNullValueMonitoringEnabled; set { _explicitNullValueMonitoringEnabled = value; AdditionalData?.Remove("monitoring_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("monitoring_enabled"); else _explicitNullProperties?.Remove("monitoring_enabled"); } }
         private bool? _explicitNullValueMonitoringEnabled = default!;
@@ -128,13 +133,14 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "background_sound", n => { BackgroundSound = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.BackgroundSoundConfig>(global::Soenneker.ElevenLabs.OpenApiClient.Models.BackgroundSoundConfig.CreateFromDiscriminatorValue); } },
                 { "client_events", n => { ClientEvents = n.GetCollectionOfEnumValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.ClientEvent>()?.AsList(); } },
                 { "dtmf_input_settings", n => { DtmfInputSettings = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationConfigInputDtmfInputSettings>(global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationConfigInputDtmfInputSettings.CreateFromDiscriminatorValue); } },
                 { "file_input", n => { FileInput = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.FileInputConfig>(global::Soenneker.ElevenLabs.OpenApiClient.Models.FileInputConfig.CreateFromDiscriminatorValue); } },
                 { "max_duration_seconds", n => { MaxDurationSeconds = n.GetIntValue(); } },
+                { "max_duration_warning_seconds", n => { MaxDurationWarningSeconds = n.GetIntValue(); } },
                 { "monitoring_enabled", n => { MonitoringEnabled = n.GetBoolValue(); } },
                 { "monitoring_events", n => { MonitoringEvents = n.GetCollectionOfEnumValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.ClientEvent>()?.AsList(); } },
                 { "source_attribution", n => { SourceAttribution = n.GetBoolValue(); } },
@@ -153,6 +159,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationConfigInputDtmfInputSettings>("dtmf_input_settings", DtmfInputSettings);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.FileInputConfig>("file_input", FileInput);
             writer.WriteIntValue("max_duration_seconds", MaxDurationSeconds);
+            writer.WriteIntValue("max_duration_warning_seconds", MaxDurationWarningSeconds);
             writer.WriteBoolValue("monitoring_enabled", MonitoringEnabled);
             writer.WriteCollectionOfEnumValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.ClientEvent>("monitoring_events", MonitoringEvents);
             writer.WriteBoolValue("source_attribution", SourceAttribution);

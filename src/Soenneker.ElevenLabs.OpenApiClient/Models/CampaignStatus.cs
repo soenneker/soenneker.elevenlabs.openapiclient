@@ -8,6 +8,10 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum CampaignStatus
     #pragma warning restore CS1591
     {
+        [EnumMember(Value = "draft")]
+        #pragma warning disable CS1591
+        Draft,
+        #pragma warning restore CS1591
         [EnumMember(Value = "active")]
         #pragma warning disable CS1591
         Active,
