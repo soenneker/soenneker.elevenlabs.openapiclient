@@ -12624,6 +12624,79 @@
         "x-fern-sdk-method-name": "search"
       }
     },
+    "/v1/workspace/groups/{groupId}/usage-limit": {
+      "put": {
+        "tags": [
+          "workspace"
+        ],
+        "summary": "Update Billing Group Usage Limit",
+        "description": "Sets the monthly credit usage limit of a billing group, or removes it with \u0060unlimited\u0060. Requires admin access.",
+        "operationId": "UpdateWorkspaceGroupUsageLimit",
+        "parameters": [
+          {
+            "name": "groupId",
+            "in": "path",
+            "description": "The ID of the target group.",
+            "required": true,
+            "schema": {
+              "title": "Group Id",
+              "type": "string",
+              "description": "The ID of the target group."
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
+            "schema": {
+              "title": "Xi-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateWorkspaceGroupUsageLimitRequestModel"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateWorkspaceGroupUsageLimitResponseModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "workspace",
+          "groups"
+        ],
+        "x-fern-sdk-method-name": "update_usage_limit"
+      }
+    },
     "/v1/workspace/groups/{groupId}/members/remove": {
       "post": {
         "tags": [
@@ -13071,12 +13144,73 @@
       }
     },
     "/v1/workspace/members/{userId}/usage-limit": {
+      "get": {
+        "tags": [
+          "workspace"
+        ],
+        "summary": "Get Member Usage Limit",
+        "description": "Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the \u0060usage_limits_manage\u0060 workspace permission.",
+        "operationId": "GetWorkspaceMemberUsageLimit",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "description": "User ID of the target user.",
+            "required": true,
+            "schema": {
+              "title": "User Id",
+              "type": "string",
+              "description": "User ID of the target user."
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
+            "schema": {
+              "title": "Xi-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetMemberUsageLimitResponseModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "workspace",
+          "members"
+        ],
+        "x-fern-sdk-method-name": "get_usage_limit"
+      },
       "put": {
         "tags": [
           "workspace"
         ],
         "summary": "Update Member Usage Limit",
-        "description": "Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.",
+        "description": "Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the \u0060usage_limits_manage\u0060 workspace permission.",
         "operationId": "UpdateWorkspaceMemberUsageLimit",
         "parameters": [
           {
@@ -67372,6 +67506,12 @@
           "react_sdk",
           "js_sdk",
           "python_sdk",
+          "dotnet_sdk",
+          "go_sdk",
+          "java_sdk",
+          "php_sdk",
+          "ruby_sdk",
+          "rust_sdk",
           "widget",
           "sip_trunk",
           "twilio",
@@ -67430,6 +67570,30 @@
             {
               "value": "python_sdk",
               "name": "PythonSdk"
+            },
+            {
+              "value": "dotnet_sdk",
+              "name": "DotnetSdk"
+            },
+            {
+              "value": "go_sdk",
+              "name": "GoSdk"
+            },
+            {
+              "value": "java_sdk",
+              "name": "JavaSdk"
+            },
+            {
+              "value": "php_sdk",
+              "name": "PhpSdk"
+            },
+            {
+              "value": "ruby_sdk",
+              "name": "RubySdk"
+            },
+            {
+              "value": "rust_sdk",
+              "name": "RustSdk"
             },
             {
               "value": "widget",
@@ -70066,6 +70230,12 @@
           },
           "trigger_action": {
             "$ref": "#/components/schemas/CustomGuardrailConfigTriggerAction"
+          },
+          "include_rationale": {
+            "title": "Include Rationale",
+            "type": "boolean",
+            "description": "Have the LLM write a rationale before each decision. This improves accuracy and records why the guardrail triggered, but adds latency and token cost. Disabling is recommended only for simple rules or models with adaptive reasoning.",
+            "default": true
           },
           "evaluate_full_response_only": {
             "title": "Evaluate Full Response Only",
@@ -75936,6 +76106,23 @@
             "title": "Count",
             "type": "integer",
             "description": "The number of active ongoing conversations."
+          }
+        }
+      },
+      "GetMemberUsageLimitResponseModel": {
+        "title": "GetMemberUsageLimitResponseModel",
+        "required": [
+          "usage_limit"
+        ],
+        "type": "object",
+        "properties": {
+          "usage_limit": {
+            "title": "Usage Limit",
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Monthly credit usage limit of the member or service account. Null when no limit is set."
           }
         }
       },
@@ -88422,6 +88609,12 @@
             "description": "The workspace pays for its own subscription, so its tier can\u0027t be assigned or changed here.",
             "default": false
           },
+          "can_delete": {
+            "title": "Can Delete",
+            "type": "boolean",
+            "description": "Whether this workspace can be soft-deleted. Standard billing requires it to have no paid plan or ongoing Stripe subscription.",
+            "default": false
+          },
           "has_payment_issue": {
             "title": "Has Payment Issue",
             "type": "boolean",
@@ -93940,6 +94133,12 @@
             "title": "Charge Customer",
             "type": "boolean",
             "description": "The workspace pays for its own subscription, so its tier can\u0027t be assigned or changed here.",
+            "default": false
+          },
+          "can_delete": {
+            "title": "Can Delete",
+            "type": "boolean",
+            "description": "Whether this workspace can be soft-deleted. Standard billing requires it to have no paid plan or ongoing Stripe subscription.",
             "default": false
           },
           "has_payment_issue": {
@@ -102612,6 +102811,35 @@
           }
         }
       },
+      "UpdateWorkspaceGroupUsageLimitRequestModel": {
+        "title": "UpdateWorkspaceGroupUsageLimitRequestModel",
+        "required": [
+          "usage_limit"
+        ],
+        "type": "object",
+        "properties": {
+          "usage_limit": {
+            "$ref": "#/components/schemas/UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit"
+          }
+        }
+      },
+      "UpdateWorkspaceGroupUsageLimitResponseModel": {
+        "title": "UpdateWorkspaceGroupUsageLimitResponseModel",
+        "required": [
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "title": "Status",
+            "type": "string",
+            "description": "The status of the workspace group usage limit update request. If the request was successful, the status will be \u0027ok\u0027. Otherwise an error message with status 500 will be returned."
+          }
+        },
+        "example": {
+          "status": "ok"
+        }
+      },
       "UpdateWorkspaceMemberResponseModel": {
         "title": "UpdateWorkspaceMemberResponseModel",
         "required": [
@@ -108589,6 +108817,7 @@
           "terms_of_service_accept",
           "audit_log_read",
           "conversation_privacy_manage",
+          "usage_limits_manage",
           "all_resources_access",
           "copy_resources_cross_workspace",
           "voice_design"
@@ -108749,6 +108978,10 @@
             {
               "value": "conversation_privacy_manage",
               "name": "ConversationPrivacyManage"
+            },
+            {
+              "value": "usage_limits_manage",
+              "name": "UsageLimitsManage"
             },
             {
               "value": "all_resources_access",
@@ -134425,6 +134658,19 @@
           }
         ]
       },
+      "UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit": {
+        "title": "Usage Limit",
+        "anyOf": [
+          {
+            "minimum": 0.0,
+            "type": "integer"
+          },
+          {
+            "$ref": "#/components/schemas/UpdateWorkspaceGroupUsageLimitRequestModelUsageLimitAnyOf2"
+          }
+        ],
+        "description": "Monthly credit usage limit shared by the billing group. Use \u0060unlimited\u0060 to remove the limit."
+      },
       "UserDataCollectionAnalysisItemInputLlm": {
         "anyOf": [
           {
@@ -157183,6 +157429,23 @@
           ]
         }
       },
+      "UpdateWorkspaceGroupUsageLimitRequestModelUsageLimitAnyOf2": {
+        "enum": [
+          "unlimited"
+        ],
+        "type": "string",
+        "x-client-original-const": "unlimited",
+        "x-ms-enum": {
+          "name": "UpdateWorkspaceGroupUsageLimitRequestModelUsageLimitAnyOf2",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "unlimited",
+              "name": "Unlimited"
+            }
+          ]
+        }
+      },
       "WorkspaceGroupResponseModelGroupUsageLimitAnyOf2": {
         "enum": [
           "unlimited"
@@ -167591,7 +167854,7 @@
                 "items": {
                   "$ref": "#/components/schemas/TemplateOutput"
                 },
-                "description": "The first elements of the list, in order, each following the shape of the schema\u0027s \u0060items\u0060. Present only when \u0060status\u0060 is \u0060completed\u0060. When \u0060has_more\u0060 is true this is not the whole list. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client."
+                "description": "The first elements of the list, in order, each following the shape of the schema\u0027s \u0060items\u0060. Present once the list exists, possibly before \u0060status\u0060 is \u0060completed\u0060; its length and element ids never change after. When \u0060has_more\u0060 is true this is not the whole list. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client."
               },
               "next_cursor": {
                 "title": "Next Cursor",
@@ -167599,7 +167862,7 @@
                   "null",
                   "string"
                 ],
-                "description": "Pass as \u0060cursor\u0060 to a later endpoint to fetch the elements after \u0060content\u0060. \u0060null\u0060 when \u0060content\u0060 holds the whole list, or before the output completes. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client."
+                "description": "Pass as \u0060cursor\u0060 to a later endpoint to fetch the elements after \u0060content\u0060. \u0060null\u0060 when \u0060content\u0060 holds the whole list, or before the list exists. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client."
               },
               "has_more": {
                 "title": "Has More",
@@ -167608,7 +167871,7 @@
                 "readOnly": true
               }
             },
-            "description": "An \u0060array\u0060 output, delivered as \u0060content\u0060 once completed: one output per\nelement, each an output in its own right with its own \u0060status\u0060. A list can\nbe arbitrarily long, so \u0060content\u0060 is its first page; when \u0060has_more\u0060 is\ntrue, \u0060next_cursor\u0060 leads to the rest."
+            "description": "An \u0060array\u0060 output, delivered as \u0060content\u0060 once the list exists: one output\nper element, each an output in its own right with its own \u0060status\u0060, and\nthe array\u0027s \u0060status\u0060 the roll-up of theirs. A list can\nbe arbitrarily long, so \u0060content\u0060 is its first page; when \u0060has_more\u0060 is\ntrue, \u0060next_cursor\u0060 leads to the rest."
           }
         ]
       },
@@ -214282,7 +214545,7 @@
           "items": {
             "$ref": "#/components/schemas/TemplateOutput"
           },
-          "description": "The first elements of the list, in order, each following the shape of the schema\u0027s \u0060items\u0060. Present only when \u0060status\u0060 is \u0060completed\u0060. When \u0060has_more\u0060 is true this is not the whole list. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client."
+          "description": "The first elements of the list, in order, each following the shape of the schema\u0027s \u0060items\u0060. Present once the list exists, possibly before \u0060status\u0060 is \u0060completed\u0060; its length and element ids never change after. When \u0060has_more\u0060 is true this is not the whole list. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client."
         },
         "next_cursor": {
           "title": "Next Cursor",
@@ -214290,7 +214553,7 @@
             "null",
             "string"
           ],
-          "description": "Pass as \u0060cursor\u0060 to a later endpoint to fetch the elements after \u0060content\u0060. \u0060null\u0060 when \u0060content\u0060 holds the whole list, or before the output completes. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client."
+          "description": "Pass as \u0060cursor\u0060 to a later endpoint to fetch the elements after \u0060content\u0060. \u0060null\u0060 when \u0060content\u0060 holds the whole list, or before the list exists. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client."
         },
         "has_more": {
           "title": "Has More",
@@ -214299,7 +214562,7 @@
           "readOnly": true
         }
       },
-      "description": "An \u0060array\u0060 output, delivered as \u0060content\u0060 once completed: one output per\nelement, each an output in its own right with its own \u0060status\u0060. A list can\nbe arbitrarily long, so \u0060content\u0060 is its first page; when \u0060has_more\u0060 is\ntrue, \u0060next_cursor\u0060 leads to the rest."
+      "description": "An \u0060array\u0060 output, delivered as \u0060content\u0060 once the list exists: one output\nper element, each an output in its own right with its own \u0060status\u0060, and\nthe array\u0027s \u0060status\u0060 the roll-up of theirs. A list can\nbe arbitrarily long, so \u0060content\u0060 is its first page; when \u0060has_more\u0060 is\ntrue, \u0060next_cursor\u0060 leads to the rest."
     },
     "TemplateAudioOutput": {
       "title": "TemplateAudioOutput",

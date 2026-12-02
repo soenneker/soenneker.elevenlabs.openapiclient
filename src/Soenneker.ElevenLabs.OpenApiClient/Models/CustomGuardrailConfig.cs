@@ -26,6 +26,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("history_include_tool_calls") is { } nullNodeHistoryIncludeToolCalls && nullNodeHistoryIncludeToolCalls.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HistoryIncludeToolCalls = null;
             if (parseNode.GetChildNode("history_message_count") is null) { _explicitNullValueHistoryMessageCount = default!; _explicitNullProperties?.Remove("history_message_count"); }
             else if (parseNode.GetChildNode("history_message_count") is { } nullNodeHistoryMessageCount && nullNodeHistoryMessageCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HistoryMessageCount = null;
+            if (parseNode.GetChildNode("include_rationale") is null) { _explicitNullValueIncludeRationale = default!; _explicitNullProperties?.Remove("include_rationale"); }
+            else if (parseNode.GetChildNode("include_rationale") is { } nullNodeIncludeRationale && nullNodeIncludeRationale.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeRationale = null;
             if (parseNode.GetChildNode("is_enabled") is null) { _explicitNullValueIsEnabled = default!; _explicitNullProperties?.Remove("is_enabled"); }
             else if (parseNode.GetChildNode("is_enabled") is { } nullNodeIsEnabled && nullNodeIsEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsEnabled = null;
             if (parseNode.GetChildNode("model") is null) { _explicitNullValueModel = default!; _explicitNullProperties?.Remove("model"); }
@@ -54,6 +56,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>How much recent history the guardrail sees before the reply it evaluates, counted in user messages (the agent replies between them are included too). The guardrail always gets a single &lt;conversation_history&gt; transcript ending in the evaluated reply, marked &apos;AGENT [current reply]:&apos;. 0 (default) adds no prior history (just that line); 1 adds the latest user message onward.</summary>
         public int? HistoryMessageCount { get => _explicitNullValueHistoryMessageCount; set { _explicitNullValueHistoryMessageCount = value; AdditionalData?.Remove("history_message_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("history_message_count"); else _explicitNullProperties?.Remove("history_message_count"); } }
         private int? _explicitNullValueHistoryMessageCount = default!;
+        /// <summary>Have the LLM write a rationale before each decision. This improves accuracy and records why the guardrail triggered, but adds latency and token cost. Disabling is recommended only for simple rules or models with adaptive reasoning.</summary>
+        public bool? IncludeRationale { get => _explicitNullValueIncludeRationale; set { _explicitNullValueIncludeRationale = value; AdditionalData?.Remove("include_rationale"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_rationale"); else _explicitNullProperties?.Remove("include_rationale"); } }
+        private bool? _explicitNullValueIncludeRationale = default!;
         /// <summary>The is_enabled property</summary>
         public bool? IsEnabled { get => _explicitNullValueIsEnabled; set { _explicitNullValueIsEnabled = value; AdditionalData?.Remove("is_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_enabled"); else _explicitNullProperties?.Remove("is_enabled"); } }
         private bool? _explicitNullValueIsEnabled = default!;
@@ -103,6 +108,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             ExecutionMode = global::Soenneker.ElevenLabs.OpenApiClient.Models.GuardrailExecutionMode.Streaming;
             HistoryIncludeToolCalls = false;
             HistoryMessageCount = 0;
+            IncludeRationale = true;
             IsEnabled = false;
         }
         /// <summary>
@@ -121,12 +127,13 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
                 { "evaluate_full_response_only", n => { EvaluateFullResponseOnly = n.GetBoolValue(); } },
                 { "execution_mode", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.GuardrailExecutionMode>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueExecutionMode = default; _explicitNullProperties?.Remove("execution_mode"); AdditionalData["execution_mode"] = unknown; } else { ExecutionMode = parsed; AdditionalData.Remove("execution_mode"); } } },
                 { "history_include_tool_calls", n => { HistoryIncludeToolCalls = n.GetBoolValue(); } },
                 { "history_message_count", n => { HistoryMessageCount = n.GetIntValue(); } },
+                { "include_rationale", n => { IncludeRationale = n.GetBoolValue(); } },
                 { "is_enabled", n => { IsEnabled = n.GetBoolValue(); } },
                 { "model", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.CustomGuardrailConfigModel>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueModel = default; _explicitNullProperties?.Remove("model"); AdditionalData["model"] = unknown; } else { Model = parsed; AdditionalData.Remove("model"); } } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -146,6 +153,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.GuardrailExecutionMode>("execution_mode", ExecutionMode);
             writer.WriteBoolValue("history_include_tool_calls", HistoryIncludeToolCalls);
             writer.WriteIntValue("history_message_count", HistoryMessageCount);
+            writer.WriteBoolValue("include_rationale", IncludeRationale);
             writer.WriteBoolValue("is_enabled", IsEnabled);
             writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.CustomGuardrailConfigModel>("model", Model);
             writer.WriteStringValue("name", Name);

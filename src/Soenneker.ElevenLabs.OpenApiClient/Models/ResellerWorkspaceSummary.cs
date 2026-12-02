@@ -23,6 +23,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("business_name") is { } nullNodeBusinessName && nullNodeBusinessName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BusinessName = null;
             if (parseNode.GetChildNode("calls_last_30_days") is null) { _explicitNullValueCallsLast30Days = default!; _explicitNullProperties?.Remove("calls_last_30_days"); }
             else if (parseNode.GetChildNode("calls_last_30_days") is { } nullNodeCallsLast30Days && nullNodeCallsLast30Days.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CallsLast30Days = null;
+            if (parseNode.GetChildNode("can_delete") is null) { _explicitNullValueCanDelete = default!; _explicitNullProperties?.Remove("can_delete"); }
+            else if (parseNode.GetChildNode("can_delete") is { } nullNodeCanDelete && nullNodeCanDelete.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CanDelete = null;
             if (parseNode.GetChildNode("charge_customer") is null) { _explicitNullValueChargeCustomer = default!; _explicitNullProperties?.Remove("charge_customer"); }
             else if (parseNode.GetChildNode("charge_customer") is { } nullNodeChargeCustomer && nullNodeChargeCustomer.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ChargeCustomer = null;
             if (parseNode.GetChildNode("created_at_unix") is null) { _explicitNullValueCreatedAtUnix = default!; _explicitNullProperties?.Remove("created_at_unix"); }
@@ -68,6 +70,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>The calls_last_30_days property</summary>
         public int? CallsLast30Days { get => _explicitNullValueCallsLast30Days; set { _explicitNullValueCallsLast30Days = value; AdditionalData?.Remove("calls_last_30_days"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("calls_last_30_days"); else _explicitNullProperties?.Remove("calls_last_30_days"); } }
         private int? _explicitNullValueCallsLast30Days = default!;
+        /// <summary>Whether this workspace can be soft-deleted. Standard billing requires it to have no paid plan or ongoing Stripe subscription.</summary>
+        public bool? CanDelete { get => _explicitNullValueCanDelete; set { _explicitNullValueCanDelete = value; AdditionalData?.Remove("can_delete"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("can_delete"); else _explicitNullProperties?.Remove("can_delete"); } }
+        private bool? _explicitNullValueCanDelete = default!;
         /// <summary>The workspace pays for its own subscription, so its tier can&apos;t be assigned or changed here.</summary>
         public bool? ChargeCustomer { get => _explicitNullValueChargeCustomer; set { _explicitNullValueChargeCustomer = value; AdditionalData?.Remove("charge_customer"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("charge_customer"); else _explicitNullProperties?.Remove("charge_customer"); } }
         private bool? _explicitNullValueChargeCustomer = default!;
@@ -129,6 +134,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public ResellerWorkspaceSummary()
         {
             AdditionalData = new Dictionary<string, object>();
+            CanDelete = false;
             ChargeCustomer = false;
             HasPaymentIssue = false;
         }
@@ -148,11 +154,12 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(12)
+            return new Dictionary<string, Action<IParseNode>>(13)
             {
                 { "billing_tier", n => { BillingTier = n.GetStringValue(); } },
                 { "business_name", n => { BusinessName = n.GetStringValue(); } },
                 { "calls_last_30_days", n => { CallsLast30Days = n.GetIntValue(); } },
+                { "can_delete", n => { CanDelete = n.GetBoolValue(); } },
                 { "charge_customer", n => { ChargeCustomer = n.GetBoolValue(); } },
                 { "created_at_unix", n => { CreatedAtUnix = n.GetIntValue(); } },
                 { "has_payment_issue", n => { HasPaymentIssue = n.GetBoolValue(); } },
@@ -174,6 +181,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             writer.WriteStringValue("billing_tier", BillingTier);
             writer.WriteStringValue("business_name", BusinessName);
             writer.WriteIntValue("calls_last_30_days", CallsLast30Days);
+            writer.WriteBoolValue("can_delete", CanDelete);
             writer.WriteBoolValue("charge_customer", ChargeCustomer);
             writer.WriteIntValue("created_at_unix", CreatedAtUnix);
             writer.WriteBoolValue("has_payment_issue", HasPaymentIssue);

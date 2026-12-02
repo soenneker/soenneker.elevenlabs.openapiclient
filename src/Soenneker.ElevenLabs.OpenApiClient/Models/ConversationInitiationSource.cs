@@ -35,6 +35,30 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         #pragma warning disable CS1591
         PythonSdk,
         #pragma warning restore CS1591
+        [EnumMember(Value = "dotnet_sdk")]
+        #pragma warning disable CS1591
+        DotnetSdk,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "go_sdk")]
+        #pragma warning disable CS1591
+        GoSdk,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "java_sdk")]
+        #pragma warning disable CS1591
+        JavaSdk,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "php_sdk")]
+        #pragma warning disable CS1591
+        PhpSdk,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "ruby_sdk")]
+        #pragma warning disable CS1591
+        RubySdk,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "rust_sdk")]
+        #pragma warning disable CS1591
+        RustSdk,
+        #pragma warning restore CS1591
         [EnumMember(Value = "widget")]
         #pragma warning disable CS1591
         Widget,
