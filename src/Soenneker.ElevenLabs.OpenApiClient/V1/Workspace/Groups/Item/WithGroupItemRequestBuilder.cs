@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Workspace.Groups.Item.Members;
+using Soenneker.ElevenLabs.OpenApiClient.V1.Workspace.Groups.Item.UsageLimit;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -19,6 +20,11 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Workspace.Groups.Item
         public global::Soenneker.ElevenLabs.OpenApiClient.V1.Workspace.Groups.Item.Members.MembersRequestBuilder Members
         {
             get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Workspace.Groups.Item.Members.MembersRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The usageLimit property</summary>
+        public global::Soenneker.ElevenLabs.OpenApiClient.V1.Workspace.Groups.Item.UsageLimit.UsageLimitRequestBuilder UsageLimit
+        {
+            get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Workspace.Groups.Item.UsageLimit.UsageLimitRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.V1.Workspace.Groups.Item.WithGroupItemRequestBuilder"/> and sets the default values.

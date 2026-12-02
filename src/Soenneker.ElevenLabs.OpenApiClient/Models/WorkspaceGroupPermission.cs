@@ -160,6 +160,10 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         #pragma warning disable CS1591
         ConversationPrivacyManage,
         #pragma warning restore CS1591
+        [EnumMember(Value = "usage_limits_manage")]
+        #pragma warning disable CS1591
+        UsageLimitsManage,
+        #pragma warning restore CS1591
         [EnumMember(Value = "all_resources_access")]
         #pragma warning disable CS1591
         AllResourcesAccess,
