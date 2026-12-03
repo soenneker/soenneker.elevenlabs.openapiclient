@@ -62,6 +62,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
                 "gpt-image-2" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ImageGenerationRequestGptImage2Request(),
                 "gpt-image-2.5-flare" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ImageGenerationRequestGptImage25FlareRequest(),
                 "gpt-image-2.5-sunburst" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ImageGenerationRequestGptImage25SunburstRequest(),
+                "gpt-image-2.6-flare" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ImageGenerationRequestGptImage26FlareRequest(),
+                "gpt-image-2.6-sunburst" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ImageGenerationRequestGptImage26SunburstRequest(),
                 _ => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ImageGenerationRequest(),
             };
         }

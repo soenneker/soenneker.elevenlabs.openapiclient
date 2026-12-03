@@ -21,6 +21,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("agent_id") is { } nullNodeAgentId && nullNodeAgentId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgentId = null;
             if (parseNode.GetChildNode("agent_phone_number_id") is null) { _explicitNullValueAgentPhoneNumberId = default!; _explicitNullProperties?.Remove("agent_phone_number_id"); }
             else if (parseNode.GetChildNode("agent_phone_number_id") is { } nullNodeAgentPhoneNumberId && nullNodeAgentPhoneNumberId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgentPhoneNumberId = null;
+            if (parseNode.GetChildNode("async") is null) { _explicitNullValueAsync = default!; _explicitNullProperties?.Remove("async"); }
+            else if (parseNode.GetChildNode("async") is { } nullNodeAsync && nullNodeAsync.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Async = null;
             if (parseNode.GetChildNode("conversation_initiation_client_data") is null) { _explicitNullValueConversationInitiationClientData = default!; _explicitNullProperties?.Remove("conversation_initiation_client_data"); }
             else if (parseNode.GetChildNode("conversation_initiation_client_data") is { } nullNodeConversationInitiationClientData && nullNodeConversationInitiationClientData.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConversationInitiationClientData = null;
             if (parseNode.GetChildNode("telephony_call_config") is null) { _explicitNullValueTelephonyCallConfig = default!; _explicitNullProperties?.Remove("telephony_call_config"); }
@@ -51,6 +53,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public string AgentPhoneNumberId { get => _explicitNullValueAgentPhoneNumberId; set { _explicitNullValueAgentPhoneNumberId = value; AdditionalData?.Remove("agent_phone_number_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_phone_number_id"); else _explicitNullProperties?.Remove("agent_phone_number_id"); } }
         private string _explicitNullValueAgentPhoneNumberId = default!;
 #endif
+        /// <summary>Return as soon as the call is dispatched, without waiting for it to be answered. The response then carries the `conversation_id` and `sip_call_id`; busy, no-answer and errors are reported on the conversation and through the `call_initiation_failure` webhook.</summary>
+        public bool? Async { get => _explicitNullValueAsync; set { _explicitNullValueAsync = value; AdditionalData?.Remove("async"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("async"); else _explicitNullProperties?.Remove("async"); } }
+        private bool? _explicitNullValueAsync = default!;
         /// <summary>The conversation_initiation_client_data property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -87,6 +92,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public BodyHandleAnOutboundCallViaSipTrunkV1ConvaiSipTrunkOutboundCallPost()
         {
             AdditionalData = new Dictionary<string, object>();
+            Async = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -104,10 +110,11 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "agent_id", n => { AgentId = n.GetStringValue(); } },
                 { "agent_phone_number_id", n => { AgentPhoneNumberId = n.GetStringValue(); } },
+                { "async", n => { Async = n.GetBoolValue(); } },
                 { "conversation_initiation_client_data", n => { ConversationInitiationClientData = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.BodyHandleAnOutboundCallViaExotelV1ConvaiExotelOutboundCallPostConversationInitiationClientData>(global::Soenneker.ElevenLabs.OpenApiClient.Models.BodyHandleAnOutboundCallViaExotelV1ConvaiExotelOutboundCallPostConversationInitiationClientData.CreateFromDiscriminatorValue); } },
                 { "telephony_call_config", n => { TelephonyCallConfig = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.TelephonyCallConfigInput>(global::Soenneker.ElevenLabs.OpenApiClient.Models.TelephonyCallConfigInput.CreateFromDiscriminatorValue); } },
                 { "to_number", n => { ToNumber = n.GetStringValue(); } },
@@ -122,6 +129,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("agent_id", AgentId);
             writer.WriteStringValue("agent_phone_number_id", AgentPhoneNumberId);
+            writer.WriteBoolValue("async", Async);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.BodyHandleAnOutboundCallViaExotelV1ConvaiExotelOutboundCallPostConversationInitiationClientData>("conversation_initiation_client_data", ConversationInitiationClientData);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.TelephonyCallConfigInput>("telephony_call_config", TelephonyCallConfig);
             writer.WriteStringValue("to_number", ToNumber);

@@ -8280,6 +8280,15 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DubbingTargetTranscriptRegenerateRequest"
+              }
+            }
+          }
+        },
         "responses": {
           "202": {
             "description": "Successful Response",
@@ -10734,7 +10743,7 @@
     "/v1/usage/character-stats": {
       "get": {
         "summary": "Get Characters Usage Metrics (Deprecated)",
-        "description": "(Deprecated) This endpoint is deprecated. Use /v1/workspace/analytics/query/usage-by-product-over-time instead, which exposes the bucket size as \u0060interval_seconds\u0060 (an integer in seconds) rather than \u0060aggregation_interval\u0060. Returns the usage metrics for the current user or the entire workspace they are part of. The response provides a time axis based on the specified aggregation interval (default: day), with usage values for each interval along that axis. Usage is broken down by the selected breakdown type. For example, breakdown type \u0022voice\u0022 will return the usage of each voice for each interval along the time axis.",
+        "description": "(Deprecated) This endpoint is deprecated. For self-serve workspaces, use /v1/workspace/analytics/query/usage-by-product-over-time instead, which exposes the bucket size as \u0060interval_seconds\u0060 (an integer in seconds) rather than \u0060aggregation_interval\u0060. For enterprise workspaces, use v1/workspace/analytics/usage. Returns the usage metrics for the current user or the entire workspace they are part of. The response provides a time axis based on the specified aggregation interval (default: day), with usage values for each interval along that axis. Usage is broken down by the selected breakdown type. For example, breakdown type \u0022voice\u0022 will return the usage of each voice for each interval along the time axis.",
         "operationId": "UsageCharacters",
         "parameters": [
           {
@@ -21098,6 +21107,19 @@
                 "string"
               ],
               "description": "Only issues for this agent."
+            }
+          },
+          {
+            "name": "conversation_id",
+            "in": "query",
+            "description": "Filter agent issues by conversation id.",
+            "schema": {
+              "title": "Conversation Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Filter agent issues by conversation id."
             }
           },
           {
@@ -50951,6 +50973,23 @@
           }
         }
       },
+      "AgentResponseMetadataClientEventData": {
+        "title": "AgentResponseMetadataClientEventData",
+        "required": [
+          "metadata",
+          "event_id"
+        ],
+        "type": "object",
+        "properties": {
+          "metadata": {
+            "$ref": "#/components/schemas/AgentResponseMetadataClientEventDataMetadataProperty"
+          },
+          "event_id": {
+            "title": "Event Id",
+            "type": "integer"
+          }
+        }
+      },
       "AgentResponseType": {
         "title": "AgentResponseType",
         "enum": [
@@ -51340,6 +51379,65 @@
           "is_called": {
             "title": "Is Called",
             "type": "boolean"
+          },
+          "status": {
+            "description": "Tool call status derived from execution flags.",
+            "readOnly": true,
+            "$ref": "#/components/schemas/AgentToolResponseStatus"
+          }
+        }
+      },
+      "AgentToolResponseFullPayloadClientEventData": {
+        "title": "AgentToolResponseFullPayloadClientEventData",
+        "required": [
+          "tool_name",
+          "tool_call_id",
+          "tool_type",
+          "is_error",
+          "event_id",
+          "is_called",
+          "full_tool_result",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "tool_name": {
+            "title": "Tool Name",
+            "type": "string"
+          },
+          "tool_call_id": {
+            "title": "Tool Call Id",
+            "type": "string"
+          },
+          "tool_type": {
+            "title": "Tool Type",
+            "type": "string"
+          },
+          "is_error": {
+            "title": "Is Error",
+            "type": "boolean"
+          },
+          "is_blocked": {
+            "title": "Is Blocked",
+            "type": "boolean",
+            "default": false
+          },
+          "event_id": {
+            "title": "Event Id",
+            "type": "integer"
+          },
+          "is_called": {
+            "title": "Is Called",
+            "type": "boolean"
+          },
+          "full_tool_result": {
+            "title": "Full Tool Result",
+            "type": "string"
+          },
+          "truncated": {
+            "title": "Truncated",
+            "type": "boolean",
+            "default": false
           },
           "status": {
             "description": "Tool call status derived from execution flags.",
@@ -58426,6 +58524,12 @@
           },
           "telephony_call_config": {
             "$ref": "#/components/schemas/TelephonyCallConfigInput"
+          },
+          "async": {
+            "title": "Async",
+            "type": "boolean",
+            "description": "Return as soon as the call is dispatched, without waiting for it to be answered. The response then carries the \u0060conversation_id\u0060 and \u0060sip_call_id\u0060; busy, no-answer and errors are reported on the conversation and through the \u0060call_initiation_failure\u0060 webhook.",
+            "default": false
           }
         }
       },
@@ -65023,6 +65127,37 @@
           },
           "threshold": {
             "$ref": "#/components/schemas/ContentThresholdGuardrailThreshold"
+          }
+        }
+      },
+      "ContextUsageClientEventData": {
+        "title": "ContextUsageClientEventData",
+        "required": [
+          "event_id",
+          "model",
+          "context_tokens",
+          "context_limit_tokens"
+        ],
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "title": "Event Id",
+            "type": "integer"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string",
+            "description": "Identifier of the LLM whose context window is reported."
+          },
+          "context_tokens": {
+            "title": "Context Tokens",
+            "type": "integer",
+            "description": "Prompt size of the turn\u0027s last LLM generation in provider tokens (uncached input plus cache reads and writes)."
+          },
+          "context_limit_tokens": {
+            "title": "Context Limit Tokens",
+            "type": "integer",
+            "description": "The model\u0027s maximum context window size in tokens."
           }
         }
       },
@@ -77782,7 +77917,9 @@
             "gpt-image-1.5": "#/components/schemas/GptImage15Request",
             "gpt-image-2": "#/components/schemas/GptImage2Request",
             "gpt-image-2.5-flare": "#/components/schemas/GptImage25FlareRequest",
-            "gpt-image-2.5-sunburst": "#/components/schemas/GptImage25SunburstRequest"
+            "gpt-image-2.5-sunburst": "#/components/schemas/GptImage25SunburstRequest",
+            "gpt-image-2.6-flare": "#/components/schemas/GptImage26FlareRequest",
+            "gpt-image-2.6-sunburst": "#/components/schemas/GptImage26SunburstRequest"
           }
         },
         "discriminator": {
@@ -77793,6 +77930,8 @@
             "gpt-image-2": "#/components/schemas/ImageGenerationRequestGptImage2Request",
             "gpt-image-2.5-sunburst": "#/components/schemas/ImageGenerationRequestGptImage25SunburstRequest",
             "gpt-image-2.5-flare": "#/components/schemas/ImageGenerationRequestGptImage25FlareRequest",
+            "gpt-image-2.6-sunburst": "#/components/schemas/ImageGenerationRequestGptImage26SunburstRequest",
+            "gpt-image-2.6-flare": "#/components/schemas/ImageGenerationRequestGptImage26FlareRequest",
             "gemini-2.5-flash-image": "#/components/schemas/ImageGenerationRequestGemini25FlashImageRequest",
             "gemini-3-pro-image": "#/components/schemas/ImageGenerationRequestGemini3ProImageRequest",
             "gemini-3.1-flash-image": "#/components/schemas/ImageGenerationRequestGemini31FlashImageRequest",
@@ -77817,6 +77956,12 @@
             },
             {
               "$ref": "#/components/schemas/GptImage25FlareRequest"
+            },
+            {
+              "$ref": "#/components/schemas/GptImage26SunburstRequest"
+            },
+            {
+              "$ref": "#/components/schemas/GptImage26FlareRequest"
             },
             {
               "$ref": "#/components/schemas/Gemini25FlashImageRequest"
@@ -77850,7 +77995,9 @@
               "gpt-image-1.5": "#/components/schemas/GptImage15Request",
               "gpt-image-2": "#/components/schemas/GptImage2Request",
               "gpt-image-2.5-flare": "#/components/schemas/GptImage25FlareRequest",
-              "gpt-image-2.5-sunburst": "#/components/schemas/GptImage25SunburstRequest"
+              "gpt-image-2.5-sunburst": "#/components/schemas/GptImage25SunburstRequest",
+              "gpt-image-2.6-flare": "#/components/schemas/GptImage26FlareRequest",
+              "gpt-image-2.6-sunburst": "#/components/schemas/GptImage26SunburstRequest"
             }
           },
           "discriminator": {
@@ -77861,6 +78008,8 @@
               "gpt-image-2": "#/components/schemas/GptImage2Request",
               "gpt-image-2.5-sunburst": "#/components/schemas/GptImage25SunburstRequest",
               "gpt-image-2.5-flare": "#/components/schemas/GptImage25FlareRequest",
+              "gpt-image-2.6-sunburst": "#/components/schemas/GptImage26SunburstRequest",
+              "gpt-image-2.6-flare": "#/components/schemas/GptImage26FlareRequest",
               "gemini-2.5-flash-image": "#/components/schemas/Gemini25FlashImageRequest",
               "gemini-3-pro-image": "#/components/schemas/Gemini3ProImageRequest",
               "gemini-3.1-flash-image": "#/components/schemas/Gemini31FlashImageRequest",
@@ -97899,7 +98048,7 @@
             "title": "Expressive Mode",
             "type": "boolean",
             "description": "When enabled, applies expressive audio tags prompt. Automatically disabled for non-v3 models.",
-            "default": true
+            "default": false
           },
           "suggested_audio_tags": {
             "title": "Suggested Audio Tags",
@@ -98018,7 +98167,7 @@
             "title": "Expressive Mode",
             "type": "boolean",
             "description": "When enabled, applies expressive audio tags prompt. Automatically disabled for non-v3 models.",
-            "default": true
+            "default": false
           },
           "suggested_audio_tags": {
             "title": "Suggested Audio Tags",
@@ -125599,6 +125748,53 @@
           "description": "Previously approved definition, included when the tool needs review and a snapshot exists."
         }
       },
+      "McpToolCallClientEventMcpToolCall": {
+        "title": "Mcp Tool Call",
+        "discriminator": {
+          "propertyName": "state",
+          "mapping": {
+            "loading": "#/components/schemas/McpToolCallClientEventMcpToolCallMcpToolCallClientEventLoadingData",
+            "awaiting_approval": "#/components/schemas/McpToolCallClientEventMcpToolCallMcpToolCallClientEventAwaitingApprovalData",
+            "success": "#/components/schemas/McpToolCallClientEventMcpToolCallMcpToolCallClientEventSuccessData",
+            "failure": "#/components/schemas/McpToolCallClientEventMcpToolCallMcpToolCallClientEventFailureData"
+          }
+        },
+        "x-client-original-tagged-union": {
+          "title": "Mcp Tool Call",
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/McpToolCallClientEventLoadingData"
+            },
+            {
+              "$ref": "#/components/schemas/McpToolCallClientEventAwaitingApprovalData"
+            },
+            {
+              "$ref": "#/components/schemas/McpToolCallClientEventSuccessData"
+            },
+            {
+              "$ref": "#/components/schemas/McpToolCallClientEventFailureData"
+            }
+          ],
+          "discriminator": {
+            "propertyName": "state",
+            "mapping": {
+              "loading": "#/components/schemas/McpToolCallClientEventLoadingData",
+              "awaiting_approval": "#/components/schemas/McpToolCallClientEventAwaitingApprovalData",
+              "success": "#/components/schemas/McpToolCallClientEventSuccessData",
+              "failure": "#/components/schemas/McpToolCallClientEventFailureData"
+            }
+          }
+        },
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
       "McpToolConfigInputParameters": {
         "title": "ObjectJsonSchemaProperty",
         "type": [
@@ -131328,9 +131524,13 @@
             "agent_chat_response_part": "#/components/schemas/AgentChatResponsePartClientEvent",
             "agent_reasoning_response_part": "#/components/schemas/AgentReasoningResponsePartClientEvent",
             "agent_response": "#/components/schemas/AgentResponseClientEvent",
+            "agent_response_metadata": "#/components/schemas/AgentResponseMetadataStreamedEvent",
             "agent_tool_request": "#/components/schemas/AgentToolRequestStreamedEvent",
             "agent_tool_response": "#/components/schemas/AgentToolResponseStreamedEvent",
+            "agent_tool_response_full_payload": "#/components/schemas/AgentToolResponseFullPayloadStreamedEvent",
             "client_tool_call": "#/components/schemas/ClientToolCallEvent",
+            "context_usage": "#/components/schemas/ContextUsageClientEvent",
+            "mcp_tool_call": "#/components/schemas/McpToolCallClientEvent",
             "stream_ended": "#/components/schemas/StreamEndedEvent"
           }
         },
@@ -131343,7 +131543,11 @@
             "agent_response": "#/components/schemas/StreamEnvelopeEventOneOf4Variant",
             "agent_tool_request": "#/components/schemas/StreamEnvelopeEventOneOf5Variant",
             "agent_tool_response": "#/components/schemas/StreamEnvelopeEventOneOf6Variant",
-            "client_tool_call": "#/components/schemas/StreamEnvelopeEventOneOf7Variant"
+            "client_tool_call": "#/components/schemas/StreamEnvelopeEventOneOf7Variant",
+            "context_usage": "#/components/schemas/StreamEnvelopeEventOneOf8Variant",
+            "mcp_tool_call": "#/components/schemas/StreamEnvelopeEventOneOf9Variant",
+            "agent_tool_response_full_payload": "#/components/schemas/StreamEnvelopeEventOneOf10Variant",
+            "agent_response_metadata": "#/components/schemas/StreamEnvelopeEventOneOf11Variant"
           }
         },
         "x-client-original-tagged-union": {
@@ -131369,6 +131573,18 @@
             },
             {
               "$ref": "#/components/schemas/StreamEnvelopeEventOneOf7"
+            },
+            {
+              "$ref": "#/components/schemas/StreamEnvelopeEventOneOf8"
+            },
+            {
+              "$ref": "#/components/schemas/StreamEnvelopeEventOneOf9"
+            },
+            {
+              "$ref": "#/components/schemas/StreamEnvelopeEventOneOf10"
+            },
+            {
+              "$ref": "#/components/schemas/StreamEnvelopeEventOneOf11"
             }
           ],
           "x-client-original-discriminator": {
@@ -131377,9 +131593,13 @@
               "agent_chat_response_part": "#/components/schemas/AgentChatResponsePartClientEvent",
               "agent_reasoning_response_part": "#/components/schemas/AgentReasoningResponsePartClientEvent",
               "agent_response": "#/components/schemas/AgentResponseClientEvent",
+              "agent_response_metadata": "#/components/schemas/AgentResponseMetadataStreamedEvent",
               "agent_tool_request": "#/components/schemas/AgentToolRequestStreamedEvent",
               "agent_tool_response": "#/components/schemas/AgentToolResponseStreamedEvent",
+              "agent_tool_response_full_payload": "#/components/schemas/AgentToolResponseFullPayloadStreamedEvent",
               "client_tool_call": "#/components/schemas/ClientToolCallEvent",
+              "context_usage": "#/components/schemas/ContextUsageClientEvent",
+              "mcp_tool_call": "#/components/schemas/McpToolCallClientEvent",
               "stream_ended": "#/components/schemas/StreamEndedEvent"
             }
           },
@@ -131392,7 +131612,11 @@
               "agent_response": "#/components/schemas/StreamEnvelopeEventOneOf4",
               "agent_tool_request": "#/components/schemas/StreamEnvelopeEventOneOf5",
               "agent_tool_response": "#/components/schemas/StreamEnvelopeEventOneOf6",
-              "client_tool_call": "#/components/schemas/StreamEnvelopeEventOneOf7"
+              "client_tool_call": "#/components/schemas/StreamEnvelopeEventOneOf7",
+              "context_usage": "#/components/schemas/StreamEnvelopeEventOneOf8",
+              "mcp_tool_call": "#/components/schemas/StreamEnvelopeEventOneOf9",
+              "agent_tool_response_full_payload": "#/components/schemas/StreamEnvelopeEventOneOf10",
+              "agent_response_metadata": "#/components/schemas/StreamEnvelopeEventOneOf11"
             }
           }
         },
@@ -134141,7 +134365,7 @@
             "title": "Expressive Mode",
             "type": "boolean",
             "description": "When enabled, applies expressive audio tags prompt. Automatically disabled for non-v3 models.",
-            "default": true
+            "default": false
           },
           "suggested_audio_tags": {
             "title": "Suggested Audio Tags",
@@ -139345,6 +139569,10 @@
         "type": "string",
         "format": "binary"
       },
+      "DubbingTargetTranscriptRegenerateRequest": {
+        "title": "Body_Regenerate_Dubbing_Target_v1_dubbing_project__project_id__language__language_id__transcript_regenerate_post",
+        "type": "object"
+      },
       "ResponseGetModelsV1ModelsGetSchema": {
         "title": "Response Get Models V1 Models Get",
         "type": "array",
@@ -139959,6 +140187,10 @@
       },
       "AgentPlatformSettingsResponseModelSentimentAnalysis": {
         "title": "SentimentAnalysisSettings",
+        "type": "object"
+      },
+      "AgentResponseMetadataClientEventDataMetadataProperty": {
+        "title": "Metadata",
         "type": "object"
       },
       "AgentWorkflowRequestModelEdgesProperty": {
@@ -140833,6 +141065,25 @@
         "title": "Input Schema",
         "type": "object",
         "description": "The input schema of the MCP tool (the schema defined on the MCP server before ElevenLabs does any extra processing)"
+      },
+      "McpToolCallClientEventAwaitingApprovalDataParametersProperty": {
+        "title": "Parameters",
+        "type": "object"
+      },
+      "McpToolCallClientEventFailureDataParametersProperty": {
+        "title": "Parameters",
+        "type": "object"
+      },
+      "McpToolCallClientEventLoadingDataParametersProperty": {
+        "title": "Parameters",
+        "type": "object"
+      },
+      "McpToolCallClientEventSuccessDataParametersProperty": {
+        "title": "Parameters",
+        "type": "object"
+      },
+      "McpToolCallClientEventSuccessDataResultItemProperty": {
+        "type": "object"
       },
       "McpToolConfigInputMcpInputSchemaProperty": {
         "title": "Mcp Input Schema",
@@ -148153,6 +148404,408 @@
           ]
         }
       },
+      "GptImage26FlareRequestQuality": {
+        "title": "Quality",
+        "enum": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "type": "string",
+        "description": "The quality of the output image.",
+        "x-ms-enum": {
+          "name": "GptImage26FlareRequestQuality",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "low",
+              "name": "Low"
+            },
+            {
+              "value": "medium",
+              "name": "Medium"
+            },
+            {
+              "value": "high",
+              "name": "High"
+            },
+            {
+              "value": "xhigh",
+              "name": "Xhigh"
+            },
+            {
+              "value": "max",
+              "name": "Max"
+            }
+          ]
+        }
+      },
+      "GptImage26FlareRequestAspectRatio": {
+        "title": "Aspect Ratio",
+        "enum": [
+          "auto",
+          "1:1",
+          "4:5",
+          "5:4",
+          "3:4",
+          "4:3",
+          "2:3",
+          "3:2",
+          "1:2",
+          "2:1",
+          "9:16",
+          "16:9",
+          "21:9",
+          "1:3",
+          "3:1"
+        ],
+        "type": "string",
+        "description": "The aspect ratio of the output image. With \u0060auto\u0060, the model picks an aspect ratio based on the inputs.",
+        "x-ms-enum": {
+          "name": "GptImage26FlareRequestAspectRatio",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "auto",
+              "name": "Auto"
+            },
+            {
+              "value": "1:1",
+              "name": "Value1Colon1"
+            },
+            {
+              "value": "4:5",
+              "name": "Value4Colon5"
+            },
+            {
+              "value": "5:4",
+              "name": "Value5Colon4"
+            },
+            {
+              "value": "3:4",
+              "name": "Value3Colon4"
+            },
+            {
+              "value": "4:3",
+              "name": "Value4Colon3"
+            },
+            {
+              "value": "2:3",
+              "name": "Value2Colon3"
+            },
+            {
+              "value": "3:2",
+              "name": "Value3Colon2"
+            },
+            {
+              "value": "1:2",
+              "name": "Value1Colon2"
+            },
+            {
+              "value": "2:1",
+              "name": "Value2Colon1"
+            },
+            {
+              "value": "9:16",
+              "name": "Value9Colon16"
+            },
+            {
+              "value": "16:9",
+              "name": "Value16Colon9"
+            },
+            {
+              "value": "21:9",
+              "name": "Value21Colon9"
+            },
+            {
+              "value": "1:3",
+              "name": "Value1Colon3"
+            },
+            {
+              "value": "3:1",
+              "name": "Value3Colon1"
+            }
+          ]
+        }
+      },
+      "GptImage26FlareRequestResolution": {
+        "title": "Resolution",
+        "enum": [
+          "1K",
+          "2K",
+          "4K"
+        ],
+        "type": "string",
+        "description": "The resolution of the output image.",
+        "x-ms-enum": {
+          "name": "GptImage26FlareRequestResolution",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "1K",
+              "name": "Value1K"
+            },
+            {
+              "value": "2K",
+              "name": "Value2K"
+            },
+            {
+              "value": "4K",
+              "name": "Value4K"
+            }
+          ]
+        }
+      },
+      "GptImage26FlareRequestBackground": {
+        "title": "Background",
+        "enum": [
+          "transparent",
+          "opaque",
+          "auto"
+        ],
+        "type": "string",
+        "description": "The background of the output image. With \u0060auto\u0060, the model picks the background that suits the image.",
+        "x-ms-enum": {
+          "name": "GptImage26FlareRequestBackground",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "transparent",
+              "name": "Transparent"
+            },
+            {
+              "value": "opaque",
+              "name": "Opaque"
+            },
+            {
+              "value": "auto",
+              "name": "Auto"
+            }
+          ]
+        }
+      },
+      "GptImage26FlareModelId": {
+        "title": "Model Id",
+        "enum": [
+          "gpt-image-2.6-flare"
+        ],
+        "type": "string",
+        "description": "The model to use for the generation.",
+        "x-client-original-const": "gpt-image-2.6-flare",
+        "x-ms-enum": {
+          "name": "GptImage26FlareModelId",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "gpt-image-2.6-flare",
+              "name": "GptImage26Flare"
+            }
+          ]
+        }
+      },
+      "GptImage26SunburstRequestQuality": {
+        "title": "Quality",
+        "enum": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "type": "string",
+        "description": "The quality of the output image.",
+        "x-ms-enum": {
+          "name": "GptImage26SunburstRequestQuality",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "low",
+              "name": "Low"
+            },
+            {
+              "value": "medium",
+              "name": "Medium"
+            },
+            {
+              "value": "high",
+              "name": "High"
+            },
+            {
+              "value": "xhigh",
+              "name": "Xhigh"
+            },
+            {
+              "value": "max",
+              "name": "Max"
+            }
+          ]
+        }
+      },
+      "GptImage26SunburstRequestAspectRatio": {
+        "title": "Aspect Ratio",
+        "enum": [
+          "auto",
+          "1:1",
+          "4:5",
+          "5:4",
+          "3:4",
+          "4:3",
+          "2:3",
+          "3:2",
+          "1:2",
+          "2:1",
+          "9:16",
+          "16:9",
+          "21:9",
+          "1:3",
+          "3:1"
+        ],
+        "type": "string",
+        "description": "The aspect ratio of the output image. With \u0060auto\u0060, the model picks an aspect ratio based on the inputs.",
+        "x-ms-enum": {
+          "name": "GptImage26SunburstRequestAspectRatio",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "auto",
+              "name": "Auto"
+            },
+            {
+              "value": "1:1",
+              "name": "Value1Colon1"
+            },
+            {
+              "value": "4:5",
+              "name": "Value4Colon5"
+            },
+            {
+              "value": "5:4",
+              "name": "Value5Colon4"
+            },
+            {
+              "value": "3:4",
+              "name": "Value3Colon4"
+            },
+            {
+              "value": "4:3",
+              "name": "Value4Colon3"
+            },
+            {
+              "value": "2:3",
+              "name": "Value2Colon3"
+            },
+            {
+              "value": "3:2",
+              "name": "Value3Colon2"
+            },
+            {
+              "value": "1:2",
+              "name": "Value1Colon2"
+            },
+            {
+              "value": "2:1",
+              "name": "Value2Colon1"
+            },
+            {
+              "value": "9:16",
+              "name": "Value9Colon16"
+            },
+            {
+              "value": "16:9",
+              "name": "Value16Colon9"
+            },
+            {
+              "value": "21:9",
+              "name": "Value21Colon9"
+            },
+            {
+              "value": "1:3",
+              "name": "Value1Colon3"
+            },
+            {
+              "value": "3:1",
+              "name": "Value3Colon1"
+            }
+          ]
+        }
+      },
+      "GptImage26SunburstRequestResolution": {
+        "title": "Resolution",
+        "enum": [
+          "1K",
+          "2K",
+          "4K"
+        ],
+        "type": "string",
+        "description": "The resolution of the output image.",
+        "x-ms-enum": {
+          "name": "GptImage26SunburstRequestResolution",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "1K",
+              "name": "Value1K"
+            },
+            {
+              "value": "2K",
+              "name": "Value2K"
+            },
+            {
+              "value": "4K",
+              "name": "Value4K"
+            }
+          ]
+        }
+      },
+      "GptImage26SunburstRequestBackground": {
+        "title": "Background",
+        "enum": [
+          "transparent",
+          "opaque",
+          "auto"
+        ],
+        "type": "string",
+        "description": "The background of the output image. With \u0060auto\u0060, the model picks the background that suits the image.",
+        "x-ms-enum": {
+          "name": "GptImage26SunburstRequestBackground",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "transparent",
+              "name": "Transparent"
+            },
+            {
+              "value": "opaque",
+              "name": "Opaque"
+            },
+            {
+              "value": "auto",
+              "name": "Auto"
+            }
+          ]
+        }
+      },
+      "GptImage26SunburstModelId": {
+        "title": "Model Id",
+        "enum": [
+          "gpt-image-2.6-sunburst"
+        ],
+        "type": "string",
+        "description": "The model to use for the generation.",
+        "x-client-original-const": "gpt-image-2.6-sunburst",
+        "x-ms-enum": {
+          "name": "GptImage26SunburstModelId",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "gpt-image-2.6-sunburst",
+              "name": "GptImage26Sunburst"
+            }
+          ]
+        }
+      },
       "GptImage2RequestQuality": {
         "title": "Quality",
         "enum": [
@@ -149795,6 +150448,78 @@
             {
               "value": "high_quality",
               "name": "HighQuality"
+            }
+          ]
+        }
+      },
+      "AwaitingApprovalState": {
+        "title": "State",
+        "enum": [
+          "awaiting_approval"
+        ],
+        "type": "string",
+        "x-client-original-const": "awaiting_approval",
+        "x-ms-enum": {
+          "name": "AwaitingApprovalState",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "awaiting_approval",
+              "name": "AwaitingApproval"
+            }
+          ]
+        }
+      },
+      "FailureState": {
+        "title": "State",
+        "enum": [
+          "failure"
+        ],
+        "type": "string",
+        "x-client-original-const": "failure",
+        "x-ms-enum": {
+          "name": "FailureState",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "failure",
+              "name": "Failure"
+            }
+          ]
+        }
+      },
+      "LoadingState": {
+        "title": "State",
+        "enum": [
+          "loading"
+        ],
+        "type": "string",
+        "x-client-original-const": "loading",
+        "x-ms-enum": {
+          "name": "LoadingState",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "loading",
+              "name": "Loading"
+            }
+          ]
+        }
+      },
+      "SuccessState": {
+        "title": "State",
+        "enum": [
+          "success"
+        ],
+        "type": "string",
+        "x-client-original-const": "success",
+        "x-ms-enum": {
+          "name": "SuccessState",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "success",
+              "name": "Success"
             }
           ]
         }
@@ -166150,7 +166875,8 @@
               }
             },
             "additionalProperties": false,
-            "description": "Request body for the OpenAI GPT Image 1 model."
+            "description": "Request body for the OpenAI GPT Image 1 model. This model was retired on\nOctober 23, 2026, and requests that name it are refused. Use\n\u0060gpt-image-2.5-sunburst\u0060 instead.",
+            "deprecated": true
           }
         ]
       },
@@ -166204,7 +166930,8 @@
               }
             },
             "additionalProperties": false,
-            "description": "Request body for the OpenAI GPT Image 1.5 model."
+            "description": "Request body for the OpenAI GPT Image 1.5 model. This model was retired on\nDecember 1, 2026, and requests that name it fail with a \u0060410\u0060\n\u0060model_retired\u0060 error. Use \u0060gpt-image-2.5-sunburst\u0060 instead.",
+            "deprecated": true
           }
         ]
       },
@@ -166373,6 +167100,120 @@
             },
             "additionalProperties": false,
             "description": "Request body for the OpenAI GPT Image 2.5 Flare model."
+          }
+        ]
+      },
+      "ImageGenerationRequestGptImage26SunburstRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ImageGenerationRequest"
+          },
+          {
+            "title": "GPTImage26SunburstRequest",
+            "required": [
+              "prompt",
+              "model_id"
+            ],
+            "type": "object",
+            "properties": {
+              "webhook": {
+                "$ref": "#/components/schemas/BytedanceSeedance25RequestWebhook"
+              },
+              "prompt": {
+                "examples": [
+                  "A corgi in a tiny lifeguard chair on a sunlit beach at golden hour, photorealistic"
+                ],
+                "title": "Prompt",
+                "type": "string",
+                "description": "A text description of the image to generate."
+              },
+              "images": {
+                "title": "Images",
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ImageReference"
+                },
+                "description": "Up to 10 reference images to edit or draw from."
+              },
+              "mask": {
+                "$ref": "#/components/schemas/GptImage15RequestMask"
+              },
+              "quality": {
+                "$ref": "#/components/schemas/GptImage26SunburstRequestQuality"
+              },
+              "aspect_ratio": {
+                "$ref": "#/components/schemas/GptImage26SunburstRequestAspectRatio"
+              },
+              "resolution": {
+                "$ref": "#/components/schemas/GptImage26SunburstRequestResolution"
+              },
+              "background": {
+                "$ref": "#/components/schemas/GptImage26SunburstRequestBackground"
+              },
+              "model_id": {
+                "$ref": "#/components/schemas/GptImage26SunburstModelId"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Request body for the OpenAI GPT Image 2.6 Sunburst model."
+          }
+        ]
+      },
+      "ImageGenerationRequestGptImage26FlareRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ImageGenerationRequest"
+          },
+          {
+            "title": "GPTImage26FlareRequest",
+            "required": [
+              "prompt",
+              "model_id"
+            ],
+            "type": "object",
+            "properties": {
+              "webhook": {
+                "$ref": "#/components/schemas/BytedanceSeedance25RequestWebhook"
+              },
+              "prompt": {
+                "examples": [
+                  "A corgi in a tiny lifeguard chair on a sunlit beach at golden hour, photorealistic"
+                ],
+                "title": "Prompt",
+                "type": "string",
+                "description": "A text description of the image to generate."
+              },
+              "images": {
+                "title": "Images",
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ImageReference"
+                },
+                "description": "Up to 10 reference images to edit or draw from."
+              },
+              "mask": {
+                "$ref": "#/components/schemas/GptImage15RequestMask"
+              },
+              "quality": {
+                "$ref": "#/components/schemas/GptImage26FlareRequestQuality"
+              },
+              "aspect_ratio": {
+                "$ref": "#/components/schemas/GptImage26FlareRequestAspectRatio"
+              },
+              "resolution": {
+                "$ref": "#/components/schemas/GptImage26FlareRequestResolution"
+              },
+              "background": {
+                "$ref": "#/components/schemas/GptImage26FlareRequestBackground"
+              },
+              "model_id": {
+                "$ref": "#/components/schemas/GptImage26FlareModelId"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Request body for the OpenAI GPT Image 2.6 Flare model."
           }
         ]
       },
@@ -175956,6 +176797,221 @@
           }
         ]
       },
+      "McpToolCallClientEventMcpToolCallMcpToolCallClientEventLoadingData": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/McpToolCallClientEventMcpToolCall"
+          },
+          {
+            "title": "MCPToolCallClientEventLoadingData",
+            "required": [
+              "service_id",
+              "tool_call_id",
+              "tool_name",
+              "parameters",
+              "state"
+            ],
+            "type": "object",
+            "properties": {
+              "service_id": {
+                "title": "Service Id",
+                "type": "string"
+              },
+              "tool_call_id": {
+                "title": "Tool Call Id",
+                "type": "string"
+              },
+              "tool_name": {
+                "title": "Tool Name",
+                "type": "string"
+              },
+              "tool_description": {
+                "title": "Tool Description",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "parameters": {
+                "$ref": "#/components/schemas/McpToolCallClientEventLoadingDataParametersProperty"
+              },
+              "timestamp": {
+                "title": "Timestamp",
+                "type": "string"
+              },
+              "state": {
+                "$ref": "#/components/schemas/LoadingState"
+              }
+            }
+          }
+        ]
+      },
+      "McpToolCallClientEventMcpToolCallMcpToolCallClientEventAwaitingApprovalData": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/McpToolCallClientEventMcpToolCall"
+          },
+          {
+            "title": "MCPToolCallClientEventAwaitingApprovalData",
+            "required": [
+              "service_id",
+              "tool_call_id",
+              "tool_name",
+              "parameters",
+              "state"
+            ],
+            "type": "object",
+            "properties": {
+              "service_id": {
+                "title": "Service Id",
+                "type": "string"
+              },
+              "tool_call_id": {
+                "title": "Tool Call Id",
+                "type": "string"
+              },
+              "tool_name": {
+                "title": "Tool Name",
+                "type": "string"
+              },
+              "tool_description": {
+                "title": "Tool Description",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "parameters": {
+                "$ref": "#/components/schemas/McpToolCallClientEventAwaitingApprovalDataParametersProperty"
+              },
+              "timestamp": {
+                "title": "Timestamp",
+                "type": "string"
+              },
+              "state": {
+                "$ref": "#/components/schemas/AwaitingApprovalState"
+              },
+              "approval_timeout_secs": {
+                "title": "Approval Timeout Secs",
+                "type": "integer",
+                "description": "Timeout in seconds for user approval",
+                "default": 300
+              }
+            }
+          }
+        ]
+      },
+      "McpToolCallClientEventMcpToolCallMcpToolCallClientEventSuccessData": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/McpToolCallClientEventMcpToolCall"
+          },
+          {
+            "title": "MCPToolCallClientEventSuccessData",
+            "required": [
+              "service_id",
+              "tool_call_id",
+              "tool_name",
+              "parameters",
+              "state",
+              "result"
+            ],
+            "type": "object",
+            "properties": {
+              "service_id": {
+                "title": "Service Id",
+                "type": "string"
+              },
+              "tool_call_id": {
+                "title": "Tool Call Id",
+                "type": "string"
+              },
+              "tool_name": {
+                "title": "Tool Name",
+                "type": "string"
+              },
+              "tool_description": {
+                "title": "Tool Description",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "parameters": {
+                "$ref": "#/components/schemas/McpToolCallClientEventSuccessDataParametersProperty"
+              },
+              "timestamp": {
+                "title": "Timestamp",
+                "type": "string"
+              },
+              "state": {
+                "$ref": "#/components/schemas/SuccessState"
+              },
+              "result": {
+                "title": "Result",
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/McpToolCallClientEventSuccessDataResultItemProperty"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "McpToolCallClientEventMcpToolCallMcpToolCallClientEventFailureData": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/McpToolCallClientEventMcpToolCall"
+          },
+          {
+            "title": "MCPToolCallClientEventFailureData",
+            "required": [
+              "service_id",
+              "tool_call_id",
+              "tool_name",
+              "parameters",
+              "state",
+              "error_message"
+            ],
+            "type": "object",
+            "properties": {
+              "service_id": {
+                "title": "Service Id",
+                "type": "string"
+              },
+              "tool_call_id": {
+                "title": "Tool Call Id",
+                "type": "string"
+              },
+              "tool_name": {
+                "title": "Tool Name",
+                "type": "string"
+              },
+              "tool_description": {
+                "title": "Tool Description",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "parameters": {
+                "$ref": "#/components/schemas/McpToolCallClientEventFailureDataParametersProperty"
+              },
+              "timestamp": {
+                "title": "Timestamp",
+                "type": "string"
+              },
+              "state": {
+                "$ref": "#/components/schemas/FailureState"
+              },
+              "error_message": {
+                "title": "Error Message",
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
       "McpToolConfigInputInputOverridesAdditionalPropertiesOneOf1Variant": {
         "allOf": [
           {
@@ -184142,6 +185198,154 @@
             },
             "required": [
               "client_tool_call",
+              "type"
+            ]
+          }
+        ]
+      },
+      "StreamEnvelopeEventOneOf8Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/StreamEnvelopeEvent"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "context_usage_event": {
+                "$ref": "#/components/schemas/ContextUsageClientEventData"
+              },
+              "type": {
+                "title": "Type",
+                "enum": [
+                  "context_usage"
+                ],
+                "type": "string",
+                "x-client-original-const": "context_usage",
+                "x-ms-enum": {
+                  "name": "Type",
+                  "modelAsString": false,
+                  "values": [
+                    {
+                      "value": "context_usage",
+                      "name": "ContextUsage"
+                    }
+                  ]
+                }
+              }
+            },
+            "required": [
+              "context_usage_event",
+              "type"
+            ]
+          }
+        ]
+      },
+      "StreamEnvelopeEventOneOf9Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/StreamEnvelopeEvent"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "mcp_tool_call": {
+                "$ref": "#/components/schemas/McpToolCallClientEventMcpToolCall"
+              },
+              "type": {
+                "title": "Type",
+                "enum": [
+                  "mcp_tool_call"
+                ],
+                "type": "string",
+                "x-client-original-const": "mcp_tool_call",
+                "x-ms-enum": {
+                  "name": "Type",
+                  "modelAsString": false,
+                  "values": [
+                    {
+                      "value": "mcp_tool_call",
+                      "name": "McpToolCall"
+                    }
+                  ]
+                }
+              }
+            },
+            "required": [
+              "mcp_tool_call",
+              "type"
+            ]
+          }
+        ]
+      },
+      "StreamEnvelopeEventOneOf10Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/StreamEnvelopeEvent"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "agent_tool_response_full_payload": {
+                "$ref": "#/components/schemas/AgentToolResponseFullPayloadClientEventData"
+              },
+              "type": {
+                "title": "Type",
+                "enum": [
+                  "agent_tool_response_full_payload"
+                ],
+                "type": "string",
+                "x-client-original-const": "agent_tool_response_full_payload",
+                "x-ms-enum": {
+                  "name": "Type",
+                  "modelAsString": false,
+                  "values": [
+                    {
+                      "value": "agent_tool_response_full_payload",
+                      "name": "AgentToolResponseFullPayload"
+                    }
+                  ]
+                }
+              }
+            },
+            "required": [
+              "agent_tool_response_full_payload",
+              "type"
+            ]
+          }
+        ]
+      },
+      "StreamEnvelopeEventOneOf11Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/StreamEnvelopeEvent"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "agent_response_metadata_event": {
+                "$ref": "#/components/schemas/AgentResponseMetadataClientEventData"
+              },
+              "type": {
+                "title": "Type",
+                "enum": [
+                  "agent_response_metadata"
+                ],
+                "type": "string",
+                "x-client-original-const": "agent_response_metadata",
+                "x-ms-enum": {
+                  "name": "Type",
+                  "modelAsString": false,
+                  "values": [
+                    {
+                      "value": "agent_response_metadata",
+                      "name": "AgentResponseMetadata"
+                    }
+                  ]
+                }
+              }
+            },
+            "required": [
+              "agent_response_metadata_event",
               "type"
             ]
           }
@@ -199082,6 +200286,21 @@
         }
       }
     },
+    "AgentResponseMetadataStreamedEvent": {
+      "title": "AgentResponseMetadataStreamedEvent",
+      "required": [
+        "agent_response_metadata_event"
+      ],
+      "type": "object",
+      "properties": {
+        "agent_response_metadata_event": {
+          "$ref": "#/components/schemas/AgentResponseMetadataClientEventData"
+        },
+        "type": {
+          "$ref": "#/components/schemas/AgentResponseMetadataType"
+        }
+      }
+    },
     "AgentSmbMetadata": {
       "title": "AgentSMBMetadata",
       "required": [
@@ -199121,6 +200340,21 @@
         },
         "type": {
           "$ref": "#/components/schemas/AgentToolRequestType"
+        }
+      }
+    },
+    "AgentToolResponseFullPayloadStreamedEvent": {
+      "title": "AgentToolResponseFullPayloadStreamedEvent",
+      "required": [
+        "agent_tool_response_full_payload"
+      ],
+      "type": "object",
+      "properties": {
+        "agent_tool_response_full_payload": {
+          "$ref": "#/components/schemas/AgentToolResponseFullPayloadClientEventData"
+        },
+        "type": {
+          "$ref": "#/components/schemas/AgentToolResponseFullPayloadType"
         }
       }
     },
@@ -199266,6 +200500,39 @@
         }
       },
       "description": "Cost of running post-call analysis on this conversation.\nPresent once an analysis pass has run, billed or not."
+    },
+    "Annotations": {
+      "title": "Annotations",
+      "type": "object",
+      "properties": {
+        "audience": {
+          "title": "Audience",
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {
+            "$ref": "#/components/schemas/AnnotationsAudienceItem"
+          }
+        },
+        "priority": {
+          "title": "Priority",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "lastModified": {
+          "title": "Lastmodified",
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "description": "Optional annotations the client can use to inform how objects are used or displayed."
     },
     "ApiIntegrationOAuth2AuthCodeResponse": {
       "title": "ApiIntegrationOAuth2AuthCodeResponse",
@@ -199931,6 +201198,34 @@
         }
       }
     },
+    "AudioContent": {
+      "title": "AudioContent",
+      "required": [
+        "data",
+        "mimeType"
+      ],
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/components/schemas/AudioType"
+        },
+        "data": {
+          "title": "Data",
+          "type": "string"
+        },
+        "mimeType": {
+          "title": "Mimetype",
+          "type": "string"
+        },
+        "annotations": {
+          "$ref": "#/components/schemas/AudioContentAnnotations"
+        },
+        "_meta": {
+          "$ref": "#/components/schemas/AudioContentMetaProperty"
+        }
+      },
+      "description": "Audio provided to or from an LLM."
+    },
     "AudioNativeProjectSettingsResponseModel": {
       "title": "AudioNativeProjectSettingsResponseModel",
       "required": [
@@ -200032,7 +201327,7 @@
           ]
         },
         "type": {
-          "$ref": "#/components/schemas/AudioType"
+          "$ref": "#/components/schemas/AudioSchemaType"
         }
       },
       "additionalProperties": false
@@ -200436,6 +201731,39 @@
           "$ref": "#/components/schemas/BinaryMode"
         }
       }
+    },
+    "BlobResourceContents": {
+      "title": "BlobResourceContents",
+      "required": [
+        "uri",
+        "blob"
+      ],
+      "type": "object",
+      "properties": {
+        "uri": {
+          "title": "Uri",
+          "type": "string"
+        },
+        "mimeType": {
+          "title": "Mimetype",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "_meta": {
+          "$ref": "#/components/schemas/BlobResourceContentsMetaProperty"
+        },
+        "blob": {
+          "title": "Blob",
+          "type": "string"
+        }
+      },
+      "description": "Binary contents of a resource."
+    },
+    "BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost": {
+      "title": "Body_Regenerate_Dubbing_Target_v1_dubbing_project__project_id__language__language_id__transcript_regenerate_post",
+      "type": "object"
     },
     "BooleanSchema": {
       "title": "BooleanSchema",
@@ -201626,6 +202954,21 @@
         },
         "constant_value": {
           "$ref": "#/components/schemas/ConstantSchemaOverrideConstantValue"
+        }
+      }
+    },
+    "ContextUsageClientEvent": {
+      "title": "ContextUsageClientEvent",
+      "required": [
+        "context_usage_event"
+      ],
+      "type": "object",
+      "properties": {
+        "context_usage_event": {
+          "$ref": "#/components/schemas/ContextUsageClientEventData"
+        },
+        "type": {
+          "$ref": "#/components/schemas/ContextUsageType"
         }
       }
     },
@@ -204723,6 +206066,28 @@
       "additionalProperties": false,
       "description": "Overrides for the voice\u0027s saved settings, applied to one generation."
     },
+    "EmbeddedResource": {
+      "title": "EmbeddedResource",
+      "required": [
+        "resource"
+      ],
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/components/schemas/ResourceType"
+        },
+        "resource": {
+          "$ref": "#/components/schemas/EmbeddedResourceResource"
+        },
+        "annotations": {
+          "$ref": "#/components/schemas/AudioContentAnnotations"
+        },
+        "_meta": {
+          "$ref": "#/components/schemas/EmbeddedResourceMetaProperty"
+        }
+      },
+      "description": "The contents of a resource, embedded into a prompt or tool call result.\n\nIt is up to the client how best to render embedded resources for the benefit\nof the LLM and/or the user."
+    },
     "EndCallToolConfig": {
       "title": "EndCallToolConfig",
       "type": "object",
@@ -205411,7 +206776,8 @@
         }
       },
       "additionalProperties": false,
-      "description": "Request body for the OpenAI GPT Image 1 model."
+      "description": "Request body for the OpenAI GPT Image 1 model. This model was retired on\nOctober 23, 2026, and requests that name it are refused. Use\n\u0060gpt-image-2.5-sunburst\u0060 instead.",
+      "deprecated": true
     },
     "GptImage15Request": {
       "title": "GPTImage1_5Request",
@@ -205458,7 +206824,8 @@
         }
       },
       "additionalProperties": false,
-      "description": "Request body for the OpenAI GPT Image 1.5 model."
+      "description": "Request body for the OpenAI GPT Image 1.5 model. This model was retired on\nDecember 1, 2026, and requests that name it fail with a \u0060410\u0060\n\u0060model_retired\u0060 error. Use \u0060gpt-image-2.5-sunburst\u0060 instead.",
+      "deprecated": true
     },
     "GptImage25FlareRequest": {
       "title": "GPTImage25FlareRequest",
@@ -205559,6 +206926,106 @@
       },
       "additionalProperties": false,
       "description": "Request body for the OpenAI GPT Image 2.5 Sunburst model."
+    },
+    "GptImage26FlareRequest": {
+      "title": "GPTImage26FlareRequest",
+      "required": [
+        "prompt",
+        "model_id"
+      ],
+      "type": "object",
+      "properties": {
+        "webhook": {
+          "$ref": "#/components/schemas/BytedanceSeedance25RequestWebhook"
+        },
+        "prompt": {
+          "examples": [
+            "A corgi in a tiny lifeguard chair on a sunlit beach at golden hour, photorealistic"
+          ],
+          "title": "Prompt",
+          "type": "string",
+          "description": "A text description of the image to generate."
+        },
+        "images": {
+          "title": "Images",
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/ImageReference"
+          },
+          "description": "Up to 10 reference images to edit or draw from."
+        },
+        "mask": {
+          "$ref": "#/components/schemas/GptImage15RequestMask"
+        },
+        "quality": {
+          "$ref": "#/components/schemas/GptImage26FlareRequestQuality"
+        },
+        "aspect_ratio": {
+          "$ref": "#/components/schemas/GptImage26FlareRequestAspectRatio"
+        },
+        "resolution": {
+          "$ref": "#/components/schemas/GptImage26FlareRequestResolution"
+        },
+        "background": {
+          "$ref": "#/components/schemas/GptImage26FlareRequestBackground"
+        },
+        "model_id": {
+          "$ref": "#/components/schemas/GptImage26FlareModelId"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Request body for the OpenAI GPT Image 2.6 Flare model."
+    },
+    "GptImage26SunburstRequest": {
+      "title": "GPTImage26SunburstRequest",
+      "required": [
+        "prompt",
+        "model_id"
+      ],
+      "type": "object",
+      "properties": {
+        "webhook": {
+          "$ref": "#/components/schemas/BytedanceSeedance25RequestWebhook"
+        },
+        "prompt": {
+          "examples": [
+            "A corgi in a tiny lifeguard chair on a sunlit beach at golden hour, photorealistic"
+          ],
+          "title": "Prompt",
+          "type": "string",
+          "description": "A text description of the image to generate."
+        },
+        "images": {
+          "title": "Images",
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/ImageReference"
+          },
+          "description": "Up to 10 reference images to edit or draw from."
+        },
+        "mask": {
+          "$ref": "#/components/schemas/GptImage15RequestMask"
+        },
+        "quality": {
+          "$ref": "#/components/schemas/GptImage26SunburstRequestQuality"
+        },
+        "aspect_ratio": {
+          "$ref": "#/components/schemas/GptImage26SunburstRequestAspectRatio"
+        },
+        "resolution": {
+          "$ref": "#/components/schemas/GptImage26SunburstRequestResolution"
+        },
+        "background": {
+          "$ref": "#/components/schemas/GptImage26SunburstRequestBackground"
+        },
+        "model_id": {
+          "$ref": "#/components/schemas/GptImage26SunburstModelId"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Request body for the OpenAI GPT Image 2.6 Sunburst model."
     },
     "GptImage2Request": {
       "title": "GPTImage2Request",
@@ -206744,6 +208211,34 @@
         }
       }
     },
+    "ImageContent": {
+      "title": "ImageContent",
+      "required": [
+        "data",
+        "mimeType"
+      ],
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/components/schemas/ImageContentType"
+        },
+        "data": {
+          "title": "Data",
+          "type": "string"
+        },
+        "mimeType": {
+          "title": "Mimetype",
+          "type": "string"
+        },
+        "annotations": {
+          "$ref": "#/components/schemas/AudioContentAnnotations"
+        },
+        "_meta": {
+          "$ref": "#/components/schemas/ImageContentMetaProperty"
+        }
+      },
+      "description": "An image provided to or from an LLM."
+    },
     "ImageSchema": {
       "title": "ImageSchema",
       "type": "object",
@@ -207510,6 +209005,208 @@
         }
       },
       "description": "Snapshot of the MCP tool definition that was approved."
+    },
+    "McpToolCallClientEvent": {
+      "title": "MCPToolCallClientEvent",
+      "required": [
+        "mcp_tool_call"
+      ],
+      "type": "object",
+      "properties": {
+        "mcp_tool_call": {
+          "$ref": "#/components/schemas/McpToolCallClientEventMcpToolCall"
+        },
+        "type": {
+          "$ref": "#/components/schemas/McpToolCallType"
+        }
+      }
+    },
+    "McpToolCallClientEventAwaitingApprovalData": {
+      "title": "MCPToolCallClientEventAwaitingApprovalData",
+      "required": [
+        "service_id",
+        "tool_call_id",
+        "tool_name",
+        "parameters",
+        "state"
+      ],
+      "type": "object",
+      "properties": {
+        "service_id": {
+          "title": "Service Id",
+          "type": "string"
+        },
+        "tool_call_id": {
+          "title": "Tool Call Id",
+          "type": "string"
+        },
+        "tool_name": {
+          "title": "Tool Name",
+          "type": "string"
+        },
+        "tool_description": {
+          "title": "Tool Description",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "parameters": {
+          "$ref": "#/components/schemas/McpToolCallClientEventAwaitingApprovalDataParametersProperty"
+        },
+        "timestamp": {
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/components/schemas/AwaitingApprovalState"
+        },
+        "approval_timeout_secs": {
+          "title": "Approval Timeout Secs",
+          "type": "integer",
+          "description": "Timeout in seconds for user approval",
+          "default": 300
+        }
+      }
+    },
+    "McpToolCallClientEventFailureData": {
+      "title": "MCPToolCallClientEventFailureData",
+      "required": [
+        "service_id",
+        "tool_call_id",
+        "tool_name",
+        "parameters",
+        "state",
+        "error_message"
+      ],
+      "type": "object",
+      "properties": {
+        "service_id": {
+          "title": "Service Id",
+          "type": "string"
+        },
+        "tool_call_id": {
+          "title": "Tool Call Id",
+          "type": "string"
+        },
+        "tool_name": {
+          "title": "Tool Name",
+          "type": "string"
+        },
+        "tool_description": {
+          "title": "Tool Description",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "parameters": {
+          "$ref": "#/components/schemas/McpToolCallClientEventFailureDataParametersProperty"
+        },
+        "timestamp": {
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/components/schemas/FailureState"
+        },
+        "error_message": {
+          "title": "Error Message",
+          "type": "string"
+        }
+      }
+    },
+    "McpToolCallClientEventLoadingData": {
+      "title": "MCPToolCallClientEventLoadingData",
+      "required": [
+        "service_id",
+        "tool_call_id",
+        "tool_name",
+        "parameters",
+        "state"
+      ],
+      "type": "object",
+      "properties": {
+        "service_id": {
+          "title": "Service Id",
+          "type": "string"
+        },
+        "tool_call_id": {
+          "title": "Tool Call Id",
+          "type": "string"
+        },
+        "tool_name": {
+          "title": "Tool Name",
+          "type": "string"
+        },
+        "tool_description": {
+          "title": "Tool Description",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "parameters": {
+          "$ref": "#/components/schemas/McpToolCallClientEventLoadingDataParametersProperty"
+        },
+        "timestamp": {
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/components/schemas/LoadingState"
+        }
+      }
+    },
+    "McpToolCallClientEventSuccessData": {
+      "title": "MCPToolCallClientEventSuccessData",
+      "required": [
+        "service_id",
+        "tool_call_id",
+        "tool_name",
+        "parameters",
+        "state",
+        "result"
+      ],
+      "type": "object",
+      "properties": {
+        "service_id": {
+          "title": "Service Id",
+          "type": "string"
+        },
+        "tool_call_id": {
+          "title": "Tool Call Id",
+          "type": "string"
+        },
+        "tool_name": {
+          "title": "Tool Name",
+          "type": "string"
+        },
+        "tool_description": {
+          "title": "Tool Description",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "parameters": {
+          "$ref": "#/components/schemas/McpToolCallClientEventSuccessDataParametersProperty"
+        },
+        "timestamp": {
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/components/schemas/SuccessState"
+        },
+        "result": {
+          "title": "Result",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/McpToolCallClientEventSuccessDataResultItemProperty"
+          }
+        }
+      }
     },
     "McpToolConfigInput": {
       "title": "MCPToolConfig",
@@ -211627,6 +213324,72 @@
       },
       "description": "Wrapper for anyOf/allOf composition constraints scoped to required fields."
     },
+    "ResourceLink": {
+      "title": "ResourceLink",
+      "required": [
+        "name",
+        "uri"
+      ],
+      "type": "object",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "uri": {
+          "title": "Uri",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "mimeType": {
+          "title": "Mimetype",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "size": {
+          "title": "Size",
+          "type": [
+            "null",
+            "integer"
+          ]
+        },
+        "icons": {
+          "title": "Icons",
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {
+            "$ref": "#/components/schemas/Icon"
+          }
+        },
+        "annotations": {
+          "$ref": "#/components/schemas/AudioContentAnnotations"
+        },
+        "_meta": {
+          "$ref": "#/components/schemas/ResourceLinkMetaProperty"
+        },
+        "type": {
+          "$ref": "#/components/schemas/ResourceLinkType"
+        }
+      },
+      "description": "A resource that the server is capable of reading, included in a prompt or tool call result.\n\nNote: resource links returned by tools are not guaranteed to appear in the results of \u0060resources/list\u0060 requests."
+    },
     "ResponseConversationErrorType": {
       "title": "ResponseConversationErrorType",
       "enum": [
@@ -215184,6 +216947,29 @@
         }
       }
     },
+    "TextContent": {
+      "title": "TextContent",
+      "required": [
+        "text"
+      ],
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/components/schemas/TextContentType"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "annotations": {
+          "$ref": "#/components/schemas/AudioContentAnnotations"
+        },
+        "_meta": {
+          "$ref": "#/components/schemas/TextContentMetaProperty"
+        }
+      },
+      "description": "Text provided to or from an LLM."
+    },
     "TextContentPart": {
       "title": "TextContentPart",
       "required": [
@@ -215201,6 +216987,35 @@
         }
       },
       "additionalProperties": false
+    },
+    "TextResourceContents": {
+      "title": "TextResourceContents",
+      "required": [
+        "uri",
+        "text"
+      ],
+      "type": "object",
+      "properties": {
+        "uri": {
+          "title": "Uri",
+          "type": "string"
+        },
+        "mimeType": {
+          "title": "Mimetype",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "_meta": {
+          "$ref": "#/components/schemas/TextResourceContentsMetaProperty"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "description": "Text contents of a resource."
     },
     "TicketAiAgentAssigneeRequest": {
       "title": "TicketAIAgentAssigneeRequest",
@@ -220800,6 +222615,52 @@
           }
         ],
         "description": "User overrides applied on top of the base api_schema"
+      }
+    },
+    "AudioContentAnnotations": {
+      "title": "Annotations",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "audience": {
+          "title": "Audience",
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {
+            "$ref": "#/components/schemas/AnnotationsAudienceItem"
+          }
+        },
+        "priority": {
+          "title": "Priority",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "lastModified": {
+          "title": "Lastmodified",
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "description": "Optional annotations the client can use to inform how objects are used or displayed.",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/Annotations"
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
     "AudioWithTimestampsResponseModelAlignment": {
@@ -226501,6 +228362,63 @@
       ],
       "description": "Include to send the generation\u0027s result to the workspace\u0027s configured flows webhooks once it completes or fails. The webhook payload matches the terminal response of the corresponding GET endpoint."
     },
+    "EmbeddedResourceResource": {
+      "title": "Resource",
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/TextResourceContents"
+        },
+        {
+          "$ref": "#/components/schemas/BlobResourceContents"
+        }
+      ]
+    },
+    "EmbeddedResourceAnnotations": {
+      "title": "Annotations",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "audience": {
+          "title": "Audience",
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {
+            "$ref": "#/components/schemas/AnnotationsAudienceItem"
+          }
+        },
+        "priority": {
+          "title": "Priority",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "lastModified": {
+          "title": "Lastmodified",
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "description": "Optional annotations the client can use to inform how objects are used or displayed.",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/Annotations"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
     "ExotelWarmTransferConfigOutputTransferDestination": {
       "title": "Transfer Destination",
       "oneOf": [
@@ -226637,6 +228555,72 @@
       "description": "Include to send the generation\u0027s result to the workspace\u0027s configured flows webhooks once it completes or fails. The webhook payload matches the terminal response of the corresponding GET endpoint."
     },
     "GptImage25SunburstRequestMask": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/ImageReference"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "An image whose fully transparent areas mark where the first reference image may be edited; requires \u0060images\u0060."
+    },
+    "GptImage26FlareRequestWebhook": {
+      "examples": [
+        {
+          "type": "all"
+        },
+        {
+          "ids": [
+            "Q8mVr2LpXcT4nB6yJdKw"
+          ],
+          "type": "ids"
+        }
+      ],
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/WebhookTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Include to send the generation\u0027s result to the workspace\u0027s configured flows webhooks once it completes or fails. The webhook payload matches the terminal response of the corresponding GET endpoint."
+    },
+    "GptImage26FlareRequestMask": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/ImageReference"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "An image whose fully transparent areas mark where the first reference image may be edited; requires \u0060images\u0060."
+    },
+    "GptImage26SunburstRequestWebhook": {
+      "examples": [
+        {
+          "type": "all"
+        },
+        {
+          "ids": [
+            "Q8mVr2LpXcT4nB6yJdKw"
+          ],
+          "type": "ids"
+        }
+      ],
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/WebhookTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Include to send the generation\u0027s result to the workspace\u0027s configured flows webhooks once it completes or fails. The webhook payload matches the terminal response of the corresponding GET endpoint."
+    },
+    "GptImage26SunburstRequestMask": {
       "anyOf": [
         {
           "$ref": "#/components/schemas/ImageReference"
@@ -227955,6 +229939,52 @@
         }
       ],
       "description": "Simulate the test as if the conversation originated from this channel."
+    },
+    "ImageContentAnnotations": {
+      "title": "Annotations",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "audience": {
+          "title": "Audience",
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {
+            "$ref": "#/components/schemas/AnnotationsAudienceItem"
+          }
+        },
+        "priority": {
+          "title": "Priority",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "lastModified": {
+          "title": "Lastmodified",
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "description": "Optional annotations the client can use to inform how objects are used or displayed.",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/Annotations"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
     },
     "LlmUsageCalculatorRequestModelServiceTier": {
       "anyOf": [
@@ -230480,6 +232510,52 @@
         "description": "The reseller-managed subscription, when this workspace has one. None means the reseller sells nothing here: no tier is assigned yet, or the workspace pays for its own subscription (see charge_customer)."
       }
     },
+    "ResourceLinkAnnotations": {
+      "title": "Annotations",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "audience": {
+          "title": "Audience",
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {
+            "$ref": "#/components/schemas/AnnotationsAudienceItem"
+          }
+        },
+        "priority": {
+          "title": "Priority",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "lastModified": {
+          "title": "Lastmodified",
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "description": "Optional annotations the client can use to inform how objects are used or displayed.",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/Annotations"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
     "ResponseUnitTestModelFromConversationMetadata": {
       "title": "TestFromConversationMetadata",
       "required": [
@@ -231523,6 +233599,52 @@
           }
         ],
         "description": "Configuration for Twilio\u0027s carrier-level answering machine detection (AMD). Omit or set to null to disable it. Ignored for non-Twilio providers and for inbound calls. The resulting verdict is delivered as its own \u0060answering_machine_detection\u0060 webhook event, which requires that event to be enabled on the workspace or agent webhook settings; it is not part of the conversation or the post-call webhook. Detection runs asynchronously so it never delays the start of the conversation, and the verdict can arrive at any point during the call -- with \u0060detect_message_end\u0060, even after it has ended. Twilio bills separately for AMD."
+      }
+    },
+    "TextContentAnnotations": {
+      "title": "Annotations",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "audience": {
+          "title": "Audience",
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {
+            "$ref": "#/components/schemas/AnnotationsAudienceItem"
+          }
+        },
+        "priority": {
+          "title": "Priority",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "lastModified": {
+          "title": "Lastmodified",
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "description": "Optional annotations the client can use to inform how objects are used or displayed.",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/Annotations"
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
     "TicketCreatedEventResponseAuthor": {
@@ -233863,6 +235985,10 @@
       },
       "description": "Scope per data collection item ID. Missing keys default to conversation scope."
     },
+    "AgentResponseMetadataClientEventDataMetadata": {
+      "title": "Metadata",
+      "type": "object"
+    },
     "AgentWorkflowRequestModelEdges": {
       "title": "Edges",
       "type": "object",
@@ -233967,6 +236093,20 @@
       "additionalProperties": {
         "$ref": "#/components/schemas/ApiIntegrationWebhookOverridesRequestHeadersAdditionalProperties"
       }
+    },
+    "AudioContentMeta": {
+      "title": "Meta",
+      "type": [
+        "null",
+        "object"
+      ]
+    },
+    "BlobResourceContentsMeta": {
+      "title": "Meta",
+      "type": [
+        "null",
+        "object"
+      ]
     },
     "BodyCreateDubbingLanguageTargetV1DubbingProjectProjectIdLanguagePostTranslations": {
       "title": "Translations",
@@ -234477,6 +236617,13 @@
       ],
       "description": "A dictionary of dynamic variable placeholders and their values"
     },
+    "EmbeddedResourceMeta": {
+      "title": "Meta",
+      "type": [
+        "null",
+        "object"
+      ]
+    },
     "EndProcedureToolConfigProcedures": {
       "title": "Procedures",
       "type": "object",
@@ -234604,6 +236751,13 @@
       "title": "Dynamic Variables",
       "type": "object",
       "description": "Dynamic variables to replace in the agent config during testing"
+    },
+    "ImageContentMeta": {
+      "title": "Meta",
+      "type": [
+        "null",
+        "object"
+      ]
     },
     "InboundSipTrunkConfigRequestModelAttributesToHeaders": {
       "title": "Attributes To Headers",
@@ -234735,6 +236889,25 @@
       "title": "Input Schema",
       "type": "object",
       "description": "The input schema of the MCP tool (the schema defined on the MCP server before ElevenLabs does any extra processing)"
+    },
+    "McpToolCallClientEventAwaitingApprovalDataParameters": {
+      "title": "Parameters",
+      "type": "object"
+    },
+    "McpToolCallClientEventFailureDataParameters": {
+      "title": "Parameters",
+      "type": "object"
+    },
+    "McpToolCallClientEventLoadingDataParameters": {
+      "title": "Parameters",
+      "type": "object"
+    },
+    "McpToolCallClientEventSuccessDataParameters": {
+      "title": "Parameters",
+      "type": "object"
+    },
+    "McpToolCallClientEventSuccessDataResultItem": {
+      "type": "object"
     },
     "McpToolConfigInputMcpInputSchema": {
       "title": "Mcp Input Schema",
@@ -235087,6 +237260,13 @@
       },
       "description": "Your own key-value pairs for the workspace."
     },
+    "ResourceLinkMeta": {
+      "title": "Meta",
+      "type": [
+        "null",
+        "object"
+      ]
+    },
     "ResourceMetadataResponseModelRoleToGroupIds": {
       "title": "Role To Group Ids",
       "type": "object",
@@ -235265,6 +237445,20 @@
         "$ref": "#/components/schemas/TemplateOutput"
       },
       "description": "The run\u0027s outputs, keyed by output port id. Each is a \u0060TemplateOutput\u0060 discriminated on \u0060type\u0060, the \u0060type\u0060 of its port\u0027s \u0060content_schema\u0060."
+    },
+    "TextContentMeta": {
+      "title": "Meta",
+      "type": [
+        "null",
+        "object"
+      ]
+    },
+    "TextResourceContentsMeta": {
+      "title": "Meta",
+      "type": [
+        "null",
+        "object"
+      ]
     },
     "ToolInputSchema": {
       "title": "Inputschema",
@@ -236144,12 +238338,61 @@
         }
       }
     },
+    "AudioContentMetaProperty": {
+      "title": "Meta",
+      "type": [
+        "null",
+        "object"
+      ]
+    },
+    "BlobResourceContentsMetaProperty": {
+      "title": "Meta",
+      "type": [
+        "null",
+        "object"
+      ]
+    },
+    "EmbeddedResourceMetaProperty": {
+      "title": "Meta",
+      "type": [
+        "null",
+        "object"
+      ]
+    },
+    "ImageContentMetaProperty": {
+      "title": "Meta",
+      "type": [
+        "null",
+        "object"
+      ]
+    },
     "OTelAttributeValueProperty": {
       "title": "Value",
       "type": "object",
       "additionalProperties": {
         "$ref": "#/components/schemas/OTelAttributeValueAdditionalProperties"
       }
+    },
+    "ResourceLinkMetaProperty": {
+      "title": "Meta",
+      "type": [
+        "null",
+        "object"
+      ]
+    },
+    "TextContentMetaProperty": {
+      "title": "Meta",
+      "type": [
+        "null",
+        "object"
+      ]
+    },
+    "TextResourceContentsMetaProperty": {
+      "title": "Meta",
+      "type": [
+        "null",
+        "object"
+      ]
     },
     "AddOperatorType": {
       "title": "Type",
@@ -236529,6 +238772,24 @@
         ]
       }
     },
+    "AgentResponseMetadataType": {
+      "title": "Type",
+      "enum": [
+        "agent_response_metadata"
+      ],
+      "type": "string",
+      "x-client-original-const": "agent_response_metadata",
+      "x-ms-enum": {
+        "name": "AgentResponseMetadataType",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "agent_response_metadata",
+            "name": "AgentResponseMetadata"
+          }
+        ]
+      }
+    },
     "AgentToolRequestType": {
       "title": "Type",
       "enum": [
@@ -236547,6 +238808,24 @@
         ]
       }
     },
+    "AgentToolResponseFullPayloadType": {
+      "title": "Type",
+      "enum": [
+        "agent_tool_response_full_payload"
+      ],
+      "type": "string",
+      "x-client-original-const": "agent_tool_response_full_payload",
+      "x-ms-enum": {
+        "name": "AgentToolResponseFullPayloadType",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "agent_tool_response_full_payload",
+            "name": "AgentToolResponseFullPayload"
+          }
+        ]
+      }
+    },
     "AgentToolResponseType": {
       "title": "Type",
       "enum": [
@@ -236561,6 +238840,27 @@
           {
             "value": "agent_tool_response",
             "name": "AgentToolResponse"
+          }
+        ]
+      }
+    },
+    "AnnotationsAudienceItem": {
+      "enum": [
+        "user",
+        "assistant"
+      ],
+      "type": "string",
+      "x-ms-enum": {
+        "name": "AnnotationsAudienceItem",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "user",
+            "name": "User"
+          },
+          {
+            "value": "assistant",
+            "name": "Assistant"
           }
         ]
       }
@@ -236646,6 +238946,24 @@
       "x-client-original-const": "audio",
       "x-ms-enum": {
         "name": "AudioType",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "audio",
+            "name": "Audio"
+          }
+        ]
+      }
+    },
+    "AudioSchemaType": {
+      "title": "Type",
+      "enum": [
+        "audio"
+      ],
+      "type": "string",
+      "x-client-original-const": "audio",
+      "x-ms-enum": {
+        "name": "AudioSchemaType",
         "modelAsString": false,
         "values": [
           {
@@ -236923,6 +239241,24 @@
           {
             "value": "constant",
             "name": "Constant"
+          }
+        ]
+      }
+    },
+    "ContextUsageType": {
+      "title": "Type",
+      "enum": [
+        "context_usage"
+      ],
+      "type": "string",
+      "x-client-original-const": "context_usage",
+      "x-ms-enum": {
+        "name": "ContextUsageType",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "context_usage",
+            "name": "ContextUsage"
           }
         ]
       }
@@ -237756,6 +240092,24 @@
         ]
       }
     },
+    "ResourceType": {
+      "title": "Type",
+      "enum": [
+        "resource"
+      ],
+      "type": "string",
+      "x-client-original-const": "resource",
+      "x-ms-enum": {
+        "name": "ResourceType",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "resource",
+            "name": "Resource"
+          }
+        ]
+      }
+    },
     "EndCallSystemToolType": {
       "title": "System Tool Type",
       "enum": [
@@ -238255,6 +240609,24 @@
         ]
       }
     },
+    "ImageContentType": {
+      "title": "Type",
+      "enum": [
+        "image"
+      ],
+      "type": "string",
+      "x-client-original-const": "image",
+      "x-ms-enum": {
+        "name": "ImageContentType",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "image",
+            "name": "Image"
+          }
+        ]
+      }
+    },
     "ImageSchemaType": {
       "title": "Type",
       "enum": [
@@ -238701,6 +241073,24 @@
           {
             "value": "list_transfer_rules",
             "name": "ListTransferRules"
+          }
+        ]
+      }
+    },
+    "McpToolCallType": {
+      "title": "Type",
+      "enum": [
+        "mcp_tool_call"
+      ],
+      "type": "string",
+      "x-client-original-const": "mcp_tool_call",
+      "x-ms-enum": {
+        "name": "McpToolCallType",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "mcp_tool_call",
+            "name": "McpToolCall"
           }
         ]
       }
@@ -239494,6 +241884,24 @@
         ]
       }
     },
+    "ResourceLinkType": {
+      "title": "Type",
+      "enum": [
+        "resource_link"
+      ],
+      "type": "string",
+      "x-client-original-const": "resource_link",
+      "x-ms-enum": {
+        "name": "ResourceLinkType",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "resource_link",
+            "name": "ResourceLink"
+          }
+        ]
+      }
+    },
     "ResponseUnitTestModelType": {
       "title": "Type",
       "enum": [
@@ -240123,6 +242531,24 @@
           {
             "value": "testing_tool_result",
             "name": "TestingToolResult"
+          }
+        ]
+      }
+    },
+    "TextContentType": {
+      "title": "Type",
+      "enum": [
+        "text"
+      ],
+      "type": "string",
+      "x-client-original-const": "text",
+      "x-ms-enum": {
+        "name": "TextContentType",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "text",
+            "name": "Text"
           }
         ]
       }
@@ -253812,6 +256238,126 @@
       },
       "required": [
         "client_tool_call",
+        "type"
+      ]
+    },
+    "StreamEnvelopeEventOneOf8": {
+      "type": "object",
+      "properties": {
+        "context_usage_event": {
+          "$ref": "#/components/schemas/ContextUsageClientEventData"
+        },
+        "type": {
+          "title": "Type",
+          "enum": [
+            "context_usage"
+          ],
+          "type": "string",
+          "x-client-original-const": "context_usage",
+          "x-ms-enum": {
+            "name": "Type",
+            "modelAsString": false,
+            "values": [
+              {
+                "value": "context_usage",
+                "name": "ContextUsage"
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "context_usage_event",
+        "type"
+      ]
+    },
+    "StreamEnvelopeEventOneOf9": {
+      "type": "object",
+      "properties": {
+        "mcp_tool_call": {
+          "$ref": "#/components/schemas/McpToolCallClientEventMcpToolCall"
+        },
+        "type": {
+          "title": "Type",
+          "enum": [
+            "mcp_tool_call"
+          ],
+          "type": "string",
+          "x-client-original-const": "mcp_tool_call",
+          "x-ms-enum": {
+            "name": "Type",
+            "modelAsString": false,
+            "values": [
+              {
+                "value": "mcp_tool_call",
+                "name": "McpToolCall"
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "mcp_tool_call",
+        "type"
+      ]
+    },
+    "StreamEnvelopeEventOneOf10": {
+      "type": "object",
+      "properties": {
+        "agent_tool_response_full_payload": {
+          "$ref": "#/components/schemas/AgentToolResponseFullPayloadClientEventData"
+        },
+        "type": {
+          "title": "Type",
+          "enum": [
+            "agent_tool_response_full_payload"
+          ],
+          "type": "string",
+          "x-client-original-const": "agent_tool_response_full_payload",
+          "x-ms-enum": {
+            "name": "Type",
+            "modelAsString": false,
+            "values": [
+              {
+                "value": "agent_tool_response_full_payload",
+                "name": "AgentToolResponseFullPayload"
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "agent_tool_response_full_payload",
+        "type"
+      ]
+    },
+    "StreamEnvelopeEventOneOf11": {
+      "type": "object",
+      "properties": {
+        "agent_response_metadata_event": {
+          "$ref": "#/components/schemas/AgentResponseMetadataClientEventData"
+        },
+        "type": {
+          "title": "Type",
+          "enum": [
+            "agent_response_metadata"
+          ],
+          "type": "string",
+          "x-client-original-const": "agent_response_metadata",
+          "x-ms-enum": {
+            "name": "Type",
+            "modelAsString": false,
+            "values": [
+              {
+                "value": "agent_response_metadata",
+                "name": "AgentResponseMetadata"
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "agent_response_metadata_event",
         "type"
       ]
     },

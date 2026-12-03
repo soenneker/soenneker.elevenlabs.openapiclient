@@ -54,9 +54,13 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
                 "agent_chat_response_part" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.StreamEnvelopeEventOneOf2Variant(),
                 "agent_reasoning_response_part" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.StreamEnvelopeEventOneOf3Variant(),
                 "agent_response" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.StreamEnvelopeEventOneOf4Variant(),
+                "agent_response_metadata" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.StreamEnvelopeEventOneOf11Variant(),
                 "agent_tool_request" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.StreamEnvelopeEventOneOf5Variant(),
                 "agent_tool_response" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.StreamEnvelopeEventOneOf6Variant(),
+                "agent_tool_response_full_payload" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.StreamEnvelopeEventOneOf10Variant(),
                 "client_tool_call" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.StreamEnvelopeEventOneOf7Variant(),
+                "context_usage" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.StreamEnvelopeEventOneOf8Variant(),
+                "mcp_tool_call" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.StreamEnvelopeEventOneOf9Variant(),
                 "stream_ended" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.StreamEnvelopeEventOneOf1Variant(),
                 _ => new global::Soenneker.ElevenLabs.OpenApiClient.Models.StreamEnvelopeEvent(),
             };

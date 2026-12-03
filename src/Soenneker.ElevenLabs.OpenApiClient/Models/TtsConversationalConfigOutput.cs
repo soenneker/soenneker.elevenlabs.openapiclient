@@ -139,7 +139,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             AdditionalData = new Dictionary<string, object>();
             CloneStrength = 0.0;
             EnablePhonemeTags = true;
-            ExpressiveMode = true;
+            ExpressiveMode = false;
             SimilarityBoost = 0.8;
             Speed = 1.0;
             Stability = 0.5;

@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.ElevenLabs.OpenApiClient.Models
 {
     /// <summary>
-    /// Request body for the OpenAI GPT Image 1 model.
+    /// Request body for the OpenAI GPT Image 1 model. This model was retired onOctober 23, 2026, and requests that name it are refused. Use`gpt-image-2.5-sunburst` instead.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ImageGenerationRequestGptImage1Request : global::Soenneker.ElevenLabs.OpenApiClient.Models.ImageGenerationRequest, IParsable
