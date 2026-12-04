@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf15Variant_result_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "knowledge_base_rag_success")]
+        [EnumMember(Value = "update_state_success")]
         #pragma warning disable CS1591
-        KnowledgeBaseRagSuccess,
+        UpdateStateSuccess,
         #pragma warning restore CS1591
     }
 }

@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum SmbToolConfigParamsOneOf68Variant_smb_tool_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "get_analytics_summary")]
+        [EnumMember(Value = "update_agent_config")]
         #pragma warning disable CS1591
-        GetAnalyticsSummary,
+        UpdateAgentConfig,
         #pragma warning restore CS1591
     }
 }

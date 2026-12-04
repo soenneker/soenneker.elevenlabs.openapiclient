@@ -47,8 +47,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         private string _explicitNullValueProcedureId = default!;
 #endif
         /// <summary>The status property</summary>
-        public global::Soenneker.ElevenLabs.OpenApiClient.Models.EndProcedureToolErrorStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
-        private global::Soenneker.ElevenLabs.OpenApiClient.Models.EndProcedureToolErrorStatus? _explicitNullValueStatus = default!;
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.StartProcedureToolErrorStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.StartProcedureToolErrorStatus? _explicitNullValueStatus = default!;
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -69,7 +69,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             {
                 { "message", n => { Message = n.GetStringValue(); } },
                 { "procedure_id", n => { ProcedureId = n.GetStringValue(); } },
-                { "status", n => { Status = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.EndProcedureToolErrorStatus>(); } },
+                { "status", n => { Status = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.StartProcedureToolErrorStatus>(); } },
             };
         }
         /// <summary>
@@ -82,7 +82,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             base.Serialize(writer);
             writer.WriteStringValue("message", Message);
             writer.WriteStringValue("procedure_id", ProcedureId);
-            writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.EndProcedureToolErrorStatus>("status", Status);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.StartProcedureToolErrorStatus>("status", Status);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

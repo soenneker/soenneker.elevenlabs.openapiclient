@@ -18,21 +18,30 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public override void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
             base.CaptureExplicitNulls(parseNode);
+            if (parseNode.GetChildNode("chunk_count") is null) { _explicitNullValueChunkCount = default!; _explicitNullProperties?.Remove("chunk_count"); }
+            else if (parseNode.GetChildNode("chunk_count") is { } nullNodeChunkCount && nullNodeChunkCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ChunkCount = null;
+            if (parseNode.GetChildNode("chunks") is null) { _explicitNullValueChunks = default!; _explicitNullProperties?.Remove("chunks"); }
+            else if (parseNode.GetChildNode("chunks") is { } nullNodeChunks && nullNodeChunks.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Chunks = null;
             if (parseNode.GetChildNode("message") is null) { _explicitNullValueMessage = default!; _explicitNullProperties?.Remove("message"); }
             else if (parseNode.GetChildNode("message") is { } nullNodeMessage && nullNodeMessage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Message = null;
-            if (parseNode.GetChildNode("procedure_entry_workflow_node") is null) { _explicitNullValueProcedureEntryWorkflowNode = default!; _explicitNullProperties?.Remove("procedure_entry_workflow_node"); }
-            else if (parseNode.GetChildNode("procedure_entry_workflow_node") is { } nullNodeProcedureEntryWorkflowNode && nullNodeProcedureEntryWorkflowNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProcedureEntryWorkflowNode = null;
-            if (parseNode.GetChildNode("procedure_id") is null) { _explicitNullValueProcedureId = default!; _explicitNullProperties?.Remove("procedure_id"); }
-            else if (parseNode.GetChildNode("procedure_id") is { } nullNodeProcedureId && nullNodeProcedureId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProcedureId = null;
-            if (parseNode.GetChildNode("procedure_name") is null) { _explicitNullValueProcedureName = default!; _explicitNullProperties?.Remove("procedure_name"); }
-            else if (parseNode.GetChildNode("procedure_name") is { } nullNodeProcedureName && nullNodeProcedureName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProcedureName = null;
-            if (parseNode.GetChildNode("procedure_return_workflow_node") is null) { _explicitNullValueProcedureReturnWorkflowNode = default!; _explicitNullProperties?.Remove("procedure_return_workflow_node"); }
-            else if (parseNode.GetChildNode("procedure_return_workflow_node") is { } nullNodeProcedureReturnWorkflowNode && nullNodeProcedureReturnWorkflowNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProcedureReturnWorkflowNode = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
         }
 
-        /// <summary>The message property</summary>
+        /// <summary>Number of relevant chunks retrieved</summary>
+        public int? ChunkCount { get => _explicitNullValueChunkCount; set { _explicitNullValueChunkCount = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("chunk_count"); else _explicitNullProperties?.Remove("chunk_count"); } }
+        private int? _explicitNullValueChunkCount = default!;
+        /// <summary>Retrieved chunks; populated only in the rag-result-in-tool-result mode</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.KnowledgeBaseRagChunkModel>? Chunks { get => _explicitNullValueChunks; set { _explicitNullValueChunks = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("chunks"); else _explicitNullProperties?.Remove("chunks"); } }
+        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.KnowledgeBaseRagChunkModel>? _explicitNullValueChunks = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.KnowledgeBaseRagChunkModel> Chunks { get => _explicitNullValueChunks; set { _explicitNullValueChunks = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("chunks"); else _explicitNullProperties?.Remove("chunks"); } }
+        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.KnowledgeBaseRagChunkModel> _explicitNullValueChunks = default!;
+#endif
+        /// <summary>Human-readable status for the LLM about the search results</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Message { get => _explicitNullValueMessage; set { _explicitNullValueMessage = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("message"); else _explicitNullProperties?.Remove("message"); } }
@@ -42,55 +51,17 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public string Message { get => _explicitNullValueMessage; set { _explicitNullValueMessage = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("message"); else _explicitNullProperties?.Remove("message"); } }
         private string _explicitNullValueMessage = default!;
 #endif
-        /// <summary>The procedure_entry_workflow_node property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ProcedureEntryWorkflowNode { get => _explicitNullValueProcedureEntryWorkflowNode; set { _explicitNullValueProcedureEntryWorkflowNode = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("procedure_entry_workflow_node"); else _explicitNullProperties?.Remove("procedure_entry_workflow_node"); } }
-        private string? _explicitNullValueProcedureEntryWorkflowNode = default!;
-#nullable restore
-#else
-        public string ProcedureEntryWorkflowNode { get => _explicitNullValueProcedureEntryWorkflowNode; set { _explicitNullValueProcedureEntryWorkflowNode = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("procedure_entry_workflow_node"); else _explicitNullProperties?.Remove("procedure_entry_workflow_node"); } }
-        private string _explicitNullValueProcedureEntryWorkflowNode = default!;
-#endif
-        /// <summary>The procedure_id property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ProcedureId { get => _explicitNullValueProcedureId; set { _explicitNullValueProcedureId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("procedure_id"); else _explicitNullProperties?.Remove("procedure_id"); } }
-        private string? _explicitNullValueProcedureId = default!;
-#nullable restore
-#else
-        public string ProcedureId { get => _explicitNullValueProcedureId; set { _explicitNullValueProcedureId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("procedure_id"); else _explicitNullProperties?.Remove("procedure_id"); } }
-        private string _explicitNullValueProcedureId = default!;
-#endif
-        /// <summary>The procedure_name property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ProcedureName { get => _explicitNullValueProcedureName; set { _explicitNullValueProcedureName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("procedure_name"); else _explicitNullProperties?.Remove("procedure_name"); } }
-        private string? _explicitNullValueProcedureName = default!;
-#nullable restore
-#else
-        public string ProcedureName { get => _explicitNullValueProcedureName; set { _explicitNullValueProcedureName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("procedure_name"); else _explicitNullProperties?.Remove("procedure_name"); } }
-        private string _explicitNullValueProcedureName = default!;
-#endif
-        /// <summary>The procedure_return_workflow_node property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ProcedureReturnWorkflowNode { get => _explicitNullValueProcedureReturnWorkflowNode; set { _explicitNullValueProcedureReturnWorkflowNode = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("procedure_return_workflow_node"); else _explicitNullProperties?.Remove("procedure_return_workflow_node"); } }
-        private string? _explicitNullValueProcedureReturnWorkflowNode = default!;
-#nullable restore
-#else
-        public string ProcedureReturnWorkflowNode { get => _explicitNullValueProcedureReturnWorkflowNode; set { _explicitNullValueProcedureReturnWorkflowNode = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("procedure_return_workflow_node"); else _explicitNullProperties?.Remove("procedure_return_workflow_node"); } }
-        private string _explicitNullValueProcedureReturnWorkflowNode = default!;
-#endif
         /// <summary>The status property</summary>
-        public global::Soenneker.ElevenLabs.OpenApiClient.Models.StartProcedureToolResultSuccessModelStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
-        private global::Soenneker.ElevenLabs.OpenApiClient.Models.StartProcedureToolResultSuccessModelStatus? _explicitNullValueStatus = default!;
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.KnowledgeBaseRagToolStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.KnowledgeBaseRagToolStatus? _explicitNullValueStatus = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf17Variant"/> and sets the default values.
         /// </summary>
         public ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf17Variant() : base()
         {
-            Message = "Procedure is now started. Follow its instructions from the <active-procedures> section of your system prompt.";
+            ChunkCount = 0;
+            Message = "Referenced knowledge base.";
+            Status = global::Soenneker.ElevenLabs.OpenApiClient.Models.KnowledgeBaseRagToolStatus.Success;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -110,12 +81,10 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
+                { "chunk_count", n => { ChunkCount = n.GetIntValue(); } },
+                { "chunks", n => { Chunks = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.KnowledgeBaseRagChunkModel>(global::Soenneker.ElevenLabs.OpenApiClient.Models.KnowledgeBaseRagChunkModel.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "message", n => { Message = n.GetStringValue(); } },
-                { "procedure_entry_workflow_node", n => { ProcedureEntryWorkflowNode = n.GetStringValue(); } },
-                { "procedure_id", n => { ProcedureId = n.GetStringValue(); } },
-                { "procedure_name", n => { ProcedureName = n.GetStringValue(); } },
-                { "procedure_return_workflow_node", n => { ProcedureReturnWorkflowNode = n.GetStringValue(); } },
-                { "status", n => { Status = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.StartProcedureToolResultSuccessModelStatus>(); } },
+                { "status", n => { Status = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.KnowledgeBaseRagToolStatus>(); } },
             };
         }
         /// <summary>
@@ -126,12 +95,10 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
+            writer.WriteIntValue("chunk_count", ChunkCount);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.KnowledgeBaseRagChunkModel>("chunks", Chunks);
             writer.WriteStringValue("message", Message);
-            writer.WriteStringValue("procedure_entry_workflow_node", ProcedureEntryWorkflowNode);
-            writer.WriteStringValue("procedure_id", ProcedureId);
-            writer.WriteStringValue("procedure_name", ProcedureName);
-            writer.WriteStringValue("procedure_return_workflow_node", ProcedureReturnWorkflowNode);
-            writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.StartProcedureToolResultSuccessModelStatus>("status", Status);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.KnowledgeBaseRagToolStatus>("status", Status);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

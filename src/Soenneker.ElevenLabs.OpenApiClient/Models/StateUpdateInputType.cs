@@ -5,12 +5,12 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public enum ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf16Variant_result_type
+    public enum StateUpdateInputType
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "knowledge_base_success")]
+        [EnumMember(Value = "dynamic_variable")]
         #pragma warning disable CS1591
-        KnowledgeBaseSuccess,
+        DynamicVariable,
         #pragma warning restore CS1591
     }
 }

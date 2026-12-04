@@ -30,6 +30,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("transfer_to_agent") is { } nullNodeTransferToAgent && nullNodeTransferToAgent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TransferToAgent = null;
             if (parseNode.GetChildNode("transfer_to_number") is null) { _explicitNullValueTransferToNumber = default!; _explicitNullProperties?.Remove("transfer_to_number"); }
             else if (parseNode.GetChildNode("transfer_to_number") is { } nullNodeTransferToNumber && nullNodeTransferToNumber.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TransferToNumber = null;
+            if (parseNode.GetChildNode("update_state") is null) { _explicitNullValueUpdateState = default!; _explicitNullProperties?.Remove("update_state"); }
+            else if (parseNode.GetChildNode("update_state") is { } nullNodeUpdateState && nullNodeUpdateState.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpdateState = null;
             if (parseNode.GetChildNode("voicemail_detection") is null) { _explicitNullValueVoicemailDetection = default!; _explicitNullProperties?.Remove("voicemail_detection"); }
             else if (parseNode.GetChildNode("voicemail_detection") is { } nullNodeVoicemailDetection && nullNodeVoicemailDetection.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VoicemailDetection = null;
         }
@@ -96,6 +98,16 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputTransferToNumber TransferToNumber { get => _explicitNullValueTransferToNumber; set { _explicitNullValueTransferToNumber = value; AdditionalData?.Remove("transfer_to_number"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("transfer_to_number"); else _explicitNullProperties?.Remove("transfer_to_number"); } }
         private global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputTransferToNumber _explicitNullValueTransferToNumber = default!;
 #endif
+        /// <summary>The update state tool</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputUpdateState? UpdateState { get => _explicitNullValueUpdateState; set { _explicitNullValueUpdateState = value; AdditionalData?.Remove("update_state"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("update_state"); else _explicitNullProperties?.Remove("update_state"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputUpdateState? _explicitNullValueUpdateState = default!;
+#nullable restore
+#else
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputUpdateState UpdateState { get => _explicitNullValueUpdateState; set { _explicitNullValueUpdateState = value; AdditionalData?.Remove("update_state"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("update_state"); else _explicitNullProperties?.Remove("update_state"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputUpdateState _explicitNullValueUpdateState = default!;
+#endif
         /// <summary>The voicemail detection tool</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -129,7 +141,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "end_call", n => { EndCall = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputEndCall>(global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputEndCall.CreateFromDiscriminatorValue); } },
                 { "language_detection", n => { LanguageDetection = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputLanguageDetection>(global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputLanguageDetection.CreateFromDiscriminatorValue); } },
@@ -137,6 +149,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
                 { "skip_turn", n => { SkipTurn = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputSkipTurn>(global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputSkipTurn.CreateFromDiscriminatorValue); } },
                 { "transfer_to_agent", n => { TransferToAgent = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputTransferToAgent>(global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputTransferToAgent.CreateFromDiscriminatorValue); } },
                 { "transfer_to_number", n => { TransferToNumber = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputTransferToNumber>(global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputTransferToNumber.CreateFromDiscriminatorValue); } },
+                { "update_state", n => { UpdateState = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputUpdateState>(global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputUpdateState.CreateFromDiscriminatorValue); } },
                 { "voicemail_detection", n => { VoicemailDetection = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputVoicemailDetection>(global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputVoicemailDetection.CreateFromDiscriminatorValue); } },
             };
         }
@@ -153,6 +166,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputSkipTurn>("skip_turn", SkipTurn);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputTransferToAgent>("transfer_to_agent", TransferToAgent);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputTransferToNumber>("transfer_to_number", TransferToNumber);
+            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputUpdateState>("update_state", UpdateState);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputVoicemailDetection>("voicemail_detection", VoicemailDetection);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

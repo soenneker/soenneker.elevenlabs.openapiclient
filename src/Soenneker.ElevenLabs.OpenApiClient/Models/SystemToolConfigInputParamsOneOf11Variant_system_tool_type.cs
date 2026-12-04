@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum SystemToolConfigInputParamsOneOf11Variant_system_tool_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "end_procedure")]
+        [EnumMember(Value = "start_procedure")]
         #pragma warning disable CS1591
-        EndProcedure,
+        StartProcedure,
         #pragma warning restore CS1591
     }
 }

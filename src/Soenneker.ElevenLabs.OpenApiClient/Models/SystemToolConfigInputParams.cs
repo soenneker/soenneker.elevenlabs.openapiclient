@@ -52,15 +52,16 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             return mappingValue switch
             {
                 "end_call" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.SystemToolConfigInputParamsOneOf1Variant(),
-                "end_procedure" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.SystemToolConfigInputParamsOneOf11Variant(),
-                "knowledge_base" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.SystemToolConfigInputParamsOneOf9Variant(),
-                "knowledge_base_rag" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.SystemToolConfigInputParamsOneOf8Variant(),
+                "end_procedure" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.SystemToolConfigInputParamsOneOf12Variant(),
+                "knowledge_base" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.SystemToolConfigInputParamsOneOf10Variant(),
+                "knowledge_base_rag" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.SystemToolConfigInputParamsOneOf9Variant(),
                 "language_detection" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.SystemToolConfigInputParamsOneOf2Variant(),
                 "play_keypad_touch_tone" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.SystemToolConfigInputParamsOneOf6Variant(),
                 "skip_turn" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.SystemToolConfigInputParamsOneOf5Variant(),
-                "start_procedure" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.SystemToolConfigInputParamsOneOf10Variant(),
+                "start_procedure" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.SystemToolConfigInputParamsOneOf11Variant(),
                 "transfer_to_agent" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.SystemToolConfigInputParamsOneOf3Variant(),
                 "transfer_to_number" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.SystemToolConfigInputParamsOneOf4Variant(),
+                "update_state" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.SystemToolConfigInputParamsOneOf8Variant(),
                 "voicemail_detection" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.SystemToolConfigInputParamsOneOf7Variant(),
                 _ => new global::Soenneker.ElevenLabs.OpenApiClient.Models.SystemToolConfigInputParams(),
             };

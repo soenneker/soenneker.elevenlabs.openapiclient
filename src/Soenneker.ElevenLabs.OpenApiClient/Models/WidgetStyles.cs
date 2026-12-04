@@ -53,6 +53,18 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("dropdown_sheet_radius") is { } nullNodeDropdownSheetRadius && nullNodeDropdownSheetRadius.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DropdownSheetRadius = null;
             if (parseNode.GetChildNode("input_radius") is null) { _explicitNullValueInputRadius = default!; _explicitNullProperties?.Remove("input_radius"); }
             else if (parseNode.GetChildNode("input_radius") is { } nullNodeInputRadius && nullNodeInputRadius.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InputRadius = null;
+            if (parseNode.GetChildNode("launcher_base") is null) { _explicitNullValueLauncherBase = default!; _explicitNullProperties?.Remove("launcher_base"); }
+            else if (parseNode.GetChildNode("launcher_base") is { } nullNodeLauncherBase && nullNodeLauncherBase.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LauncherBase = null;
+            if (parseNode.GetChildNode("launcher_base_active") is null) { _explicitNullValueLauncherBaseActive = default!; _explicitNullProperties?.Remove("launcher_base_active"); }
+            else if (parseNode.GetChildNode("launcher_base_active") is { } nullNodeLauncherBaseActive && nullNodeLauncherBaseActive.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LauncherBaseActive = null;
+            if (parseNode.GetChildNode("launcher_base_border") is null) { _explicitNullValueLauncherBaseBorder = default!; _explicitNullProperties?.Remove("launcher_base_border"); }
+            else if (parseNode.GetChildNode("launcher_base_border") is { } nullNodeLauncherBaseBorder && nullNodeLauncherBaseBorder.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LauncherBaseBorder = null;
+            if (parseNode.GetChildNode("launcher_base_hover") is null) { _explicitNullValueLauncherBaseHover = default!; _explicitNullProperties?.Remove("launcher_base_hover"); }
+            else if (parseNode.GetChildNode("launcher_base_hover") is { } nullNodeLauncherBaseHover && nullNodeLauncherBaseHover.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LauncherBaseHover = null;
+            if (parseNode.GetChildNode("launcher_base_primary") is null) { _explicitNullValueLauncherBasePrimary = default!; _explicitNullProperties?.Remove("launcher_base_primary"); }
+            else if (parseNode.GetChildNode("launcher_base_primary") is { } nullNodeLauncherBasePrimary && nullNodeLauncherBasePrimary.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LauncherBasePrimary = null;
+            if (parseNode.GetChildNode("launcher_base_subtle") is null) { _explicitNullValueLauncherBaseSubtle = default!; _explicitNullProperties?.Remove("launcher_base_subtle"); }
+            else if (parseNode.GetChildNode("launcher_base_subtle") is { } nullNodeLauncherBaseSubtle && nullNodeLauncherBaseSubtle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LauncherBaseSubtle = null;
             if (parseNode.GetChildNode("overlay_padding") is null) { _explicitNullValueOverlayPadding = default!; _explicitNullProperties?.Remove("overlay_padding"); }
             else if (parseNode.GetChildNode("overlay_padding") is { } nullNodeOverlayPadding && nullNodeOverlayPadding.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OverlayPadding = null;
             if (parseNode.GetChildNode("sheet_radius") is null) { _explicitNullValueSheetRadius = default!; _explicitNullProperties?.Remove("sheet_radius"); }
@@ -206,6 +218,66 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>The radius of the input fields.</summary>
         public double? InputRadius { get => _explicitNullValueInputRadius; set { _explicitNullValueInputRadius = value; AdditionalData?.Remove("input_radius"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input_radius"); else _explicitNullProperties?.Remove("input_radius"); } }
         private double? _explicitNullValueInputRadius = default!;
+        /// <summary>The launcher background color. Defaults to base.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LauncherBase { get => _explicitNullValueLauncherBase; set { _explicitNullValueLauncherBase = value; AdditionalData?.Remove("launcher_base"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("launcher_base"); else _explicitNullProperties?.Remove("launcher_base"); } }
+        private string? _explicitNullValueLauncherBase = default!;
+#nullable restore
+#else
+        public string LauncherBase { get => _explicitNullValueLauncherBase; set { _explicitNullValueLauncherBase = value; AdditionalData?.Remove("launcher_base"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("launcher_base"); else _explicitNullProperties?.Remove("launcher_base"); } }
+        private string _explicitNullValueLauncherBase = default!;
+#endif
+        /// <summary>The color of the launcher background when active (clicked). Defaults to base_active.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LauncherBaseActive { get => _explicitNullValueLauncherBaseActive; set { _explicitNullValueLauncherBaseActive = value; AdditionalData?.Remove("launcher_base_active"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("launcher_base_active"); else _explicitNullProperties?.Remove("launcher_base_active"); } }
+        private string? _explicitNullValueLauncherBaseActive = default!;
+#nullable restore
+#else
+        public string LauncherBaseActive { get => _explicitNullValueLauncherBaseActive; set { _explicitNullValueLauncherBaseActive = value; AdditionalData?.Remove("launcher_base_active"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("launcher_base_active"); else _explicitNullProperties?.Remove("launcher_base_active"); } }
+        private string _explicitNullValueLauncherBaseActive = default!;
+#endif
+        /// <summary>The color of the border against the launcher background. Defaults to base_border.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LauncherBaseBorder { get => _explicitNullValueLauncherBaseBorder; set { _explicitNullValueLauncherBaseBorder = value; AdditionalData?.Remove("launcher_base_border"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("launcher_base_border"); else _explicitNullProperties?.Remove("launcher_base_border"); } }
+        private string? _explicitNullValueLauncherBaseBorder = default!;
+#nullable restore
+#else
+        public string LauncherBaseBorder { get => _explicitNullValueLauncherBaseBorder; set { _explicitNullValueLauncherBaseBorder = value; AdditionalData?.Remove("launcher_base_border"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("launcher_base_border"); else _explicitNullProperties?.Remove("launcher_base_border"); } }
+        private string _explicitNullValueLauncherBaseBorder = default!;
+#endif
+        /// <summary>The color of the launcher background when hovered. Defaults to base_hover.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LauncherBaseHover { get => _explicitNullValueLauncherBaseHover; set { _explicitNullValueLauncherBaseHover = value; AdditionalData?.Remove("launcher_base_hover"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("launcher_base_hover"); else _explicitNullProperties?.Remove("launcher_base_hover"); } }
+        private string? _explicitNullValueLauncherBaseHover = default!;
+#nullable restore
+#else
+        public string LauncherBaseHover { get => _explicitNullValueLauncherBaseHover; set { _explicitNullValueLauncherBaseHover = value; AdditionalData?.Remove("launcher_base_hover"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("launcher_base_hover"); else _explicitNullProperties?.Remove("launcher_base_hover"); } }
+        private string _explicitNullValueLauncherBaseHover = default!;
+#endif
+        /// <summary>The color of primary text against the launcher background. Defaults to base_primary.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LauncherBasePrimary { get => _explicitNullValueLauncherBasePrimary; set { _explicitNullValueLauncherBasePrimary = value; AdditionalData?.Remove("launcher_base_primary"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("launcher_base_primary"); else _explicitNullProperties?.Remove("launcher_base_primary"); } }
+        private string? _explicitNullValueLauncherBasePrimary = default!;
+#nullable restore
+#else
+        public string LauncherBasePrimary { get => _explicitNullValueLauncherBasePrimary; set { _explicitNullValueLauncherBasePrimary = value; AdditionalData?.Remove("launcher_base_primary"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("launcher_base_primary"); else _explicitNullProperties?.Remove("launcher_base_primary"); } }
+        private string _explicitNullValueLauncherBasePrimary = default!;
+#endif
+        /// <summary>The color of subtle text against the launcher background. Defaults to base_subtle.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LauncherBaseSubtle { get => _explicitNullValueLauncherBaseSubtle; set { _explicitNullValueLauncherBaseSubtle = value; AdditionalData?.Remove("launcher_base_subtle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("launcher_base_subtle"); else _explicitNullProperties?.Remove("launcher_base_subtle"); } }
+        private string? _explicitNullValueLauncherBaseSubtle = default!;
+#nullable restore
+#else
+        public string LauncherBaseSubtle { get => _explicitNullValueLauncherBaseSubtle; set { _explicitNullValueLauncherBaseSubtle = value; AdditionalData?.Remove("launcher_base_subtle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("launcher_base_subtle"); else _explicitNullProperties?.Remove("launcher_base_subtle"); } }
+        private string _explicitNullValueLauncherBaseSubtle = default!;
+#endif
         /// <summary>The padding around the edges of the viewport.</summary>
         public double? OverlayPadding { get => _explicitNullValueOverlayPadding; set { _explicitNullValueOverlayPadding = value; AdditionalData?.Remove("overlay_padding"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("overlay_padding"); else _explicitNullProperties?.Remove("overlay_padding"); } }
         private double? _explicitNullValueOverlayPadding = default!;
@@ -235,7 +307,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(20)
+            return new Dictionary<string, Action<IParseNode>>(26)
             {
                 { "accent", n => { Accent = n.GetStringValue(); } },
                 { "accent_active", n => { AccentActive = n.GetStringValue(); } },
@@ -255,6 +327,12 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
                 { "compact_sheet_radius", n => { CompactSheetRadius = n.GetDoubleValue(); } },
                 { "dropdown_sheet_radius", n => { DropdownSheetRadius = n.GetDoubleValue(); } },
                 { "input_radius", n => { InputRadius = n.GetDoubleValue(); } },
+                { "launcher_base", n => { LauncherBase = n.GetStringValue(); } },
+                { "launcher_base_active", n => { LauncherBaseActive = n.GetStringValue(); } },
+                { "launcher_base_border", n => { LauncherBaseBorder = n.GetStringValue(); } },
+                { "launcher_base_hover", n => { LauncherBaseHover = n.GetStringValue(); } },
+                { "launcher_base_primary", n => { LauncherBasePrimary = n.GetStringValue(); } },
+                { "launcher_base_subtle", n => { LauncherBaseSubtle = n.GetStringValue(); } },
                 { "overlay_padding", n => { OverlayPadding = n.GetDoubleValue(); } },
                 { "sheet_radius", n => { SheetRadius = n.GetDoubleValue(); } },
             };
@@ -284,6 +362,12 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             writer.WriteDoubleValue("compact_sheet_radius", CompactSheetRadius);
             writer.WriteDoubleValue("dropdown_sheet_radius", DropdownSheetRadius);
             writer.WriteDoubleValue("input_radius", InputRadius);
+            writer.WriteStringValue("launcher_base", LauncherBase);
+            writer.WriteStringValue("launcher_base_active", LauncherBaseActive);
+            writer.WriteStringValue("launcher_base_border", LauncherBaseBorder);
+            writer.WriteStringValue("launcher_base_hover", LauncherBaseHover);
+            writer.WriteStringValue("launcher_base_primary", LauncherBasePrimary);
+            writer.WriteStringValue("launcher_base_subtle", LauncherBaseSubtle);
             writer.WriteDoubleValue("overlay_padding", OverlayPadding);
             writer.WriteDoubleValue("sheet_radius", SheetRadius);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

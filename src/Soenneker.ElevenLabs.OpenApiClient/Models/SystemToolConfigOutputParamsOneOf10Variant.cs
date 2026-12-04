@@ -18,19 +18,19 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public override void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
             base.CaptureExplicitNulls(parseNode);
-            if (parseNode.GetChildNode("procedures") is null) { _explicitNullValueProcedures = default!; _explicitNullProperties?.Remove("procedures"); }
-            else if (parseNode.GetChildNode("procedures") is { } nullNodeProcedures && nullNodeProcedures.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Procedures = null;
+            if (parseNode.GetChildNode("enabled_strategies") is null) { _explicitNullValueEnabledStrategies = default!; _explicitNullProperties?.Remove("enabled_strategies"); }
+            else if (parseNode.GetChildNode("enabled_strategies") is { } nullNodeEnabledStrategies && nullNodeEnabledStrategies.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnabledStrategies = null;
         }
 
-        /// <summary>The procedures property</summary>
+        /// <summary>The enabled_strategies property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.ElevenLabs.OpenApiClient.Models.StartProcedureToolConfigProceduresProperty? Procedures { get => _explicitNullValueProcedures; set { _explicitNullValueProcedures = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("procedures"); else _explicitNullProperties?.Remove("procedures"); } }
-        private global::Soenneker.ElevenLabs.OpenApiClient.Models.StartProcedureToolConfigProceduresProperty? _explicitNullValueProcedures = default!;
+        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.SearchStrategy?>? EnabledStrategies { get => _explicitNullValueEnabledStrategies; set { _explicitNullValueEnabledStrategies = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enabled_strategies"); else _explicitNullProperties?.Remove("enabled_strategies"); } }
+        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.SearchStrategy?>? _explicitNullValueEnabledStrategies = default!;
 #nullable restore
 #else
-        public global::Soenneker.ElevenLabs.OpenApiClient.Models.StartProcedureToolConfigProceduresProperty Procedures { get => _explicitNullValueProcedures; set { _explicitNullValueProcedures = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("procedures"); else _explicitNullProperties?.Remove("procedures"); } }
-        private global::Soenneker.ElevenLabs.OpenApiClient.Models.StartProcedureToolConfigProceduresProperty _explicitNullValueProcedures = default!;
+        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.SearchStrategy?> EnabledStrategies { get => _explicitNullValueEnabledStrategies; set { _explicitNullValueEnabledStrategies = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enabled_strategies"); else _explicitNullProperties?.Remove("enabled_strategies"); } }
+        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.SearchStrategy?> _explicitNullValueEnabledStrategies = default!;
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -50,7 +50,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "procedures", n => { Procedures = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.StartProcedureToolConfigProceduresProperty>(global::Soenneker.ElevenLabs.OpenApiClient.Models.StartProcedureToolConfigProceduresProperty.CreateFromDiscriminatorValue); } },
+                { "enabled_strategies", n => { EnabledStrategies = n.GetCollectionOfEnumValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.SearchStrategy>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -61,7 +61,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
-            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.StartProcedureToolConfigProceduresProperty>("procedures", Procedures);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.SearchStrategy>("enabled_strategies", EnabledStrategies);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

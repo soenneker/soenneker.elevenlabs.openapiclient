@@ -47313,6 +47313,387 @@
         "x-fern-sdk-method-name": "complete_onboarding"
       }
     },
+    "/v1/reception/reseller/workspaces/{workspaceId}/team": {
+      "get": {
+        "tags": [
+          "smb",
+          "reception"
+        ],
+        "summary": "Get Reseller Workspace Team",
+        "description": "The workspace\u0027s members, pending invites and team cap.",
+        "operationId": "SmbResellerGetWorkspaceTeam",
+        "parameters": [
+          {
+            "name": "workspaceId",
+            "in": "path",
+            "description": "ID of the customer workspace. Returned when you provision one; list them with \u0060GET /v1/reception/reseller/workspaces\u0060.",
+            "required": true,
+            "schema": {
+              "examples": [
+                "3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93"
+              ],
+              "title": "Workspace Id",
+              "type": "string",
+              "description": "ID of the customer workspace. Returned when you provision one; list them with \u0060GET /v1/reception/reseller/workspaces\u0060."
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
+            "schema": {
+              "title": "Xi-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReceptionResellerWorkspaceTeamResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "reception",
+          "workspaces",
+          "team"
+        ],
+        "x-fern-sdk-method-name": "get"
+      }
+    },
+    "/v1/reception/reseller/workspaces/{workspaceId}/team/invites": {
+      "post": {
+        "tags": [
+          "smb",
+          "reception"
+        ],
+        "summary": "Invite Reseller Workspace Member",
+        "description": "Email an invite to join the workspace, within the plan\u0027s team limit. Returns the updated team.",
+        "operationId": "SmbResellerInviteWorkspaceMember",
+        "parameters": [
+          {
+            "name": "workspaceId",
+            "in": "path",
+            "description": "ID of the customer workspace. Returned when you provision one; list them with \u0060GET /v1/reception/reseller/workspaces\u0060.",
+            "required": true,
+            "schema": {
+              "examples": [
+                "3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93"
+              ],
+              "title": "Workspace Id",
+              "type": "string",
+              "description": "ID of the customer workspace. Returned when you provision one; list them with \u0060GET /v1/reception/reseller/workspaces\u0060."
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
+            "schema": {
+              "title": "Xi-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTeamInviteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReceptionResellerWorkspaceTeamResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "reception",
+          "workspaces",
+          "team"
+        ],
+        "x-fern-sdk-method-name": "invite"
+      }
+    },
+    "/v1/reception/reseller/workspaces/{workspaceId}/team/invites/resend": {
+      "post": {
+        "tags": [
+          "smb",
+          "reception"
+        ],
+        "summary": "Resend Reseller Workspace Invite",
+        "description": "Email a pending invite again. Returns the updated team.",
+        "operationId": "SmbResellerResendWorkspaceInvite",
+        "parameters": [
+          {
+            "name": "workspaceId",
+            "in": "path",
+            "description": "ID of the customer workspace. Returned when you provision one; list them with \u0060GET /v1/reception/reseller/workspaces\u0060.",
+            "required": true,
+            "schema": {
+              "examples": [
+                "3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93"
+              ],
+              "title": "Workspace Id",
+              "type": "string",
+              "description": "ID of the customer workspace. Returned when you provision one; list them with \u0060GET /v1/reception/reseller/workspaces\u0060."
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
+            "schema": {
+              "title": "Xi-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BodySmbResellerResendWorkspaceInvite"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReceptionResellerWorkspaceTeamResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "reception",
+          "workspaces",
+          "team"
+        ],
+        "x-fern-sdk-method-name": "resend_invite"
+      }
+    },
+    "/v1/reception/reseller/workspaces/{workspaceId}/team/invites/revoke": {
+      "post": {
+        "tags": [
+          "smb",
+          "reception"
+        ],
+        "summary": "Revoke Reseller Workspace Invite",
+        "description": "Cancel a pending invite, freeing its seat. Returns the updated team.",
+        "operationId": "SmbResellerRevokeWorkspaceInvite",
+        "parameters": [
+          {
+            "name": "workspaceId",
+            "in": "path",
+            "description": "ID of the customer workspace. Returned when you provision one; list them with \u0060GET /v1/reception/reseller/workspaces\u0060.",
+            "required": true,
+            "schema": {
+              "examples": [
+                "3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93"
+              ],
+              "title": "Workspace Id",
+              "type": "string",
+              "description": "ID of the customer workspace. Returned when you provision one; list them with \u0060GET /v1/reception/reseller/workspaces\u0060."
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
+            "schema": {
+              "title": "Xi-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BodySmbResellerRevokeWorkspaceInvite"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReceptionResellerWorkspaceTeamResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "reception",
+          "workspaces",
+          "team"
+        ],
+        "x-fern-sdk-method-name": "revoke_invite"
+      }
+    },
+    "/v1/reception/reseller/workspaces/{workspaceId}/team/members/{userId}": {
+      "delete": {
+        "tags": [
+          "smb",
+          "reception"
+        ],
+        "summary": "Remove Reseller Workspace Member",
+        "description": "Remove a member from the workspace. Their seat goes to a suspended member, if any. Returns the updated team.",
+        "operationId": "SmbResellerRemoveWorkspaceMember",
+        "parameters": [
+          {
+            "name": "workspaceId",
+            "in": "path",
+            "description": "ID of the customer workspace. Returned when you provision one; list them with \u0060GET /v1/reception/reseller/workspaces\u0060.",
+            "required": true,
+            "schema": {
+              "examples": [
+                "3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93"
+              ],
+              "title": "Workspace Id",
+              "type": "string",
+              "description": "ID of the customer workspace. Returned when you provision one; list them with \u0060GET /v1/reception/reseller/workspaces\u0060."
+            }
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "description": "User ID of the member to remove",
+            "required": true,
+            "schema": {
+              "title": "User Id",
+              "type": "string",
+              "description": "User ID of the member to remove"
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
+            "schema": {
+              "title": "Xi-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReceptionResellerWorkspaceTeamResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "reception",
+          "workspaces",
+          "team"
+        ],
+        "x-fern-sdk-method-name": "remove_member"
+      }
+    },
     "/v1/reception/reseller/workspaces/{workspaceId}/subscription": {
       "post": {
         "tags": [
@@ -47914,6 +48295,221 @@
           "billing"
         ],
         "x-fern-sdk-method-name": "list_upcoming_payments"
+      }
+    },
+    "/v1/reception/reseller/bulk-operations": {
+      "post": {
+        "tags": [
+          "smb",
+          "reception"
+        ],
+        "summary": "Create Reseller Bulk Operation",
+        "description": "Run one operation over up to 250 rows. Every row is checked first; then the batch runs in the background. Poll it for each row\u0027s outcome. \u0060provision_workspace\u0060 rows take the body of \u0060POST /v1/reception/reseller/workspaces\u0060, without \u0060idempotency_key\u0060.",
+        "operationId": "SmbResellerCreateBulkOperation",
+        "parameters": [
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
+            "schema": {
+              "title": "Xi-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBulkOperationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BulkOperationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BulkOperationResponse"
+                }
+              }
+            },
+            "x-client-success-response-status": "202"
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "reception",
+          "bulk_operations"
+        ],
+        "x-fern-sdk-method-name": "create"
+      },
+      "get": {
+        "tags": [
+          "smb",
+          "reception"
+        ],
+        "summary": "List Reseller Bulk Operations",
+        "description": "The reseller\u0027s bulk operations, newest first, without their rows.",
+        "operationId": "SmbResellerListBulkOperations",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Pagination cursor from previous response",
+            "schema": {
+              "title": "Cursor",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Pagination cursor from previous response"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Number of bulk operations per page",
+            "schema": {
+              "title": "Page Size",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "description": "Number of bulk operations per page",
+              "default": 20
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
+            "schema": {
+              "title": "Xi-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BulkOperationsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "reception",
+          "bulk_operations"
+        ],
+        "x-fern-sdk-method-name": "list"
+      }
+    },
+    "/v1/reception/reseller/bulk-operations/{batchId}": {
+      "get": {
+        "tags": [
+          "smb",
+          "reception"
+        ],
+        "summary": "Get Reseller Bulk Operation",
+        "description": "A bulk operation\u0027s status and every row\u0027s outcome.",
+        "operationId": "SmbResellerGetBulkOperation",
+        "parameters": [
+          {
+            "name": "batchId",
+            "in": "path",
+            "description": "ID of the bulk operation.",
+            "required": true,
+            "schema": {
+              "title": "Batch Id",
+              "type": "string",
+              "description": "ID of the bulk operation."
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
+            "schema": {
+              "title": "Xi-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BulkOperationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "reception",
+          "bulk_operations"
+        ],
+        "x-fern-sdk-method-name": "get"
       }
     },
     "/v1/reception/team/members": {
@@ -61415,6 +62011,34 @@
           }
         }
       },
+      "BodySmbResellerResendWorkspaceInvite": {
+        "title": "Body_smb_reseller_resend_workspace_invite",
+        "required": [
+          "email"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string",
+            "description": "Email address the invite was sent to."
+          }
+        }
+      },
+      "BodySmbResellerRevokeWorkspaceInvite": {
+        "title": "Body_smb_reseller_revoke_workspace_invite",
+        "required": [
+          "email"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string",
+            "description": "Email address the invite was sent to."
+          }
+        }
+      },
       "BodySmbUpdateTeamMemberRole": {
         "title": "Body_smb_update_team_member_role",
         "required": [
@@ -62464,6 +63088,9 @@
           "transfer_to_agent": {
             "$ref": "#/components/schemas/BuiltInToolsInputTransferToAgent"
           },
+          "update_state": {
+            "$ref": "#/components/schemas/BuiltInToolsInputUpdateState"
+          },
           "end_call": {
             "$ref": "#/components/schemas/BuiltInToolsInputEndCall"
           },
@@ -62492,6 +63119,9 @@
           "transfer_to_agent": {
             "$ref": "#/components/schemas/BuiltInToolsOutputTransferToAgent"
           },
+          "update_state": {
+            "$ref": "#/components/schemas/BuiltInToolsOutputUpdateState"
+          },
           "end_call": {
             "$ref": "#/components/schemas/BuiltInToolsOutputEndCall"
           },
@@ -62512,6 +63142,261 @@
           }
         },
         "description": "System tools a conversational agent can be given.\n\nDeliberately not named ConversationalBuiltInTools: BuiltInToolsInput and\nBuiltInToolsOutput are part of the public API spec and the generated SDKs."
+      },
+      "BulkOperationCounts": {
+        "title": "BulkOperationCounts",
+        "required": [
+          "total",
+          "succeeded",
+          "failed",
+          "pending"
+        ],
+        "type": "object",
+        "properties": {
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          },
+          "succeeded": {
+            "title": "Succeeded",
+            "type": "integer"
+          },
+          "failed": {
+            "title": "Failed",
+            "type": "integer"
+          },
+          "pending": {
+            "title": "Pending",
+            "type": "integer"
+          }
+        }
+      },
+      "BulkOperationResponse": {
+        "title": "BulkOperationResponse",
+        "required": [
+          "batch_id",
+          "operation",
+          "status",
+          "counts",
+          "created_at_unix",
+          "updated_at_unix",
+          "rows"
+        ],
+        "type": "object",
+        "properties": {
+          "batch_id": {
+            "title": "Batch Id",
+            "type": "string"
+          },
+          "operation": {
+            "title": "Operation",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/BulkOperationStatus"
+          },
+          "error": {
+            "$ref": "#/components/schemas/BulkOperationResponseError"
+          },
+          "counts": {
+            "$ref": "#/components/schemas/BulkOperationCounts"
+          },
+          "created_at_unix": {
+            "title": "Created At Unix",
+            "type": "integer"
+          },
+          "updated_at_unix": {
+            "title": "Updated At Unix",
+            "type": "integer"
+          },
+          "completed_at_unix": {
+            "title": "Completed At Unix",
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "rows": {
+            "title": "Rows",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BulkOperationRowResponse"
+            }
+          }
+        }
+      },
+      "BulkOperationRowResponse": {
+        "title": "BulkOperationRowResponse",
+        "required": [
+          "row",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "row": {
+            "title": "Row",
+            "type": "integer"
+          },
+          "status": {
+            "$ref": "#/components/schemas/BulkRowStatus"
+          },
+          "workspace_id": {
+            "title": "Workspace Id",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "error": {
+            "$ref": "#/components/schemas/BulkOperationRowResponseError"
+          },
+          "result": {
+            "$ref": "#/components/schemas/BulkOperationRowResponseResultProperty"
+          }
+        }
+      },
+      "BulkOperationStatus": {
+        "title": "BulkOperationStatus",
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "completed_with_errors",
+          "failed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "BulkOperationStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "pending",
+              "name": "Pending"
+            },
+            {
+              "value": "running",
+              "name": "Running"
+            },
+            {
+              "value": "completed",
+              "name": "Completed"
+            },
+            {
+              "value": "completed_with_errors",
+              "name": "CompletedWithErrors"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            }
+          ]
+        }
+      },
+      "BulkOperationSummary": {
+        "title": "BulkOperationSummary",
+        "required": [
+          "batch_id",
+          "operation",
+          "status",
+          "counts",
+          "created_at_unix",
+          "updated_at_unix"
+        ],
+        "type": "object",
+        "properties": {
+          "batch_id": {
+            "title": "Batch Id",
+            "type": "string"
+          },
+          "operation": {
+            "title": "Operation",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/BulkOperationStatus"
+          },
+          "error": {
+            "$ref": "#/components/schemas/BulkOperationResponseError"
+          },
+          "counts": {
+            "$ref": "#/components/schemas/BulkOperationCounts"
+          },
+          "created_at_unix": {
+            "title": "Created At Unix",
+            "type": "integer"
+          },
+          "updated_at_unix": {
+            "title": "Updated At Unix",
+            "type": "integer"
+          },
+          "completed_at_unix": {
+            "title": "Completed At Unix",
+            "type": [
+              "null",
+              "integer"
+            ]
+          }
+        }
+      },
+      "BulkOperationsResponse": {
+        "title": "BulkOperationsResponse",
+        "required": [
+          "bulk_operations"
+        ],
+        "type": "object",
+        "properties": {
+          "bulk_operations": {
+            "title": "Bulk Operations",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BulkOperationSummary"
+            }
+          },
+          "next_cursor": {
+            "title": "Next Cursor",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "has_more": {
+            "title": "Has More",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "BulkRowStatus": {
+        "title": "BulkRowStatus",
+        "enum": [
+          "pending",
+          "running",
+          "succeeded",
+          "failed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "BulkRowStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "pending",
+              "name": "Pending"
+            },
+            {
+              "value": "running",
+              "name": "Running"
+            },
+            {
+              "value": "succeeded",
+              "name": "Succeeded"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            }
+          ]
+        }
       },
       "CallResult": {
         "title": "CallResult",
@@ -68930,6 +69815,39 @@
         },
         "description": "Request model for creating Bearer Auth connections - inherits common settings and includes sensitive fields"
       },
+      "CreateBulkOperationRequest": {
+        "title": "CreateBulkOperationRequest",
+        "required": [
+          "operation",
+          "idempotency_key",
+          "rows"
+        ],
+        "type": "object",
+        "properties": {
+          "operation": {
+            "title": "Operation",
+            "type": "string",
+            "description": "Which bulk operation each row runs."
+          },
+          "idempotency_key": {
+            "title": "Idempotency Key",
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string",
+            "description": "Client-generated key for this batch. Submitting the same key and rows again returns the batch already started; the same key with other rows gets 400 \u0060idempotency_key_reused\u0060."
+          },
+          "rows": {
+            "title": "Rows",
+            "maxItems": 250,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateBulkOperationRequestRowsItemProperty"
+            },
+            "description": "Every row is checked before any runs: one invalid row refuses the batch with a 400 listing each row\u0027s problem."
+          }
+        }
+      },
       "CreateConversationTagRequestModel": {
         "title": "CreateConversationTagRequestModel",
         "required": [
@@ -73744,6 +74662,23 @@
             "readOnly": true
           }
         }
+      },
+      "FileContentPart": {
+        "title": "FileContentPart",
+        "required": [
+          "type",
+          "source"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/FileType"
+          },
+          "source": {
+            "$ref": "#/components/schemas/FileContentPartSource"
+          }
+        },
+        "additionalProperties": false
       },
       "FileInputConfig": {
         "title": "FileInputConfig",
@@ -91728,6 +92663,41 @@
           }
         }
       },
+      "ReceptionResellerWorkspaceTeamResponse": {
+        "title": "ReceptionResellerWorkspaceTeamResponse",
+        "required": [
+          "members",
+          "invites",
+          "max_team_members",
+          "seats_used"
+        ],
+        "type": "object",
+        "properties": {
+          "members": {
+            "title": "Members",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReceptionTeamMemberResponse"
+            }
+          },
+          "invites": {
+            "title": "Invites",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReceptionTeamInviteResponse"
+            }
+          },
+          "max_team_members": {
+            "title": "Max Team Members",
+            "type": "integer"
+          },
+          "seats_used": {
+            "title": "Seats Used",
+            "type": "integer",
+            "description": "Members plus pending invites, as the invite check counts them."
+          }
+        }
+      },
       "ReceptionService": {
         "title": "ReceptionService",
         "required": [
@@ -107548,6 +108518,54 @@
             ],
             "description": "The color of primary text against the accent background."
           },
+          "launcher_base": {
+            "title": "Launcher Base",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The launcher background color. Defaults to base."
+          },
+          "launcher_base_hover": {
+            "title": "Launcher Base Hover",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The color of the launcher background when hovered. Defaults to base_hover."
+          },
+          "launcher_base_active": {
+            "title": "Launcher Base Active",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The color of the launcher background when active (clicked). Defaults to base_active."
+          },
+          "launcher_base_border": {
+            "title": "Launcher Base Border",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The color of the border against the launcher background. Defaults to base_border."
+          },
+          "launcher_base_subtle": {
+            "title": "Launcher Base Subtle",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The color of subtle text against the launcher background. Defaults to base_subtle."
+          },
+          "launcher_base_primary": {
+            "title": "Launcher Base Primary",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The color of primary text against the launcher background. Defaults to base_primary."
+          },
           "overlay_padding": {
             "title": "Overlay Padding",
             "type": [
@@ -114965,6 +115983,120 @@
           "description": "The transfer to agent tool"
         }
       },
+      "BuiltInToolsInputUpdateState": {
+        "examples": [
+          {
+            "description": "",
+            "name": "end_call",
+            "params": {
+              "system_tool_type": "end_call"
+            },
+            "type": "system"
+          },
+          {
+            "description": "Custom description for specific use case",
+            "name": "transfer_to_agent",
+            "params": {
+              "system_tool_type": "transfer_to_agent",
+              "transfers": []
+            },
+            "type": "system"
+          }
+        ],
+        "title": "SystemToolConfig",
+        "required": [
+          "name",
+          "params"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SystemToolConfigInputType"
+          },
+          "name": {
+            "title": "Name",
+            "minLength": 0,
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "minLength": 0,
+            "type": "string",
+            "description": "Description of when the tool should be used and what it does. Leave empty to use the default description that\u0027s optimized for the specific tool type.",
+            "default": ""
+          },
+          "response_timeout_secs": {
+            "title": "Response Timeout Secs",
+            "type": "integer",
+            "description": "The maximum time in seconds to wait for the tool call to complete.",
+            "default": 20
+          },
+          "disable_interruptions": {
+            "title": "Disable Interruptions",
+            "type": "boolean",
+            "description": "DEPRECATED: use \u0060interruption_mode\u0060 instead. If true, the user will not be able to interrupt the agent while this tool is running.",
+            "default": false,
+            "deprecated": true
+          },
+          "interruption_mode": {
+            "description": "Controls whether the user can interrupt the agent around this tool call. \u0027allow\u0027 (default) lets the user interrupt at any time, \u0027disable_during_tool\u0027 suppresses interruptions only while the tool is running, \u0027disable_during_tool_and_turn\u0027 suppresses interruptions while the tool runs and for the agent response that follows it.",
+            "default": "allow",
+            "$ref": "#/components/schemas/ToolInterruptionMode"
+          },
+          "force_pre_tool_speech": {
+            "title": "Force Pre Tool Speech",
+            "type": "boolean",
+            "description": "DEPRECATED: use \u0060pre_tool_speech\u0060 instead. If true, the agent will speak before the tool call.",
+            "default": false,
+            "deprecated": true
+          },
+          "pre_tool_speech": {
+            "description": "Controls whether the agent speaks before this tool is called. \u0027auto\u0027 (default) decides based on recent tool latency, \u0027force\u0027 always asks the agent to speak, \u0027off\u0027 fully opts out regardless of latency.",
+            "default": "auto",
+            "$ref": "#/components/schemas/PreToolSpeechMode"
+          },
+          "assignments": {
+            "title": "Assignments",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DynamicVariableAssignment"
+            },
+            "description": "Configuration for extracting values from tool responses and assigning them to dynamic variables"
+          },
+          "tool_call_sound": {
+            "$ref": "#/components/schemas/ApiIntegrationWebhookToolConfigInputToolCallSound"
+          },
+          "tool_call_sound_behavior": {
+            "description": "Determines when the tool call sound should play. \u0027auto\u0027 only plays when there\u0027s pre-tool speech, \u0027always\u0027 plays for every tool call.",
+            "default": "auto",
+            "$ref": "#/components/schemas/ToolCallSoundBehavior"
+          },
+          "tool_error_handling_mode": {
+            "description": "Controls how tool errors are processed before being shared with the agent. \u0027auto\u0027 determines handling based on tool type (summarized for native integrations, hide for others), \u0027summarized\u0027 sends an LLM-generated summary, \u0027passthrough\u0027 sends the raw error, \u0027hide\u0027 does not share the error with the agent.",
+            "default": "auto",
+            "$ref": "#/components/schemas/ToolErrorHandlingMode"
+          },
+          "params": {
+            "$ref": "#/components/schemas/SystemToolConfigInputParams"
+          }
+        },
+        "description": "The update state tool",
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/SystemToolConfigInput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The update state tool"
+        }
+      },
       "BuiltInToolsInputEndCall": {
         "examples": [
           {
@@ -115763,6 +116895,120 @@
           "description": "The transfer to agent tool"
         }
       },
+      "BuiltInToolsOutputUpdateState": {
+        "examples": [
+          {
+            "description": "",
+            "name": "end_call",
+            "params": {
+              "system_tool_type": "end_call"
+            },
+            "type": "system"
+          },
+          {
+            "description": "Custom description for specific use case",
+            "name": "transfer_to_agent",
+            "params": {
+              "system_tool_type": "transfer_to_agent",
+              "transfers": []
+            },
+            "type": "system"
+          }
+        ],
+        "title": "SystemToolConfig",
+        "required": [
+          "name",
+          "params"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/SystemToolConfigOutputType"
+          },
+          "name": {
+            "title": "Name",
+            "minLength": 0,
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "minLength": 0,
+            "type": "string",
+            "description": "Description of when the tool should be used and what it does. Leave empty to use the default description that\u0027s optimized for the specific tool type.",
+            "default": ""
+          },
+          "response_timeout_secs": {
+            "title": "Response Timeout Secs",
+            "type": "integer",
+            "description": "The maximum time in seconds to wait for the tool call to complete.",
+            "default": 20
+          },
+          "disable_interruptions": {
+            "title": "Disable Interruptions",
+            "type": "boolean",
+            "description": "DEPRECATED: use \u0060interruption_mode\u0060 instead. If true, the user will not be able to interrupt the agent while this tool is running.",
+            "default": false,
+            "deprecated": true
+          },
+          "interruption_mode": {
+            "description": "Controls whether the user can interrupt the agent around this tool call. \u0027allow\u0027 (default) lets the user interrupt at any time, \u0027disable_during_tool\u0027 suppresses interruptions only while the tool is running, \u0027disable_during_tool_and_turn\u0027 suppresses interruptions while the tool runs and for the agent response that follows it.",
+            "default": "allow",
+            "$ref": "#/components/schemas/ToolInterruptionMode"
+          },
+          "force_pre_tool_speech": {
+            "title": "Force Pre Tool Speech",
+            "type": "boolean",
+            "description": "DEPRECATED: use \u0060pre_tool_speech\u0060 instead. If true, the agent will speak before the tool call.",
+            "default": false,
+            "deprecated": true
+          },
+          "pre_tool_speech": {
+            "description": "Controls whether the agent speaks before this tool is called. \u0027auto\u0027 (default) decides based on recent tool latency, \u0027force\u0027 always asks the agent to speak, \u0027off\u0027 fully opts out regardless of latency.",
+            "default": "auto",
+            "$ref": "#/components/schemas/PreToolSpeechMode"
+          },
+          "assignments": {
+            "title": "Assignments",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DynamicVariableAssignment"
+            },
+            "description": "Configuration for extracting values from tool responses and assigning them to dynamic variables"
+          },
+          "tool_call_sound": {
+            "$ref": "#/components/schemas/ApiIntegrationWebhookToolConfigInputToolCallSound"
+          },
+          "tool_call_sound_behavior": {
+            "description": "Determines when the tool call sound should play. \u0027auto\u0027 only plays when there\u0027s pre-tool speech, \u0027always\u0027 plays for every tool call.",
+            "default": "auto",
+            "$ref": "#/components/schemas/ToolCallSoundBehavior"
+          },
+          "tool_error_handling_mode": {
+            "description": "Controls how tool errors are processed before being shared with the agent. \u0027auto\u0027 determines handling based on tool type (summarized for native integrations, hide for others), \u0027summarized\u0027 sends an LLM-generated summary, \u0027passthrough\u0027 sends the raw error, \u0027hide\u0027 does not share the error with the agent.",
+            "default": "auto",
+            "$ref": "#/components/schemas/ToolErrorHandlingMode"
+          },
+          "params": {
+            "$ref": "#/components/schemas/SystemToolConfigOutputParams"
+          }
+        },
+        "description": "The update state tool",
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/SystemToolConfigOutput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The update state tool"
+        }
+      },
       "BuiltInToolsOutputEndCall": {
         "examples": [
           {
@@ -116445,6 +117691,70 @@
             }
           ],
           "description": "The voicemail detection tool"
+        }
+      },
+      "BulkOperationResponseError": {
+        "title": "BulkOperationError",
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "description": "Why the whole batch failed, if it did.",
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/BulkOperationError"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Why the whole batch failed, if it did."
+        }
+      },
+      "BulkOperationRowResponseError": {
+        "title": "BulkOperationError",
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/BulkOperationError"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "BytedanceSeedance25RequestWebhook": {
@@ -121467,7 +122777,7 @@
               "null",
               "string"
             ],
-            "description": "Signed URL for the dubbed lossless audio track, in FLAC. The link expires one hour after it is issued; re-read the language target for a fresh one."
+            "description": "Signed URL for the dubbed lossless audio track, in FLAC. The link is valid for at least one hour after it is issued; re-read the language target for a fresh one."
           },
           "subtitles": {
             "title": "Subtitles",
@@ -121475,7 +122785,7 @@
               "null",
               "string"
             ],
-            "description": "Signed URL for the translated lines as WebVTT subtitles, timed to the source speech. Null when none are available, such as for languages dubbed before subtitles were produced. The link expires one hour after it is issued."
+            "description": "Signed URL for the translated lines as WebVTT subtitles, timed to the source speech. Null when none are available, such as for languages dubbed before subtitles were produced. The link is valid for at least one hour after it is issued."
           }
         },
         "description": "Signed output URLs; null until the target has produced an output (present once \u0060completed\u0060, and kept while \u0060stale\u0060 \u2014 compare \u0060output_revision\u0060 against \u0060revision\u0060 to tell whether the output is up to date).",
@@ -128595,6 +129905,9 @@
           "transfer_to_agent": {
             "$ref": "#/components/schemas/BuiltInToolsInputTransferToAgent"
           },
+          "update_state": {
+            "$ref": "#/components/schemas/BuiltInToolsInputUpdateState"
+          },
           "end_call": {
             "$ref": "#/components/schemas/BuiltInToolsInputEndCall"
           },
@@ -128822,6 +130135,9 @@
         "properties": {
           "transfer_to_agent": {
             "$ref": "#/components/schemas/BuiltInToolsOutputTransferToAgent"
+          },
+          "update_state": {
+            "$ref": "#/components/schemas/BuiltInToolsOutputUpdateState"
           },
           "end_call": {
             "$ref": "#/components/schemas/BuiltInToolsOutputEndCall"
@@ -130519,6 +131835,7 @@
             "get_client_appointments": "#/components/schemas/GetClientAppointmentsParams",
             "get_client_by_phone": "#/components/schemas/GetClientByPhoneParams",
             "get_client_orders": "#/components/schemas/GetClientOrdersParams",
+            "get_conversation_details": "#/components/schemas/GetConversationDetailsParams",
             "get_order_by_confirmation_number": "#/components/schemas/GetOrderByConfirmationNumberParams",
             "get_schedule": "#/components/schemas/GetScheduleParams",
             "get_workspace_plan": "#/components/schemas/GetWorkspacePlanParams",
@@ -130635,46 +131952,47 @@
             "delete_transfer_rule": "#/components/schemas/SmbToolConfigParamsOneOf54Variant",
             "list_agent_procedures": "#/components/schemas/SmbToolConfigParamsOneOf55Variant",
             "list_agent_references": "#/components/schemas/SmbToolConfigParamsOneOf56Variant",
-            "create_agent_procedure": "#/components/schemas/SmbToolConfigParamsOneOf57Variant",
-            "update_agent_procedure": "#/components/schemas/SmbToolConfigParamsOneOf58Variant",
-            "delete_agent_procedure": "#/components/schemas/SmbToolConfigParamsOneOf59Variant",
-            "list_holidays": "#/components/schemas/SmbToolConfigParamsOneOf60Variant",
-            "create_holiday": "#/components/schemas/SmbToolConfigParamsOneOf61Variant",
-            "update_holiday": "#/components/schemas/SmbToolConfigParamsOneOf62Variant",
-            "delete_holiday": "#/components/schemas/SmbToolConfigParamsOneOf63Variant",
-            "get_schedule": "#/components/schemas/SmbToolConfigParamsOneOf64Variant",
-            "submit_business_info": "#/components/schemas/SmbToolConfigParamsOneOf65Variant",
-            "update_business_info": "#/components/schemas/SmbToolConfigParamsOneOf66Variant",
-            "update_agent_config": "#/components/schemas/SmbToolConfigParamsOneOf67Variant",
-            "get_analytics_summary": "#/components/schemas/SmbToolConfigParamsOneOf68Variant",
-            "get_workspace_plan": "#/components/schemas/SmbToolConfigParamsOneOf69Variant",
-            "get_booking_page_settings": "#/components/schemas/SmbToolConfigParamsOneOf70Variant",
-            "update_booking_page_settings": "#/components/schemas/SmbToolConfigParamsOneOf71Variant",
-            "update_booking_page_appearance": "#/components/schemas/SmbToolConfigParamsOneOf72Variant",
-            "get_booking_slug_status": "#/components/schemas/SmbToolConfigParamsOneOf73Variant",
-            "smb_confirm_change": "#/components/schemas/SmbToolConfigParamsOneOf74Variant",
-            "set_booking_slug": "#/components/schemas/SmbToolConfigParamsOneOf75Variant",
-            "list_client_interactions": "#/components/schemas/SmbToolConfigParamsOneOf76Variant",
-            "create_client_interaction": "#/components/schemas/SmbToolConfigParamsOneOf77Variant",
-            "delete_client_interaction": "#/components/schemas/SmbToolConfigParamsOneOf78Variant",
-            "list_locations": "#/components/schemas/SmbToolConfigParamsOneOf79Variant",
-            "create_location": "#/components/schemas/SmbToolConfigParamsOneOf80Variant",
-            "update_location": "#/components/schemas/SmbToolConfigParamsOneOf81Variant",
-            "delete_location": "#/components/schemas/SmbToolConfigParamsOneOf82Variant",
-            "leave_message": "#/components/schemas/SmbToolConfigParamsOneOf83Variant",
-            "create_service_quote_request": "#/components/schemas/SmbToolConfigParamsOneOf84Variant",
-            "create_product_quote_request": "#/components/schemas/SmbToolConfigParamsOneOf85Variant",
-            "report_knowledge_gap": "#/components/schemas/SmbToolConfigParamsOneOf86Variant",
-            "opt_in_sms_reminder": "#/components/schemas/SmbToolConfigParamsOneOf87Variant",
-            "opt_out_sms_reminder": "#/components/schemas/SmbToolConfigParamsOneOf88Variant",
-            "trigger_user_verification": "#/components/schemas/SmbToolConfigParamsOneOf89Variant",
-            "validate_user_verification_code": "#/components/schemas/SmbToolConfigParamsOneOf90Variant",
-            "owner_list_staff": "#/components/schemas/SmbToolConfigParamsOneOf91Variant",
-            "owner_list_assets": "#/components/schemas/SmbToolConfigParamsOneOf92Variant",
-            "owner_list_locations": "#/components/schemas/SmbToolConfigParamsOneOf93Variant",
-            "owner_list_services": "#/components/schemas/SmbToolConfigParamsOneOf94Variant",
-            "owner_list_products": "#/components/schemas/SmbToolConfigParamsOneOf95Variant",
-            "owner_get_client_appointments": "#/components/schemas/SmbToolConfigParamsOneOf96Variant"
+            "get_conversation_details": "#/components/schemas/SmbToolConfigParamsOneOf57Variant",
+            "create_agent_procedure": "#/components/schemas/SmbToolConfigParamsOneOf58Variant",
+            "update_agent_procedure": "#/components/schemas/SmbToolConfigParamsOneOf59Variant",
+            "delete_agent_procedure": "#/components/schemas/SmbToolConfigParamsOneOf60Variant",
+            "list_holidays": "#/components/schemas/SmbToolConfigParamsOneOf61Variant",
+            "create_holiday": "#/components/schemas/SmbToolConfigParamsOneOf62Variant",
+            "update_holiday": "#/components/schemas/SmbToolConfigParamsOneOf63Variant",
+            "delete_holiday": "#/components/schemas/SmbToolConfigParamsOneOf64Variant",
+            "get_schedule": "#/components/schemas/SmbToolConfigParamsOneOf65Variant",
+            "submit_business_info": "#/components/schemas/SmbToolConfigParamsOneOf66Variant",
+            "update_business_info": "#/components/schemas/SmbToolConfigParamsOneOf67Variant",
+            "update_agent_config": "#/components/schemas/SmbToolConfigParamsOneOf68Variant",
+            "get_analytics_summary": "#/components/schemas/SmbToolConfigParamsOneOf69Variant",
+            "get_workspace_plan": "#/components/schemas/SmbToolConfigParamsOneOf70Variant",
+            "get_booking_page_settings": "#/components/schemas/SmbToolConfigParamsOneOf71Variant",
+            "update_booking_page_settings": "#/components/schemas/SmbToolConfigParamsOneOf72Variant",
+            "update_booking_page_appearance": "#/components/schemas/SmbToolConfigParamsOneOf73Variant",
+            "get_booking_slug_status": "#/components/schemas/SmbToolConfigParamsOneOf74Variant",
+            "smb_confirm_change": "#/components/schemas/SmbToolConfigParamsOneOf75Variant",
+            "set_booking_slug": "#/components/schemas/SmbToolConfigParamsOneOf76Variant",
+            "list_client_interactions": "#/components/schemas/SmbToolConfigParamsOneOf77Variant",
+            "create_client_interaction": "#/components/schemas/SmbToolConfigParamsOneOf78Variant",
+            "delete_client_interaction": "#/components/schemas/SmbToolConfigParamsOneOf79Variant",
+            "list_locations": "#/components/schemas/SmbToolConfigParamsOneOf80Variant",
+            "create_location": "#/components/schemas/SmbToolConfigParamsOneOf81Variant",
+            "update_location": "#/components/schemas/SmbToolConfigParamsOneOf82Variant",
+            "delete_location": "#/components/schemas/SmbToolConfigParamsOneOf83Variant",
+            "leave_message": "#/components/schemas/SmbToolConfigParamsOneOf84Variant",
+            "create_service_quote_request": "#/components/schemas/SmbToolConfigParamsOneOf85Variant",
+            "create_product_quote_request": "#/components/schemas/SmbToolConfigParamsOneOf86Variant",
+            "report_knowledge_gap": "#/components/schemas/SmbToolConfigParamsOneOf87Variant",
+            "opt_in_sms_reminder": "#/components/schemas/SmbToolConfigParamsOneOf88Variant",
+            "opt_out_sms_reminder": "#/components/schemas/SmbToolConfigParamsOneOf89Variant",
+            "trigger_user_verification": "#/components/schemas/SmbToolConfigParamsOneOf90Variant",
+            "validate_user_verification_code": "#/components/schemas/SmbToolConfigParamsOneOf91Variant",
+            "owner_list_staff": "#/components/schemas/SmbToolConfigParamsOneOf92Variant",
+            "owner_list_assets": "#/components/schemas/SmbToolConfigParamsOneOf93Variant",
+            "owner_list_locations": "#/components/schemas/SmbToolConfigParamsOneOf94Variant",
+            "owner_list_services": "#/components/schemas/SmbToolConfigParamsOneOf95Variant",
+            "owner_list_products": "#/components/schemas/SmbToolConfigParamsOneOf96Variant",
+            "owner_get_client_appointments": "#/components/schemas/SmbToolConfigParamsOneOf97Variant"
           }
         },
         "x-client-original-tagged-union": {
@@ -130967,6 +132285,9 @@
             },
             {
               "$ref": "#/components/schemas/SmbToolConfigParamsOneOf96"
+            },
+            {
+              "$ref": "#/components/schemas/SmbToolConfigParamsOneOf97"
             }
           ],
           "x-client-original-discriminator": {
@@ -131013,6 +132334,7 @@
               "get_client_appointments": "#/components/schemas/GetClientAppointmentsParams",
               "get_client_by_phone": "#/components/schemas/GetClientByPhoneParams",
               "get_client_orders": "#/components/schemas/GetClientOrdersParams",
+              "get_conversation_details": "#/components/schemas/GetConversationDetailsParams",
               "get_order_by_confirmation_number": "#/components/schemas/GetOrderByConfirmationNumberParams",
               "get_schedule": "#/components/schemas/GetScheduleParams",
               "get_workspace_plan": "#/components/schemas/GetWorkspacePlanParams",
@@ -131129,46 +132451,47 @@
               "delete_transfer_rule": "#/components/schemas/SmbToolConfigParamsOneOf54",
               "list_agent_procedures": "#/components/schemas/SmbToolConfigParamsOneOf55",
               "list_agent_references": "#/components/schemas/SmbToolConfigParamsOneOf56",
-              "create_agent_procedure": "#/components/schemas/SmbToolConfigParamsOneOf57",
-              "update_agent_procedure": "#/components/schemas/SmbToolConfigParamsOneOf58",
-              "delete_agent_procedure": "#/components/schemas/SmbToolConfigParamsOneOf59",
-              "list_holidays": "#/components/schemas/SmbToolConfigParamsOneOf60",
-              "create_holiday": "#/components/schemas/SmbToolConfigParamsOneOf61",
-              "update_holiday": "#/components/schemas/SmbToolConfigParamsOneOf62",
-              "delete_holiday": "#/components/schemas/SmbToolConfigParamsOneOf63",
-              "get_schedule": "#/components/schemas/SmbToolConfigParamsOneOf64",
-              "submit_business_info": "#/components/schemas/SmbToolConfigParamsOneOf65",
-              "update_business_info": "#/components/schemas/SmbToolConfigParamsOneOf66",
-              "update_agent_config": "#/components/schemas/SmbToolConfigParamsOneOf67",
-              "get_analytics_summary": "#/components/schemas/SmbToolConfigParamsOneOf68",
-              "get_workspace_plan": "#/components/schemas/SmbToolConfigParamsOneOf69",
-              "get_booking_page_settings": "#/components/schemas/SmbToolConfigParamsOneOf70",
-              "update_booking_page_settings": "#/components/schemas/SmbToolConfigParamsOneOf71",
-              "update_booking_page_appearance": "#/components/schemas/SmbToolConfigParamsOneOf72",
-              "get_booking_slug_status": "#/components/schemas/SmbToolConfigParamsOneOf73",
-              "smb_confirm_change": "#/components/schemas/SmbToolConfigParamsOneOf74",
-              "set_booking_slug": "#/components/schemas/SmbToolConfigParamsOneOf75",
-              "list_client_interactions": "#/components/schemas/SmbToolConfigParamsOneOf76",
-              "create_client_interaction": "#/components/schemas/SmbToolConfigParamsOneOf77",
-              "delete_client_interaction": "#/components/schemas/SmbToolConfigParamsOneOf78",
-              "list_locations": "#/components/schemas/SmbToolConfigParamsOneOf79",
-              "create_location": "#/components/schemas/SmbToolConfigParamsOneOf80",
-              "update_location": "#/components/schemas/SmbToolConfigParamsOneOf81",
-              "delete_location": "#/components/schemas/SmbToolConfigParamsOneOf82",
-              "leave_message": "#/components/schemas/SmbToolConfigParamsOneOf83",
-              "create_service_quote_request": "#/components/schemas/SmbToolConfigParamsOneOf84",
-              "create_product_quote_request": "#/components/schemas/SmbToolConfigParamsOneOf85",
-              "report_knowledge_gap": "#/components/schemas/SmbToolConfigParamsOneOf86",
-              "opt_in_sms_reminder": "#/components/schemas/SmbToolConfigParamsOneOf87",
-              "opt_out_sms_reminder": "#/components/schemas/SmbToolConfigParamsOneOf88",
-              "trigger_user_verification": "#/components/schemas/SmbToolConfigParamsOneOf89",
-              "validate_user_verification_code": "#/components/schemas/SmbToolConfigParamsOneOf90",
-              "owner_list_staff": "#/components/schemas/SmbToolConfigParamsOneOf91",
-              "owner_list_assets": "#/components/schemas/SmbToolConfigParamsOneOf92",
-              "owner_list_locations": "#/components/schemas/SmbToolConfigParamsOneOf93",
-              "owner_list_services": "#/components/schemas/SmbToolConfigParamsOneOf94",
-              "owner_list_products": "#/components/schemas/SmbToolConfigParamsOneOf95",
-              "owner_get_client_appointments": "#/components/schemas/SmbToolConfigParamsOneOf96"
+              "get_conversation_details": "#/components/schemas/SmbToolConfigParamsOneOf57",
+              "create_agent_procedure": "#/components/schemas/SmbToolConfigParamsOneOf58",
+              "update_agent_procedure": "#/components/schemas/SmbToolConfigParamsOneOf59",
+              "delete_agent_procedure": "#/components/schemas/SmbToolConfigParamsOneOf60",
+              "list_holidays": "#/components/schemas/SmbToolConfigParamsOneOf61",
+              "create_holiday": "#/components/schemas/SmbToolConfigParamsOneOf62",
+              "update_holiday": "#/components/schemas/SmbToolConfigParamsOneOf63",
+              "delete_holiday": "#/components/schemas/SmbToolConfigParamsOneOf64",
+              "get_schedule": "#/components/schemas/SmbToolConfigParamsOneOf65",
+              "submit_business_info": "#/components/schemas/SmbToolConfigParamsOneOf66",
+              "update_business_info": "#/components/schemas/SmbToolConfigParamsOneOf67",
+              "update_agent_config": "#/components/schemas/SmbToolConfigParamsOneOf68",
+              "get_analytics_summary": "#/components/schemas/SmbToolConfigParamsOneOf69",
+              "get_workspace_plan": "#/components/schemas/SmbToolConfigParamsOneOf70",
+              "get_booking_page_settings": "#/components/schemas/SmbToolConfigParamsOneOf71",
+              "update_booking_page_settings": "#/components/schemas/SmbToolConfigParamsOneOf72",
+              "update_booking_page_appearance": "#/components/schemas/SmbToolConfigParamsOneOf73",
+              "get_booking_slug_status": "#/components/schemas/SmbToolConfigParamsOneOf74",
+              "smb_confirm_change": "#/components/schemas/SmbToolConfigParamsOneOf75",
+              "set_booking_slug": "#/components/schemas/SmbToolConfigParamsOneOf76",
+              "list_client_interactions": "#/components/schemas/SmbToolConfigParamsOneOf77",
+              "create_client_interaction": "#/components/schemas/SmbToolConfigParamsOneOf78",
+              "delete_client_interaction": "#/components/schemas/SmbToolConfigParamsOneOf79",
+              "list_locations": "#/components/schemas/SmbToolConfigParamsOneOf80",
+              "create_location": "#/components/schemas/SmbToolConfigParamsOneOf81",
+              "update_location": "#/components/schemas/SmbToolConfigParamsOneOf82",
+              "delete_location": "#/components/schemas/SmbToolConfigParamsOneOf83",
+              "leave_message": "#/components/schemas/SmbToolConfigParamsOneOf84",
+              "create_service_quote_request": "#/components/schemas/SmbToolConfigParamsOneOf85",
+              "create_product_quote_request": "#/components/schemas/SmbToolConfigParamsOneOf86",
+              "report_knowledge_gap": "#/components/schemas/SmbToolConfigParamsOneOf87",
+              "opt_in_sms_reminder": "#/components/schemas/SmbToolConfigParamsOneOf88",
+              "opt_out_sms_reminder": "#/components/schemas/SmbToolConfigParamsOneOf89",
+              "trigger_user_verification": "#/components/schemas/SmbToolConfigParamsOneOf90",
+              "validate_user_verification_code": "#/components/schemas/SmbToolConfigParamsOneOf91",
+              "owner_list_staff": "#/components/schemas/SmbToolConfigParamsOneOf92",
+              "owner_list_assets": "#/components/schemas/SmbToolConfigParamsOneOf93",
+              "owner_list_locations": "#/components/schemas/SmbToolConfigParamsOneOf94",
+              "owner_list_services": "#/components/schemas/SmbToolConfigParamsOneOf95",
+              "owner_list_products": "#/components/schemas/SmbToolConfigParamsOneOf96",
+              "owner_get_client_appointments": "#/components/schemas/SmbToolConfigParamsOneOf97"
             }
           }
         },
@@ -132107,6 +133430,7 @@
             "start_procedure": "#/components/schemas/StartProcedureToolConfig",
             "transfer_to_agent": "#/components/schemas/TransferToAgentToolConfigInput",
             "transfer_to_number": "#/components/schemas/TransferToNumberToolConfigInput",
+            "update_state": "#/components/schemas/UpdateStateToolConfigInput",
             "voicemail_detection": "#/components/schemas/VoicemailDetectionToolConfig"
           }
         },
@@ -132120,10 +133444,11 @@
             "skip_turn": "#/components/schemas/SystemToolConfigInputParamsOneOf5Variant",
             "play_keypad_touch_tone": "#/components/schemas/SystemToolConfigInputParamsOneOf6Variant",
             "voicemail_detection": "#/components/schemas/SystemToolConfigInputParamsOneOf7Variant",
-            "knowledge_base_rag": "#/components/schemas/SystemToolConfigInputParamsOneOf8Variant",
-            "knowledge_base": "#/components/schemas/SystemToolConfigInputParamsOneOf9Variant",
-            "start_procedure": "#/components/schemas/SystemToolConfigInputParamsOneOf10Variant",
-            "end_procedure": "#/components/schemas/SystemToolConfigInputParamsOneOf11Variant"
+            "update_state": "#/components/schemas/SystemToolConfigInputParamsOneOf8Variant",
+            "knowledge_base_rag": "#/components/schemas/SystemToolConfigInputParamsOneOf9Variant",
+            "knowledge_base": "#/components/schemas/SystemToolConfigInputParamsOneOf10Variant",
+            "start_procedure": "#/components/schemas/SystemToolConfigInputParamsOneOf11Variant",
+            "end_procedure": "#/components/schemas/SystemToolConfigInputParamsOneOf12Variant"
           }
         },
         "x-client-original-tagged-union": {
@@ -132161,6 +133486,9 @@
             },
             {
               "$ref": "#/components/schemas/SystemToolConfigInputParamsOneOf11"
+            },
+            {
+              "$ref": "#/components/schemas/SystemToolConfigInputParamsOneOf12"
             }
           ],
           "x-client-original-discriminator": {
@@ -132176,6 +133504,7 @@
               "start_procedure": "#/components/schemas/StartProcedureToolConfig",
               "transfer_to_agent": "#/components/schemas/TransferToAgentToolConfigInput",
               "transfer_to_number": "#/components/schemas/TransferToNumberToolConfigInput",
+              "update_state": "#/components/schemas/UpdateStateToolConfigInput",
               "voicemail_detection": "#/components/schemas/VoicemailDetectionToolConfig"
             }
           },
@@ -132189,10 +133518,11 @@
               "skip_turn": "#/components/schemas/SystemToolConfigInputParamsOneOf5",
               "play_keypad_touch_tone": "#/components/schemas/SystemToolConfigInputParamsOneOf6",
               "voicemail_detection": "#/components/schemas/SystemToolConfigInputParamsOneOf7",
-              "knowledge_base_rag": "#/components/schemas/SystemToolConfigInputParamsOneOf8",
-              "knowledge_base": "#/components/schemas/SystemToolConfigInputParamsOneOf9",
-              "start_procedure": "#/components/schemas/SystemToolConfigInputParamsOneOf10",
-              "end_procedure": "#/components/schemas/SystemToolConfigInputParamsOneOf11"
+              "update_state": "#/components/schemas/SystemToolConfigInputParamsOneOf8",
+              "knowledge_base_rag": "#/components/schemas/SystemToolConfigInputParamsOneOf9",
+              "knowledge_base": "#/components/schemas/SystemToolConfigInputParamsOneOf10",
+              "start_procedure": "#/components/schemas/SystemToolConfigInputParamsOneOf11",
+              "end_procedure": "#/components/schemas/SystemToolConfigInputParamsOneOf12"
             }
           }
         },
@@ -132221,6 +133551,7 @@
             "start_procedure": "#/components/schemas/StartProcedureToolConfig",
             "transfer_to_agent": "#/components/schemas/TransferToAgentToolConfigOutput",
             "transfer_to_number": "#/components/schemas/TransferToNumberToolConfigOutput",
+            "update_state": "#/components/schemas/UpdateStateToolConfigOutput",
             "voicemail_detection": "#/components/schemas/VoicemailDetectionToolConfig"
           }
         },
@@ -132234,10 +133565,11 @@
             "skip_turn": "#/components/schemas/SystemToolConfigOutputParamsOneOf5Variant",
             "play_keypad_touch_tone": "#/components/schemas/SystemToolConfigOutputParamsOneOf6Variant",
             "voicemail_detection": "#/components/schemas/SystemToolConfigOutputParamsOneOf7Variant",
-            "knowledge_base_rag": "#/components/schemas/SystemToolConfigOutputParamsOneOf8Variant",
-            "knowledge_base": "#/components/schemas/SystemToolConfigOutputParamsOneOf9Variant",
-            "start_procedure": "#/components/schemas/SystemToolConfigOutputParamsOneOf10Variant",
-            "end_procedure": "#/components/schemas/SystemToolConfigOutputParamsOneOf11Variant"
+            "update_state": "#/components/schemas/SystemToolConfigOutputParamsUpdateStateToolConfigOutput",
+            "knowledge_base_rag": "#/components/schemas/SystemToolConfigOutputParamsOneOf9Variant",
+            "knowledge_base": "#/components/schemas/SystemToolConfigOutputParamsOneOf10Variant",
+            "start_procedure": "#/components/schemas/SystemToolConfigOutputParamsOneOf11Variant",
+            "end_procedure": "#/components/schemas/SystemToolConfigOutputParamsOneOf12Variant"
           }
         },
         "x-client-original-tagged-union": {
@@ -132265,7 +133597,7 @@
               "$ref": "#/components/schemas/SystemToolConfigOutputParamsOneOf7"
             },
             {
-              "$ref": "#/components/schemas/SystemToolConfigOutputParamsOneOf8"
+              "$ref": "#/components/schemas/UpdateStateToolConfigOutput"
             },
             {
               "$ref": "#/components/schemas/SystemToolConfigOutputParamsOneOf9"
@@ -132275,6 +133607,9 @@
             },
             {
               "$ref": "#/components/schemas/SystemToolConfigOutputParamsOneOf11"
+            },
+            {
+              "$ref": "#/components/schemas/SystemToolConfigOutputParamsOneOf12"
             }
           ],
           "x-client-original-discriminator": {
@@ -132290,6 +133625,7 @@
               "start_procedure": "#/components/schemas/StartProcedureToolConfig",
               "transfer_to_agent": "#/components/schemas/TransferToAgentToolConfigOutput",
               "transfer_to_number": "#/components/schemas/TransferToNumberToolConfigOutput",
+              "update_state": "#/components/schemas/UpdateStateToolConfigOutput",
               "voicemail_detection": "#/components/schemas/VoicemailDetectionToolConfig"
             }
           },
@@ -132303,10 +133639,11 @@
               "skip_turn": "#/components/schemas/SystemToolConfigOutputParamsOneOf5",
               "play_keypad_touch_tone": "#/components/schemas/SystemToolConfigOutputParamsOneOf6",
               "voicemail_detection": "#/components/schemas/SystemToolConfigOutputParamsOneOf7",
-              "knowledge_base_rag": "#/components/schemas/SystemToolConfigOutputParamsOneOf8",
-              "knowledge_base": "#/components/schemas/SystemToolConfigOutputParamsOneOf9",
-              "start_procedure": "#/components/schemas/SystemToolConfigOutputParamsOneOf10",
-              "end_procedure": "#/components/schemas/SystemToolConfigOutputParamsOneOf11"
+              "update_state": "#/components/schemas/UpdateStateToolConfigOutput",
+              "knowledge_base_rag": "#/components/schemas/SystemToolConfigOutputParamsOneOf9",
+              "knowledge_base": "#/components/schemas/SystemToolConfigOutputParamsOneOf10",
+              "start_procedure": "#/components/schemas/SystemToolConfigOutputParamsOneOf11",
+              "end_procedure": "#/components/schemas/SystemToolConfigOutputParamsOneOf12"
             }
           }
         },
@@ -140402,6 +141739,13 @@
         },
         "description": "A list of request headers to include with the webhook delivery (optional)"
       },
+      "BulkOperationRowResponseResultProperty": {
+        "title": "Result",
+        "type": [
+          "null",
+          "object"
+        ]
+      },
       "CallViewCollectedDynamicVariablesProperty": {
         "title": "Collected Dynamic Variables",
         "type": "object",
@@ -140639,6 +141983,9 @@
           "$ref": "#/components/schemas/EnvironmentVariableAuthConnectionValueRequest"
         },
         "description": "Environment-specific auth connection references. Must include \u0027production\u0027 key."
+      },
+      "CreateBulkOperationRequestRowsItemProperty": {
+        "type": "object"
       },
       "CreateOAuth2ClientCredsRequestExtraParamsProperty": {
         "title": "Extra Params",
@@ -141709,6 +143056,14 @@
           }
         },
         "description": "Test-specific response mocks, keyed by tool ID. Applied ahead of the tool\u0027s shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config)."
+      },
+      "UpdateStateToolSuccessModelInputUpdatesProperty": {
+        "title": "Updates",
+        "type": "object"
+      },
+      "UpdateStateToolSuccessModelOutputUpdatesProperty": {
+        "title": "Updates",
+        "type": "object"
       },
       "UpdateToolCallUnitTestRequestDynamicVariablesProperty": {
         "title": "Dynamic Variables",
@@ -156273,6 +157628,132 @@
           ]
         }
       },
+      "UpdateStateToolConfigOutputSystemToolType": {
+        "title": "System Tool Type",
+        "enum": [
+          "update_state"
+        ],
+        "type": "string",
+        "x-client-original-const": "update_state",
+        "x-ms-enum": {
+          "name": "UpdateStateToolConfigOutputSystemToolType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "update_state",
+              "name": "UpdateState"
+            }
+          ]
+        }
+      },
+      "UpdateStateToolErrorModelInputStatus": {
+        "title": "Status",
+        "enum": [
+          "error"
+        ],
+        "type": "string",
+        "x-client-original-const": "error",
+        "x-ms-enum": {
+          "name": "UpdateStateToolErrorModelInputStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "error",
+              "name": "Error"
+            }
+          ]
+        }
+      },
+      "UpdateStateToolErrorModelOutputResultType": {
+        "title": "Result Type",
+        "enum": [
+          "update_state_error"
+        ],
+        "type": "string",
+        "x-client-original-const": "update_state_error",
+        "x-ms-enum": {
+          "name": "UpdateStateToolErrorModelOutputResultType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "update_state_error",
+              "name": "UpdateStateError"
+            }
+          ]
+        }
+      },
+      "UpdateStateToolErrorModelOutputStatus": {
+        "title": "Status",
+        "enum": [
+          "error"
+        ],
+        "type": "string",
+        "x-client-original-const": "error",
+        "x-ms-enum": {
+          "name": "UpdateStateToolErrorModelOutputStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "error",
+              "name": "Error"
+            }
+          ]
+        }
+      },
+      "UpdateStateToolSuccessModelInputStatus": {
+        "title": "Status",
+        "enum": [
+          "success"
+        ],
+        "type": "string",
+        "x-client-original-const": "success",
+        "x-ms-enum": {
+          "name": "UpdateStateToolSuccessModelInputStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "success",
+              "name": "Success"
+            }
+          ]
+        }
+      },
+      "UpdateStateToolSuccessModelOutputResultType": {
+        "title": "Result Type",
+        "enum": [
+          "update_state_success"
+        ],
+        "type": "string",
+        "x-client-original-const": "update_state_success",
+        "x-ms-enum": {
+          "name": "UpdateStateToolSuccessModelOutputResultType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "update_state_success",
+              "name": "UpdateStateSuccess"
+            }
+          ]
+        }
+      },
+      "UpdateStateToolSuccessModelOutputStatus": {
+        "title": "Status",
+        "enum": [
+          "success"
+        ],
+        "type": "string",
+        "x-client-original-const": "success",
+        "x-ms-enum": {
+          "name": "UpdateStateToolSuccessModelOutputStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "success",
+              "name": "Success"
+            }
+          ]
+        }
+      },
       "UpdateToolCallUnitTestRequestType": {
         "title": "Type",
         "enum": [
@@ -161943,6 +163424,8 @@
             "transfer_to_number_exotel_success": "#/components/schemas/TransferToNumberResultExotelSuccessModel",
             "transfer_to_number_sip_success": "#/components/schemas/TransferToNumberResultSipSuccessModel",
             "transfer_to_number_twilio_success": "#/components/schemas/TransferToNumberResultTwilioSuccessModel",
+            "update_state_error": "#/components/schemas/UpdateStateToolErrorModelInput",
+            "update_state_success": "#/components/schemas/UpdateStateToolSuccessModelInput",
             "voicemail_detection_success": "#/components/schemas/VoiceMailDetectionResultSuccessModel"
           }
         },
@@ -161963,13 +163446,15 @@
             "play_dtmf_error": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf12Variant",
             "voicemail_detection_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf13Variant",
             "testing_tool_result": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf14Variant",
-            "knowledge_base_rag_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf15Variant",
-            "knowledge_base_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf16Variant",
-            "start_procedure_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf17Variant",
-            "start_procedure_error": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf18Variant",
-            "end_procedure_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf19Variant",
-            "end_procedure_error": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf20Variant",
-            "dummy": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf21Variant"
+            "update_state_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf15Variant",
+            "update_state_error": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf16Variant",
+            "knowledge_base_rag_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf17Variant",
+            "knowledge_base_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf18Variant",
+            "start_procedure_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf19Variant",
+            "start_procedure_error": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf20Variant",
+            "end_procedure_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf21Variant",
+            "end_procedure_error": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf22Variant",
+            "dummy": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf23Variant"
           }
         },
         "x-client-original-tagged-union": {
@@ -162036,6 +163521,12 @@
             },
             {
               "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf21"
+            },
+            {
+              "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf22"
+            },
+            {
+              "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf23"
             }
           ],
           "x-client-original-discriminator": {
@@ -162061,6 +163552,8 @@
               "transfer_to_number_exotel_success": "#/components/schemas/TransferToNumberResultExotelSuccessModel",
               "transfer_to_number_sip_success": "#/components/schemas/TransferToNumberResultSipSuccessModel",
               "transfer_to_number_twilio_success": "#/components/schemas/TransferToNumberResultTwilioSuccessModel",
+              "update_state_error": "#/components/schemas/UpdateStateToolErrorModelInput",
+              "update_state_success": "#/components/schemas/UpdateStateToolSuccessModelInput",
               "voicemail_detection_success": "#/components/schemas/VoiceMailDetectionResultSuccessModel"
             }
           },
@@ -162081,13 +163574,15 @@
               "play_dtmf_error": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf12",
               "voicemail_detection_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf13",
               "testing_tool_result": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf14",
-              "knowledge_base_rag_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf15",
-              "knowledge_base_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf16",
-              "start_procedure_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf17",
-              "start_procedure_error": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf18",
-              "end_procedure_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf19",
-              "end_procedure_error": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf20",
-              "dummy": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf21"
+              "update_state_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf15",
+              "update_state_error": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf16",
+              "knowledge_base_rag_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf17",
+              "knowledge_base_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf18",
+              "start_procedure_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf19",
+              "start_procedure_error": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf20",
+              "end_procedure_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf21",
+              "end_procedure_error": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf22",
+              "dummy": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf23"
             }
           }
         },
@@ -162125,6 +163620,8 @@
             "transfer_to_number_exotel_success": "#/components/schemas/TransferToNumberResultExotelSuccessModel",
             "transfer_to_number_sip_success": "#/components/schemas/TransferToNumberResultSipSuccessModel",
             "transfer_to_number_twilio_success": "#/components/schemas/TransferToNumberResultTwilioSuccessModel",
+            "update_state_error": "#/components/schemas/UpdateStateToolErrorModelOutput",
+            "update_state_success": "#/components/schemas/UpdateStateToolSuccessModelOutput",
             "voicemail_detection_success": "#/components/schemas/VoiceMailDetectionResultSuccessModel"
           }
         },
@@ -162145,13 +163642,15 @@
             "play_dtmf_error": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf12Variant",
             "voicemail_detection_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf13Variant",
             "testing_tool_result": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf14Variant",
-            "knowledge_base_rag_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf15Variant",
-            "knowledge_base_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf16Variant",
-            "start_procedure_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf17Variant",
-            "start_procedure_error": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf18Variant",
-            "end_procedure_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf19Variant",
-            "end_procedure_error": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf20Variant",
-            "dummy": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf21Variant"
+            "update_state_success": "#/components/schemas/TaggedUpdateStateSuccessVariant1DD246CCA89F5B91",
+            "update_state_error": "#/components/schemas/TaggedUpdateStateErrorVariantE672065144BD643B",
+            "knowledge_base_rag_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf17Variant",
+            "knowledge_base_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf18Variant",
+            "start_procedure_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf19Variant",
+            "start_procedure_error": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf20Variant",
+            "end_procedure_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf21Variant",
+            "end_procedure_error": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf22Variant",
+            "dummy": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf23Variant"
           }
         },
         "x-client-original-tagged-union": {
@@ -162199,10 +163698,10 @@
               "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf14"
             },
             {
-              "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf15"
+              "$ref": "#/components/schemas/UpdateStateToolSuccessModelOutput"
             },
             {
-              "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf16"
+              "$ref": "#/components/schemas/UpdateStateToolErrorModelOutput"
             },
             {
               "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf17"
@@ -162218,6 +163717,12 @@
             },
             {
               "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf21"
+            },
+            {
+              "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf22"
+            },
+            {
+              "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf23"
             }
           ],
           "x-client-original-discriminator": {
@@ -162243,6 +163748,8 @@
               "transfer_to_number_exotel_success": "#/components/schemas/TransferToNumberResultExotelSuccessModel",
               "transfer_to_number_sip_success": "#/components/schemas/TransferToNumberResultSipSuccessModel",
               "transfer_to_number_twilio_success": "#/components/schemas/TransferToNumberResultTwilioSuccessModel",
+              "update_state_error": "#/components/schemas/UpdateStateToolErrorModelOutput",
+              "update_state_success": "#/components/schemas/UpdateStateToolSuccessModelOutput",
               "voicemail_detection_success": "#/components/schemas/VoiceMailDetectionResultSuccessModel"
             }
           },
@@ -162263,13 +163770,15 @@
               "play_dtmf_error": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf12",
               "voicemail_detection_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf13",
               "testing_tool_result": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf14",
-              "knowledge_base_rag_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf15",
-              "knowledge_base_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf16",
-              "start_procedure_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf17",
-              "start_procedure_error": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf18",
-              "end_procedure_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf19",
-              "end_procedure_error": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf20",
-              "dummy": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf21"
+              "update_state_success": "#/components/schemas/UpdateStateToolSuccessModelOutput",
+              "update_state_error": "#/components/schemas/UpdateStateToolErrorModelOutput",
+              "knowledge_base_rag_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf17",
+              "knowledge_base_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf18",
+              "start_procedure_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf19",
+              "start_procedure_error": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf20",
+              "end_procedure_success": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf21",
+              "end_procedure_error": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf22",
+              "dummy": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf23"
             }
           }
         },
@@ -183502,6 +185011,39 @@
               "smb_tool_type": {
                 "title": "Smb Tool Type",
                 "enum": [
+                  "get_conversation_details"
+                ],
+                "type": "string",
+                "x-client-original-const": "get_conversation_details",
+                "x-ms-enum": {
+                  "name": "SmbToolType",
+                  "modelAsString": false,
+                  "values": [
+                    {
+                      "value": "get_conversation_details",
+                      "name": "GetConversationDetails"
+                    }
+                  ]
+                }
+              }
+            },
+            "required": [
+              "smb_tool_type"
+            ]
+          }
+        ]
+      },
+      "SmbToolConfigParamsOneOf58Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SmbToolConfigParams"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "smb_tool_type": {
+                "title": "Smb Tool Type",
+                "enum": [
                   "create_agent_procedure"
                 ],
                 "type": "string",
@@ -183524,7 +185066,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf58Variant": {
+      "SmbToolConfigParamsOneOf59Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -183557,7 +185099,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf59Variant": {
+      "SmbToolConfigParamsOneOf60Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -183590,7 +185132,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf60Variant": {
+      "SmbToolConfigParamsOneOf61Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -183623,7 +185165,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf61Variant": {
+      "SmbToolConfigParamsOneOf62Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -183656,7 +185198,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf62Variant": {
+      "SmbToolConfigParamsOneOf63Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -183689,7 +185231,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf63Variant": {
+      "SmbToolConfigParamsOneOf64Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -183722,7 +185264,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf64Variant": {
+      "SmbToolConfigParamsOneOf65Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -183760,7 +185302,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf65Variant": {
+      "SmbToolConfigParamsOneOf66Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -183793,7 +185335,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf66Variant": {
+      "SmbToolConfigParamsOneOf67Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -183826,7 +185368,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf67Variant": {
+      "SmbToolConfigParamsOneOf68Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -183859,7 +185401,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf68Variant": {
+      "SmbToolConfigParamsOneOf69Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -183892,7 +185434,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf69Variant": {
+      "SmbToolConfigParamsOneOf70Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -183925,7 +185467,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf70Variant": {
+      "SmbToolConfigParamsOneOf71Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -183958,7 +185500,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf71Variant": {
+      "SmbToolConfigParamsOneOf72Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -183991,7 +185533,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf72Variant": {
+      "SmbToolConfigParamsOneOf73Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -184024,7 +185566,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf73Variant": {
+      "SmbToolConfigParamsOneOf74Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -184057,7 +185599,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf74Variant": {
+      "SmbToolConfigParamsOneOf75Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -184090,7 +185632,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf75Variant": {
+      "SmbToolConfigParamsOneOf76Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -184123,7 +185665,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf76Variant": {
+      "SmbToolConfigParamsOneOf77Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -184156,7 +185698,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf77Variant": {
+      "SmbToolConfigParamsOneOf78Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -184189,7 +185731,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf78Variant": {
+      "SmbToolConfigParamsOneOf79Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -184222,7 +185764,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf79Variant": {
+      "SmbToolConfigParamsOneOf80Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -184255,7 +185797,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf80Variant": {
+      "SmbToolConfigParamsOneOf81Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -184288,7 +185830,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf81Variant": {
+      "SmbToolConfigParamsOneOf82Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -184321,7 +185863,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf82Variant": {
+      "SmbToolConfigParamsOneOf83Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -184354,7 +185896,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf83Variant": {
+      "SmbToolConfigParamsOneOf84Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -184387,7 +185929,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf84Variant": {
+      "SmbToolConfigParamsOneOf85Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -184420,7 +185962,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf85Variant": {
+      "SmbToolConfigParamsOneOf86Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -184453,7 +185995,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf86Variant": {
+      "SmbToolConfigParamsOneOf87Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -184486,7 +186028,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf87Variant": {
+      "SmbToolConfigParamsOneOf88Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -184519,7 +186061,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf88Variant": {
+      "SmbToolConfigParamsOneOf89Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -184552,7 +186094,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf89Variant": {
+      "SmbToolConfigParamsOneOf90Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -184585,7 +186127,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf90Variant": {
+      "SmbToolConfigParamsOneOf91Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -184618,7 +186160,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf91Variant": {
+      "SmbToolConfigParamsOneOf92Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -184654,7 +186196,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf92Variant": {
+      "SmbToolConfigParamsOneOf93Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -184690,7 +186232,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf93Variant": {
+      "SmbToolConfigParamsOneOf94Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -184723,7 +186265,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf94Variant": {
+      "SmbToolConfigParamsOneOf95Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -184759,7 +186301,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf95Variant": {
+      "SmbToolConfigParamsOneOf96Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -184795,7 +186337,7 @@
           }
         ]
       },
-      "SmbToolConfigParamsOneOf96Variant": {
+      "SmbToolConfigParamsOneOf97Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SmbToolConfigParams"
@@ -184897,6 +186439,15 @@
               },
               "error_type": {
                 "$ref": "#/components/schemas/ClientToolResultItemErrorType"
+              },
+              "files": {
+                "title": "Files",
+                "maxItems": 5,
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/FileContentPart"
+                },
+                "description": "Files that the tool returned, such as images, up to 5. The agent sees them with the tool result. They do not count toward the input size limit."
               }
             },
             "additionalProperties": false,
@@ -185826,6 +187377,49 @@
               "system_tool_type": {
                 "title": "System Tool Type",
                 "enum": [
+                  "update_state"
+                ],
+                "type": "string",
+                "x-client-original-const": "update_state",
+                "x-ms-enum": {
+                  "name": "SystemToolType",
+                  "modelAsString": false,
+                  "values": [
+                    {
+                      "value": "update_state",
+                      "name": "UpdateState"
+                    }
+                  ]
+                }
+              },
+              "updates": {
+                "title": "Updates",
+                "maxItems": 50,
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/StateUpdateInput"
+                },
+                "description": "List of state updates to apply."
+              }
+            },
+            "required": [
+              "updates",
+              "system_tool_type"
+            ]
+          }
+        ]
+      },
+      "SystemToolConfigInputParamsOneOf9Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SystemToolConfigInputParams"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "system_tool_type": {
+                "title": "System Tool Type",
+                "enum": [
                   "knowledge_base_rag"
                 ],
                 "type": "string",
@@ -185848,7 +187442,7 @@
           }
         ]
       },
-      "SystemToolConfigInputParamsOneOf9Variant": {
+      "SystemToolConfigInputParamsOneOf10Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SystemToolConfigInputParams"
@@ -185888,7 +187482,7 @@
           }
         ]
       },
-      "SystemToolConfigInputParamsOneOf10Variant": {
+      "SystemToolConfigInputParamsOneOf11Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SystemToolConfigInputParams"
@@ -185924,7 +187518,7 @@
           }
         ]
       },
-      "SystemToolConfigInputParamsOneOf11Variant": {
+      "SystemToolConfigInputParamsOneOf12Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SystemToolConfigInputParams"
@@ -186253,7 +187847,37 @@
           }
         ]
       },
-      "SystemToolConfigOutputParamsOneOf8Variant": {
+      "SystemToolConfigOutputParamsUpdateStateToolConfigOutput": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SystemToolConfigOutputParams"
+          },
+          {
+            "title": "UpdateStateToolConfig",
+            "required": [
+              "system_tool_type",
+              "updates"
+            ],
+            "type": "object",
+            "properties": {
+              "system_tool_type": {
+                "$ref": "#/components/schemas/UpdateStateToolConfigOutputSystemToolType"
+              },
+              "updates": {
+                "title": "Updates",
+                "maxItems": 50,
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/StateUpdateOutput"
+                },
+                "description": "List of state updates to apply."
+              }
+            },
+            "description": "Allows the agent to update the conversation state (e.g. dynamic variables)\nusing user-defined expressions."
+          }
+        ]
+      },
+      "SystemToolConfigOutputParamsOneOf9Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SystemToolConfigOutputParams"
@@ -186286,7 +187910,7 @@
           }
         ]
       },
-      "SystemToolConfigOutputParamsOneOf9Variant": {
+      "SystemToolConfigOutputParamsOneOf10Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SystemToolConfigOutputParams"
@@ -186326,7 +187950,7 @@
           }
         ]
       },
-      "SystemToolConfigOutputParamsOneOf10Variant": {
+      "SystemToolConfigOutputParamsOneOf11Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SystemToolConfigOutputParams"
@@ -186362,7 +187986,7 @@
           }
         ]
       },
-      "SystemToolConfigOutputParamsOneOf11Variant": {
+      "SystemToolConfigOutputParamsOneOf12Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/SystemToolConfigOutputParams"
@@ -194913,6 +196537,86 @@
               "result_type": {
                 "title": "Result Type",
                 "enum": [
+                  "update_state_success"
+                ],
+                "type": "string",
+                "x-client-original-const": "update_state_success",
+                "x-ms-enum": {
+                  "name": "ResultType",
+                  "modelAsString": false,
+                  "values": [
+                    {
+                      "value": "update_state_success",
+                      "name": "UpdateStateSuccess"
+                    }
+                  ]
+                }
+              },
+              "status": {
+                "$ref": "#/components/schemas/UpdateStateToolSuccessModelInputStatus"
+              },
+              "updates": {
+                "$ref": "#/components/schemas/UpdateStateToolSuccessModelInputUpdatesProperty"
+              }
+            },
+            "required": [
+              "result_type"
+            ]
+          }
+        ]
+      },
+      "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf16Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "result_type": {
+                "title": "Result Type",
+                "enum": [
+                  "update_state_error"
+                ],
+                "type": "string",
+                "x-client-original-const": "update_state_error",
+                "x-ms-enum": {
+                  "name": "ResultType",
+                  "modelAsString": false,
+                  "values": [
+                    {
+                      "value": "update_state_error",
+                      "name": "UpdateStateError"
+                    }
+                  ]
+                }
+              },
+              "status": {
+                "$ref": "#/components/schemas/UpdateStateToolErrorModelInputStatus"
+              },
+              "error": {
+                "title": "Error",
+                "type": "string"
+              }
+            },
+            "required": [
+              "error",
+              "result_type"
+            ]
+          }
+        ]
+      },
+      "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf17Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "result_type": {
+                "title": "Result Type",
+                "enum": [
                   "knowledge_base_rag_success"
                 ],
                 "type": "string",
@@ -194959,7 +196663,7 @@
           }
         ]
       },
-      "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf16Variant": {
+      "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf18Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1"
@@ -195006,7 +196710,7 @@
           }
         ]
       },
-      "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf17Variant": {
+      "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf19Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1"
@@ -195071,7 +196775,7 @@
           }
         ]
       },
-      "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf18Variant": {
+      "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf20Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1"
@@ -195120,7 +196824,7 @@
           }
         ]
       },
-      "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf19Variant": {
+      "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf21Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1"
@@ -195171,7 +196875,7 @@
           }
         ]
       },
-      "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf20Variant": {
+      "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf22Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1"
@@ -195220,7 +196924,7 @@
           }
         ]
       },
-      "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf21Variant": {
+      "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf23Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1"
@@ -196049,7 +197753,62 @@
           }
         ]
       },
-      "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf15Variant": {
+      "TaggedUpdateStateSuccessVariant1DD246CCA89F5B91": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1"
+          },
+          {
+            "title": "UpdateStateToolSuccessModel",
+            "required": [
+              "result_type",
+              "status",
+              "updates"
+            ],
+            "type": "object",
+            "properties": {
+              "result_type": {
+                "$ref": "#/components/schemas/UpdateStateToolSuccessModelOutputResultType"
+              },
+              "status": {
+                "$ref": "#/components/schemas/UpdateStateToolSuccessModelOutputStatus"
+              },
+              "updates": {
+                "$ref": "#/components/schemas/UpdateStateToolSuccessModelOutputUpdatesProperty"
+              }
+            }
+          }
+        ]
+      },
+      "TaggedUpdateStateErrorVariantE672065144BD643B": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1"
+          },
+          {
+            "title": "UpdateStateToolErrorModel",
+            "required": [
+              "result_type",
+              "status",
+              "error"
+            ],
+            "type": "object",
+            "properties": {
+              "result_type": {
+                "$ref": "#/components/schemas/UpdateStateToolErrorModelOutputResultType"
+              },
+              "status": {
+                "$ref": "#/components/schemas/UpdateStateToolErrorModelOutputStatus"
+              },
+              "error": {
+                "title": "Error",
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf17Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1"
@@ -196106,7 +197865,7 @@
           }
         ]
       },
-      "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf16Variant": {
+      "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf18Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1"
@@ -196153,7 +197912,7 @@
           }
         ]
       },
-      "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf17Variant": {
+      "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf19Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1"
@@ -196218,7 +197977,7 @@
           }
         ]
       },
-      "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf18Variant": {
+      "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf20Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1"
@@ -196267,7 +198026,7 @@
           }
         ]
       },
-      "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf19Variant": {
+      "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf21Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1"
@@ -196318,7 +198077,7 @@
           }
         ]
       },
-      "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf20Variant": {
+      "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf22Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1"
@@ -196367,7 +198126,7 @@
           }
         ]
       },
-      "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf21Variant": {
+      "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf23Variant": {
         "allOf": [
           {
             "$ref": "#/components/schemas/ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1"
@@ -201814,6 +203573,9 @@
         "transfer_to_agent": {
           "$ref": "#/components/schemas/BuiltInToolsInputTransferToAgent"
         },
+        "update_state": {
+          "$ref": "#/components/schemas/BuiltInToolsInputUpdateState"
+        },
         "end_call": {
           "$ref": "#/components/schemas/BuiltInToolsInputEndCall"
         },
@@ -201841,6 +203603,9 @@
         "transfer_to_agent": {
           "$ref": "#/components/schemas/BuiltInToolsOutputTransferToAgent"
         },
+        "update_state": {
+          "$ref": "#/components/schemas/BuiltInToolsOutputUpdateState"
+        },
         "end_call": {
           "$ref": "#/components/schemas/BuiltInToolsOutputEndCall"
         },
@@ -201858,6 +203623,24 @@
         },
         "voicemail_detection": {
           "$ref": "#/components/schemas/BuiltInToolsOutputVoicemailDetection"
+        }
+      }
+    },
+    "BulkOperationError": {
+      "title": "BulkOperationError",
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object",
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
         }
       }
     },
@@ -202898,6 +204681,15 @@
         },
         "error_type": {
           "$ref": "#/components/schemas/ClientToolResultItemErrorType"
+        },
+        "files": {
+          "title": "Files",
+          "maxItems": 5,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/FileContentPart"
+          },
+          "description": "Files that the tool returned, such as images, up to 5. The agent sees them with the tool result. They do not count toward the input size limit."
         }
       },
       "additionalProperties": false,
@@ -205518,7 +207310,7 @@
             "null",
             "string"
           ],
-          "description": "Signed URL for the dubbed lossless audio track, in FLAC. The link expires one hour after it is issued; re-read the language target for a fresh one."
+          "description": "Signed URL for the dubbed lossless audio track, in FLAC. The link is valid for at least one hour after it is issued; re-read the language target for a fresh one."
         },
         "subtitles": {
           "title": "Subtitles",
@@ -205526,7 +207318,7 @@
             "null",
             "string"
           ],
-          "description": "Signed URL for the translated lines as WebVTT subtitles, timed to the source speech. Null when none are available, such as for languages dubbed before subtitles were produced. The link expires one hour after it is issued."
+          "description": "Signed URL for the translated lines as WebVTT subtitles, timed to the source speech. Null when none are available, such as for languages dubbed before subtitles were produced. The link is valid for at least one hour after it is issued."
         }
       },
       "description": "Signed, time-limited download URLs for a language target\u0027s outputs."
@@ -206507,23 +208299,6 @@
       },
       "description": "Metadata for a KB folder that mirrors an external source folder."
     },
-    "FileContentPart": {
-      "title": "FileContentPart",
-      "required": [
-        "type",
-        "source"
-      ],
-      "type": "object",
-      "properties": {
-        "type": {
-          "$ref": "#/components/schemas/FileType"
-        },
-        "source": {
-          "$ref": "#/components/schemas/FileContentPartSource"
-        }
-      },
-      "additionalProperties": false
-    },
     "FileIdSource": {
       "title": "FileIdSource",
       "required": [
@@ -207424,6 +209199,15 @@
           "title": "Include Cancelled",
           "type": "boolean",
           "default": false
+        }
+      }
+    },
+    "GetConversationDetailsParams": {
+      "title": "GetConversationDetailsParams",
+      "type": "object",
+      "properties": {
+        "smb_tool_type": {
+          "$ref": "#/components/schemas/GetConversationDetailsSmbToolType"
         }
       }
     },
@@ -219231,6 +221015,126 @@
       },
       "description": "Update an existing staff member\u0027s information."
     },
+    "UpdateStateToolConfigInput": {
+      "title": "UpdateStateToolConfig",
+      "required": [
+        "updates"
+      ],
+      "type": "object",
+      "properties": {
+        "system_tool_type": {
+          "$ref": "#/components/schemas/UpdateStateSystemToolType"
+        },
+        "updates": {
+          "title": "Updates",
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/StateUpdateInput"
+          },
+          "description": "List of state updates to apply."
+        }
+      },
+      "description": "Allows the agent to update the conversation state (e.g. dynamic variables)\nusing user-defined expressions."
+    },
+    "UpdateStateToolConfigOutput": {
+      "title": "UpdateStateToolConfig",
+      "required": [
+        "system_tool_type",
+        "updates"
+      ],
+      "type": "object",
+      "properties": {
+        "system_tool_type": {
+          "$ref": "#/components/schemas/UpdateStateToolConfigOutputSystemToolType"
+        },
+        "updates": {
+          "title": "Updates",
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/StateUpdateOutput"
+          },
+          "description": "List of state updates to apply."
+        }
+      },
+      "description": "Allows the agent to update the conversation state (e.g. dynamic variables)\nusing user-defined expressions."
+    },
+    "UpdateStateToolErrorModelInput": {
+      "title": "UpdateStateToolErrorModel",
+      "required": [
+        "error"
+      ],
+      "type": "object",
+      "properties": {
+        "result_type": {
+          "$ref": "#/components/schemas/UpdateStateErrorResultType"
+        },
+        "status": {
+          "$ref": "#/components/schemas/UpdateStateToolErrorModelInputStatus"
+        },
+        "error": {
+          "title": "Error",
+          "type": "string"
+        }
+      }
+    },
+    "UpdateStateToolErrorModelOutput": {
+      "title": "UpdateStateToolErrorModel",
+      "required": [
+        "result_type",
+        "status",
+        "error"
+      ],
+      "type": "object",
+      "properties": {
+        "result_type": {
+          "$ref": "#/components/schemas/UpdateStateToolErrorModelOutputResultType"
+        },
+        "status": {
+          "$ref": "#/components/schemas/UpdateStateToolErrorModelOutputStatus"
+        },
+        "error": {
+          "title": "Error",
+          "type": "string"
+        }
+      }
+    },
+    "UpdateStateToolSuccessModelInput": {
+      "title": "UpdateStateToolSuccessModel",
+      "type": "object",
+      "properties": {
+        "result_type": {
+          "$ref": "#/components/schemas/UpdateStateSuccessResultType"
+        },
+        "status": {
+          "$ref": "#/components/schemas/UpdateStateToolSuccessModelInputStatus"
+        },
+        "updates": {
+          "$ref": "#/components/schemas/UpdateStateToolSuccessModelInputUpdatesProperty"
+        }
+      }
+    },
+    "UpdateStateToolSuccessModelOutput": {
+      "title": "UpdateStateToolSuccessModel",
+      "required": [
+        "result_type",
+        "status",
+        "updates"
+      ],
+      "type": "object",
+      "properties": {
+        "result_type": {
+          "$ref": "#/components/schemas/UpdateStateToolSuccessModelOutputResultType"
+        },
+        "status": {
+          "$ref": "#/components/schemas/UpdateStateToolSuccessModelOutputStatus"
+        },
+        "updates": {
+          "$ref": "#/components/schemas/UpdateStateToolSuccessModelOutputUpdatesProperty"
+        }
+      }
+    },
     "UpdateTransferRuleParams": {
       "title": "UpdateTransferRuleParams",
       "type": "object",
@@ -224882,6 +226786,120 @@
         "description": "The transfer to agent tool"
       }
     },
+    "BuiltInToolsWorkflowOverrideInputUpdateState": {
+      "examples": [
+        {
+          "description": "",
+          "name": "end_call",
+          "params": {
+            "system_tool_type": "end_call"
+          },
+          "type": "system"
+        },
+        {
+          "description": "Custom description for specific use case",
+          "name": "transfer_to_agent",
+          "params": {
+            "system_tool_type": "transfer_to_agent",
+            "transfers": []
+          },
+          "type": "system"
+        }
+      ],
+      "title": "SystemToolConfig",
+      "required": [
+        "name",
+        "params"
+      ],
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "#/components/schemas/SystemToolConfigInputType"
+        },
+        "name": {
+          "title": "Name",
+          "minLength": 0,
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "minLength": 0,
+          "type": "string",
+          "description": "Description of when the tool should be used and what it does. Leave empty to use the default description that\u0027s optimized for the specific tool type.",
+          "default": ""
+        },
+        "response_timeout_secs": {
+          "title": "Response Timeout Secs",
+          "type": "integer",
+          "description": "The maximum time in seconds to wait for the tool call to complete.",
+          "default": 20
+        },
+        "disable_interruptions": {
+          "title": "Disable Interruptions",
+          "type": "boolean",
+          "description": "DEPRECATED: use \u0060interruption_mode\u0060 instead. If true, the user will not be able to interrupt the agent while this tool is running.",
+          "default": false,
+          "deprecated": true
+        },
+        "interruption_mode": {
+          "description": "Controls whether the user can interrupt the agent around this tool call. \u0027allow\u0027 (default) lets the user interrupt at any time, \u0027disable_during_tool\u0027 suppresses interruptions only while the tool is running, \u0027disable_during_tool_and_turn\u0027 suppresses interruptions while the tool runs and for the agent response that follows it.",
+          "default": "allow",
+          "$ref": "#/components/schemas/ToolInterruptionMode"
+        },
+        "force_pre_tool_speech": {
+          "title": "Force Pre Tool Speech",
+          "type": "boolean",
+          "description": "DEPRECATED: use \u0060pre_tool_speech\u0060 instead. If true, the agent will speak before the tool call.",
+          "default": false,
+          "deprecated": true
+        },
+        "pre_tool_speech": {
+          "description": "Controls whether the agent speaks before this tool is called. \u0027auto\u0027 (default) decides based on recent tool latency, \u0027force\u0027 always asks the agent to speak, \u0027off\u0027 fully opts out regardless of latency.",
+          "default": "auto",
+          "$ref": "#/components/schemas/PreToolSpeechMode"
+        },
+        "assignments": {
+          "title": "Assignments",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/DynamicVariableAssignment"
+          },
+          "description": "Configuration for extracting values from tool responses and assigning them to dynamic variables"
+        },
+        "tool_call_sound": {
+          "$ref": "#/components/schemas/ApiIntegrationWebhookToolConfigInputToolCallSound"
+        },
+        "tool_call_sound_behavior": {
+          "description": "Determines when the tool call sound should play. \u0027auto\u0027 only plays when there\u0027s pre-tool speech, \u0027always\u0027 plays for every tool call.",
+          "default": "auto",
+          "$ref": "#/components/schemas/ToolCallSoundBehavior"
+        },
+        "tool_error_handling_mode": {
+          "description": "Controls how tool errors are processed before being shared with the agent. \u0027auto\u0027 determines handling based on tool type (summarized for native integrations, hide for others), \u0027summarized\u0027 sends an LLM-generated summary, \u0027passthrough\u0027 sends the raw error, \u0027hide\u0027 does not share the error with the agent.",
+          "default": "auto",
+          "$ref": "#/components/schemas/ToolErrorHandlingMode"
+        },
+        "params": {
+          "$ref": "#/components/schemas/SystemToolConfigInputParams"
+        }
+      },
+      "description": "The update state tool",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/SystemToolConfigInput"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "The update state tool"
+      }
+    },
     "BuiltInToolsWorkflowOverrideInputEndCall": {
       "examples": [
         {
@@ -225680,6 +227698,120 @@
         "description": "The transfer to agent tool"
       }
     },
+    "BuiltInToolsWorkflowOverrideOutputUpdateState": {
+      "examples": [
+        {
+          "description": "",
+          "name": "end_call",
+          "params": {
+            "system_tool_type": "end_call"
+          },
+          "type": "system"
+        },
+        {
+          "description": "Custom description for specific use case",
+          "name": "transfer_to_agent",
+          "params": {
+            "system_tool_type": "transfer_to_agent",
+            "transfers": []
+          },
+          "type": "system"
+        }
+      ],
+      "title": "SystemToolConfig",
+      "required": [
+        "name",
+        "params"
+      ],
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "#/components/schemas/SystemToolConfigOutputType"
+        },
+        "name": {
+          "title": "Name",
+          "minLength": 0,
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "minLength": 0,
+          "type": "string",
+          "description": "Description of when the tool should be used and what it does. Leave empty to use the default description that\u0027s optimized for the specific tool type.",
+          "default": ""
+        },
+        "response_timeout_secs": {
+          "title": "Response Timeout Secs",
+          "type": "integer",
+          "description": "The maximum time in seconds to wait for the tool call to complete.",
+          "default": 20
+        },
+        "disable_interruptions": {
+          "title": "Disable Interruptions",
+          "type": "boolean",
+          "description": "DEPRECATED: use \u0060interruption_mode\u0060 instead. If true, the user will not be able to interrupt the agent while this tool is running.",
+          "default": false,
+          "deprecated": true
+        },
+        "interruption_mode": {
+          "description": "Controls whether the user can interrupt the agent around this tool call. \u0027allow\u0027 (default) lets the user interrupt at any time, \u0027disable_during_tool\u0027 suppresses interruptions only while the tool is running, \u0027disable_during_tool_and_turn\u0027 suppresses interruptions while the tool runs and for the agent response that follows it.",
+          "default": "allow",
+          "$ref": "#/components/schemas/ToolInterruptionMode"
+        },
+        "force_pre_tool_speech": {
+          "title": "Force Pre Tool Speech",
+          "type": "boolean",
+          "description": "DEPRECATED: use \u0060pre_tool_speech\u0060 instead. If true, the agent will speak before the tool call.",
+          "default": false,
+          "deprecated": true
+        },
+        "pre_tool_speech": {
+          "description": "Controls whether the agent speaks before this tool is called. \u0027auto\u0027 (default) decides based on recent tool latency, \u0027force\u0027 always asks the agent to speak, \u0027off\u0027 fully opts out regardless of latency.",
+          "default": "auto",
+          "$ref": "#/components/schemas/PreToolSpeechMode"
+        },
+        "assignments": {
+          "title": "Assignments",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/DynamicVariableAssignment"
+          },
+          "description": "Configuration for extracting values from tool responses and assigning them to dynamic variables"
+        },
+        "tool_call_sound": {
+          "$ref": "#/components/schemas/ApiIntegrationWebhookToolConfigInputToolCallSound"
+        },
+        "tool_call_sound_behavior": {
+          "description": "Determines when the tool call sound should play. \u0027auto\u0027 only plays when there\u0027s pre-tool speech, \u0027always\u0027 plays for every tool call.",
+          "default": "auto",
+          "$ref": "#/components/schemas/ToolCallSoundBehavior"
+        },
+        "tool_error_handling_mode": {
+          "description": "Controls how tool errors are processed before being shared with the agent. \u0027auto\u0027 determines handling based on tool type (summarized for native integrations, hide for others), \u0027summarized\u0027 sends an LLM-generated summary, \u0027passthrough\u0027 sends the raw error, \u0027hide\u0027 does not share the error with the agent.",
+          "default": "auto",
+          "$ref": "#/components/schemas/ToolErrorHandlingMode"
+        },
+        "params": {
+          "$ref": "#/components/schemas/SystemToolConfigOutputParams"
+        }
+      },
+      "description": "The update state tool",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/SystemToolConfigOutput"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "The update state tool"
+      }
+    },
     "BuiltInToolsWorkflowOverrideOutputEndCall": {
       "examples": [
         {
@@ -226362,6 +228494,39 @@
           }
         ],
         "description": "The voicemail detection tool"
+      }
+    },
+    "BulkOperationSummaryError": {
+      "title": "BulkOperationError",
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "description": "Why the whole batch failed, if it did.",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/BulkOperationError"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Why the whole batch failed, if it did."
       }
     },
     "BytedanceSeedance2FastRequestWebhook": {
@@ -236212,6 +238377,13 @@
       },
       "description": "A list of request headers to include with the webhook delivery (optional)"
     },
+    "BulkOperationRowResponseResult": {
+      "title": "Result",
+      "type": [
+        "null",
+        "object"
+      ]
+    },
     "CallViewCollectedDynamicVariables": {
       "title": "Collected Dynamic Variables",
       "type": "object",
@@ -236449,6 +238621,9 @@
         "$ref": "#/components/schemas/EnvironmentVariableAuthConnectionValueRequest"
       },
       "description": "Environment-specific auth connection references. Must include \u0027production\u0027 key."
+    },
+    "CreateBulkOperationRequestRowsItem": {
+      "type": "object"
     },
     "CreateOAuth2ClientCredsRequestExtraParams": {
       "title": "Extra Params",
@@ -237561,6 +239736,14 @@
         }
       },
       "description": "Test-specific response mocks, keyed by tool ID. Applied ahead of the tool\u0027s shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config)."
+    },
+    "UpdateStateToolSuccessModelInputUpdates": {
+      "title": "Updates",
+      "type": "object"
+    },
+    "UpdateStateToolSuccessModelOutputUpdates": {
+      "title": "Updates",
+      "type": "object"
     },
     "UpdateToolCallUnitTestRequestDynamicVariables": {
       "title": "Dynamic Variables",
@@ -240444,6 +242627,24 @@
         ]
       }
     },
+    "GetConversationDetailsSmbToolType": {
+      "title": "Smb Tool Type",
+      "enum": [
+        "get_conversation_details"
+      ],
+      "type": "string",
+      "x-client-original-const": "get_conversation_details",
+      "x-ms-enum": {
+        "name": "GetConversationDetailsSmbToolType",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "get_conversation_details",
+            "name": "GetConversationDetails"
+          }
+        ]
+      }
+    },
     "GetOrderByConfirmationNumberSmbToolType": {
       "title": "Smb Tool Type",
       "enum": [
@@ -243288,6 +245489,60 @@
           {
             "value": "update_staff",
             "name": "UpdateStaff"
+          }
+        ]
+      }
+    },
+    "UpdateStateSystemToolType": {
+      "title": "System Tool Type",
+      "enum": [
+        "update_state"
+      ],
+      "type": "string",
+      "x-client-original-const": "update_state",
+      "x-ms-enum": {
+        "name": "UpdateStateSystemToolType",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "update_state",
+            "name": "UpdateState"
+          }
+        ]
+      }
+    },
+    "UpdateStateErrorResultType": {
+      "title": "Result Type",
+      "enum": [
+        "update_state_error"
+      ],
+      "type": "string",
+      "x-client-original-const": "update_state_error",
+      "x-ms-enum": {
+        "name": "UpdateStateErrorResultType",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "update_state_error",
+            "name": "UpdateStateError"
+          }
+        ]
+      }
+    },
+    "UpdateStateSuccessResultType": {
+      "title": "Result Type",
+      "enum": [
+        "update_state_success"
+      ],
+      "type": "string",
+      "x-client-original-const": "update_state_success",
+      "x-ms-enum": {
+        "name": "UpdateStateSuccessResultType",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "update_state_success",
+            "name": "UpdateStateSuccess"
           }
         ]
       }
@@ -254974,6 +257229,32 @@
         "smb_tool_type": {
           "title": "Smb Tool Type",
           "enum": [
+            "get_conversation_details"
+          ],
+          "type": "string",
+          "x-client-original-const": "get_conversation_details",
+          "x-ms-enum": {
+            "name": "SmbToolType",
+            "modelAsString": false,
+            "values": [
+              {
+                "value": "get_conversation_details",
+                "name": "GetConversationDetails"
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "smb_tool_type"
+      ]
+    },
+    "SmbToolConfigParamsOneOf58": {
+      "type": "object",
+      "properties": {
+        "smb_tool_type": {
+          "title": "Smb Tool Type",
+          "enum": [
             "create_agent_procedure"
           ],
           "type": "string",
@@ -254994,7 +257275,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf58": {
+    "SmbToolConfigParamsOneOf59": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255020,7 +257301,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf59": {
+    "SmbToolConfigParamsOneOf60": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255046,7 +257327,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf60": {
+    "SmbToolConfigParamsOneOf61": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255072,7 +257353,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf61": {
+    "SmbToolConfigParamsOneOf62": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255098,7 +257379,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf62": {
+    "SmbToolConfigParamsOneOf63": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255124,7 +257405,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf63": {
+    "SmbToolConfigParamsOneOf64": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255150,7 +257431,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf64": {
+    "SmbToolConfigParamsOneOf65": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255181,7 +257462,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf65": {
+    "SmbToolConfigParamsOneOf66": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255207,7 +257488,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf66": {
+    "SmbToolConfigParamsOneOf67": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255233,7 +257514,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf67": {
+    "SmbToolConfigParamsOneOf68": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255259,7 +257540,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf68": {
+    "SmbToolConfigParamsOneOf69": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255285,7 +257566,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf69": {
+    "SmbToolConfigParamsOneOf70": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255311,7 +257592,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf70": {
+    "SmbToolConfigParamsOneOf71": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255337,7 +257618,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf71": {
+    "SmbToolConfigParamsOneOf72": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255363,7 +257644,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf72": {
+    "SmbToolConfigParamsOneOf73": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255389,7 +257670,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf73": {
+    "SmbToolConfigParamsOneOf74": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255415,7 +257696,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf74": {
+    "SmbToolConfigParamsOneOf75": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255441,7 +257722,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf75": {
+    "SmbToolConfigParamsOneOf76": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255467,7 +257748,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf76": {
+    "SmbToolConfigParamsOneOf77": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255493,7 +257774,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf77": {
+    "SmbToolConfigParamsOneOf78": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255519,7 +257800,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf78": {
+    "SmbToolConfigParamsOneOf79": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255545,7 +257826,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf79": {
+    "SmbToolConfigParamsOneOf80": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255571,7 +257852,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf80": {
+    "SmbToolConfigParamsOneOf81": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255597,7 +257878,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf81": {
+    "SmbToolConfigParamsOneOf82": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255623,7 +257904,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf82": {
+    "SmbToolConfigParamsOneOf83": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255649,7 +257930,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf83": {
+    "SmbToolConfigParamsOneOf84": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255675,7 +257956,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf84": {
+    "SmbToolConfigParamsOneOf85": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255701,7 +257982,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf85": {
+    "SmbToolConfigParamsOneOf86": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255727,7 +258008,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf86": {
+    "SmbToolConfigParamsOneOf87": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255753,7 +258034,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf87": {
+    "SmbToolConfigParamsOneOf88": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255779,7 +258060,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf88": {
+    "SmbToolConfigParamsOneOf89": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255805,7 +258086,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf89": {
+    "SmbToolConfigParamsOneOf90": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255831,7 +258112,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf90": {
+    "SmbToolConfigParamsOneOf91": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255857,7 +258138,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf91": {
+    "SmbToolConfigParamsOneOf92": {
       "type": "object",
       "properties": {
         "list_kwargs": {
@@ -255886,7 +258167,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf92": {
+    "SmbToolConfigParamsOneOf93": {
       "type": "object",
       "properties": {
         "list_kwargs": {
@@ -255915,7 +258196,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf93": {
+    "SmbToolConfigParamsOneOf94": {
       "type": "object",
       "properties": {
         "smb_tool_type": {
@@ -255941,7 +258222,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf94": {
+    "SmbToolConfigParamsOneOf95": {
       "type": "object",
       "properties": {
         "list_kwargs": {
@@ -255970,7 +258251,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf95": {
+    "SmbToolConfigParamsOneOf96": {
       "type": "object",
       "properties": {
         "list_kwargs": {
@@ -255999,7 +258280,7 @@
         "smb_tool_type"
       ]
     },
-    "SmbToolConfigParamsOneOf96": {
+    "SmbToolConfigParamsOneOf97": {
       "type": "object",
       "properties": {
         "include_cancelled": {
@@ -256754,6 +259035,42 @@
         "system_tool_type": {
           "title": "System Tool Type",
           "enum": [
+            "update_state"
+          ],
+          "type": "string",
+          "x-client-original-const": "update_state",
+          "x-ms-enum": {
+            "name": "SystemToolType",
+            "modelAsString": false,
+            "values": [
+              {
+                "value": "update_state",
+                "name": "UpdateState"
+              }
+            ]
+          }
+        },
+        "updates": {
+          "title": "Updates",
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/StateUpdateInput"
+          },
+          "description": "List of state updates to apply."
+        }
+      },
+      "required": [
+        "updates",
+        "system_tool_type"
+      ]
+    },
+    "SystemToolConfigInputParamsOneOf9": {
+      "type": "object",
+      "properties": {
+        "system_tool_type": {
+          "title": "System Tool Type",
+          "enum": [
             "knowledge_base_rag"
           ],
           "type": "string",
@@ -256774,7 +259091,7 @@
         "system_tool_type"
       ]
     },
-    "SystemToolConfigInputParamsOneOf9": {
+    "SystemToolConfigInputParamsOneOf10": {
       "type": "object",
       "properties": {
         "system_tool_type": {
@@ -256807,7 +259124,7 @@
         "system_tool_type"
       ]
     },
-    "SystemToolConfigInputParamsOneOf10": {
+    "SystemToolConfigInputParamsOneOf11": {
       "type": "object",
       "properties": {
         "system_tool_type": {
@@ -256836,7 +259153,7 @@
         "system_tool_type"
       ]
     },
-    "SystemToolConfigInputParamsOneOf11": {
+    "SystemToolConfigInputParamsOneOf12": {
       "type": "object",
       "properties": {
         "system_tool_type": {
@@ -257109,7 +259426,7 @@
         "system_tool_type"
       ]
     },
-    "SystemToolConfigOutputParamsOneOf8": {
+    "SystemToolConfigOutputParamsOneOf9": {
       "type": "object",
       "properties": {
         "system_tool_type": {
@@ -257135,7 +259452,7 @@
         "system_tool_type"
       ]
     },
-    "SystemToolConfigOutputParamsOneOf9": {
+    "SystemToolConfigOutputParamsOneOf10": {
       "type": "object",
       "properties": {
         "system_tool_type": {
@@ -257168,7 +259485,7 @@
         "system_tool_type"
       ]
     },
-    "SystemToolConfigOutputParamsOneOf10": {
+    "SystemToolConfigOutputParamsOneOf11": {
       "type": "object",
       "properties": {
         "system_tool_type": {
@@ -257197,7 +259514,7 @@
         "system_tool_type"
       ]
     },
-    "SystemToolConfigOutputParamsOneOf11": {
+    "SystemToolConfigOutputParamsOneOf12": {
       "type": "object",
       "properties": {
         "system_tool_type": {
@@ -264298,6 +266615,72 @@
         "result_type": {
           "title": "Result Type",
           "enum": [
+            "update_state_success"
+          ],
+          "type": "string",
+          "x-client-original-const": "update_state_success",
+          "x-ms-enum": {
+            "name": "ResultType",
+            "modelAsString": false,
+            "values": [
+              {
+                "value": "update_state_success",
+                "name": "UpdateStateSuccess"
+              }
+            ]
+          }
+        },
+        "status": {
+          "$ref": "#/components/schemas/UpdateStateToolSuccessModelInputStatus"
+        },
+        "updates": {
+          "$ref": "#/components/schemas/UpdateStateToolSuccessModelInputUpdatesProperty"
+        }
+      },
+      "required": [
+        "result_type"
+      ]
+    },
+    "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf16": {
+      "type": "object",
+      "properties": {
+        "result_type": {
+          "title": "Result Type",
+          "enum": [
+            "update_state_error"
+          ],
+          "type": "string",
+          "x-client-original-const": "update_state_error",
+          "x-ms-enum": {
+            "name": "ResultType",
+            "modelAsString": false,
+            "values": [
+              {
+                "value": "update_state_error",
+                "name": "UpdateStateError"
+              }
+            ]
+          }
+        },
+        "status": {
+          "$ref": "#/components/schemas/UpdateStateToolErrorModelInputStatus"
+        },
+        "error": {
+          "title": "Error",
+          "type": "string"
+        }
+      },
+      "required": [
+        "error",
+        "result_type"
+      ]
+    },
+    "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf17": {
+      "type": "object",
+      "properties": {
+        "result_type": {
+          "title": "Result Type",
+          "enum": [
             "knowledge_base_rag_success"
           ],
           "type": "string",
@@ -264342,7 +266725,7 @@
         "result_type"
       ]
     },
-    "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf16": {
+    "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf18": {
       "type": "object",
       "properties": {
         "result_type": {
@@ -264382,7 +266765,7 @@
         "result_type"
       ]
     },
-    "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf17": {
+    "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf19": {
       "type": "object",
       "properties": {
         "result_type": {
@@ -264440,7 +266823,7 @@
         "result_type"
       ]
     },
-    "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf18": {
+    "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf20": {
       "type": "object",
       "properties": {
         "result_type": {
@@ -264482,7 +266865,7 @@
         "result_type"
       ]
     },
-    "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf19": {
+    "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf21": {
       "type": "object",
       "properties": {
         "result_type": {
@@ -264526,7 +266909,7 @@
         "result_type"
       ]
     },
-    "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf20": {
+    "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf22": {
       "type": "object",
       "properties": {
         "result_type": {
@@ -264568,7 +266951,7 @@
         "result_type"
       ]
     },
-    "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf21": {
+    "ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf23": {
       "type": "object",
       "properties": {
         "result_type": {
@@ -265292,7 +267675,7 @@
         "result_type"
       ]
     },
-    "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf15": {
+    "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf17": {
       "type": "object",
       "properties": {
         "result_type": {
@@ -265342,7 +267725,7 @@
         "result_type"
       ]
     },
-    "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf16": {
+    "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf18": {
       "type": "object",
       "properties": {
         "result_type": {
@@ -265382,7 +267765,7 @@
         "result_type"
       ]
     },
-    "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf17": {
+    "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf19": {
       "type": "object",
       "properties": {
         "result_type": {
@@ -265440,7 +267823,7 @@
         "result_type"
       ]
     },
-    "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf18": {
+    "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf20": {
       "type": "object",
       "properties": {
         "result_type": {
@@ -265482,7 +267865,7 @@
         "result_type"
       ]
     },
-    "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf19": {
+    "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf21": {
       "type": "object",
       "properties": {
         "result_type": {
@@ -265526,7 +267909,7 @@
         "result_type"
       ]
     },
-    "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf20": {
+    "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf22": {
       "type": "object",
       "properties": {
         "result_type": {
@@ -265568,7 +267951,7 @@
         "result_type"
       ]
     },
-    "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf21": {
+    "ConversationHistoryTranscriptSystemToolResultCommonModelOutputResultAnyOf1OneOf23": {
       "type": "object",
       "properties": {
         "result_type": {

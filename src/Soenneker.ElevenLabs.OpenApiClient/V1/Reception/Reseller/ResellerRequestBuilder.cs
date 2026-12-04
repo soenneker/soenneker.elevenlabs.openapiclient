@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Billing;
+using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.BulkOperations;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.TierLadder;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces;
 using System.Collections.Generic;
@@ -21,6 +22,11 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller
         public global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Billing.BillingRequestBuilder Billing
         {
             get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Billing.BillingRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The bulkOperations property</summary>
+        public global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.BulkOperations.BulkOperationsRequestBuilder BulkOperations
+        {
+            get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.BulkOperations.BulkOperationsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The tierLadder property</summary>
         public global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.TierLadder.TierLadderRequestBuilder TierLadder

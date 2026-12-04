@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum SystemToolConfigOutputParamsOneOf9Variant_system_tool_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "knowledge_base")]
+        [EnumMember(Value = "knowledge_base_rag")]
         #pragma warning disable CS1591
-        KnowledgeBase,
+        KnowledgeBaseRag,
         #pragma warning restore CS1591
     }
 }

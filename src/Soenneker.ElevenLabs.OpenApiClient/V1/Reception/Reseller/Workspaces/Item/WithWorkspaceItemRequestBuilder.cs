@@ -6,6 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.ElevenLabs.OpenApiClient.Models;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Item.CompleteOnboarding;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Item.Subscription;
+using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Item.Team;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -28,6 +29,11 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.It
         public global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Item.Subscription.SubscriptionRequestBuilder Subscription
         {
             get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Item.Subscription.SubscriptionRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The team property</summary>
+        public global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Item.Team.TeamRequestBuilder Team
+        {
+            get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Item.Team.TeamRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Item.WithWorkspaceItemRequestBuilder"/> and sets the default values.

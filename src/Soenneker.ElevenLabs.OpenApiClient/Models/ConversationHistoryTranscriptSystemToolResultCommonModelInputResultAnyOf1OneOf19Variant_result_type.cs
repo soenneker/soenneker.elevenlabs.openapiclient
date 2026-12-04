@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf19Variant_result_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "end_procedure_success")]
+        [EnumMember(Value = "start_procedure_success")]
         #pragma warning disable CS1591
-        EndProcedureSuccess,
+        StartProcedureSuccess,
         #pragma warning restore CS1591
     }
 }

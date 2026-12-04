@@ -18,20 +18,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public override void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
             base.CaptureExplicitNulls(parseNode);
-            if (parseNode.GetChildNode("include_location_filter") is null) { _explicitNullValueIncludeLocationFilter = default!; _explicitNullProperties?.Remove("include_location_filter"); }
-            else if (parseNode.GetChildNode("include_location_filter") is { } nullNodeIncludeLocationFilter && nullNodeIncludeLocationFilter.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeLocationFilter = null;
         }
 
-        /// <summary>The include_location_filter property</summary>
-        public bool? IncludeLocationFilter { get => _explicitNullValueIncludeLocationFilter; set { _explicitNullValueIncludeLocationFilter = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_location_filter"); else _explicitNullProperties?.Remove("include_location_filter"); } }
-        private bool? _explicitNullValueIncludeLocationFilter = default!;
-        /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.SmbToolConfigParamsOneOf64Variant"/> and sets the default values.
-        /// </summary>
-        public SmbToolConfigParamsOneOf64Variant() : base()
-        {
-            IncludeLocationFilter = false;
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -50,7 +38,6 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "include_location_filter", n => { IncludeLocationFilter = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -60,8 +47,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public override void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            base.Serialize(writer);
-            writer.WriteBoolValue("include_location_filter", IncludeLocationFilter);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            base.Serialize(writer);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }
