@@ -9,7 +9,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class GetAgentConversationTicketsPageResponseModel : IAdditionalDataHolder, IParsable
+    public partial class GetAgentIssuesPageResponseModel : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
@@ -21,25 +21,38 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("agent_conversation_tickets") is { } nullNodeAgentConversationTickets && nullNodeAgentConversationTickets.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgentConversationTickets = null;
             if (parseNode.GetChildNode("has_more") is null) { _explicitNullValueHasMore = default!; _explicitNullProperties?.Remove("has_more"); }
             else if (parseNode.GetChildNode("has_more") is { } nullNodeHasMore && nullNodeHasMore.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HasMore = null;
+            if (parseNode.GetChildNode("issues") is null) { _explicitNullValueIssues = default!; _explicitNullProperties?.Remove("issues"); }
+            else if (parseNode.GetChildNode("issues") is { } nullNodeIssues && nullNodeIssues.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Issues = null;
             if (parseNode.GetChildNode("next_cursor") is null) { _explicitNullValueNextCursor = default!; _explicitNullProperties?.Remove("next_cursor"); }
             else if (parseNode.GetChildNode("next_cursor") is { } nullNodeNextCursor && nullNodeNextCursor.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NextCursor = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The agent_conversation_tickets property</summary>
+        /// <summary>Deprecated: use `issues`.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModel>? AgentConversationTickets { get => _explicitNullValueAgentConversationTickets; set { _explicitNullValueAgentConversationTickets = value; AdditionalData?.Remove("agent_conversation_tickets"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_conversation_tickets"); else _explicitNullProperties?.Remove("agent_conversation_tickets"); } }
-        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModel>? _explicitNullValueAgentConversationTickets = default!;
+        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModel>? AgentConversationTickets { get => _explicitNullValueAgentConversationTickets; set { _explicitNullValueAgentConversationTickets = value; AdditionalData?.Remove("agent_conversation_tickets"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_conversation_tickets"); else _explicitNullProperties?.Remove("agent_conversation_tickets"); } }
+        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModel>? _explicitNullValueAgentConversationTickets = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModel> AgentConversationTickets { get => _explicitNullValueAgentConversationTickets; set { _explicitNullValueAgentConversationTickets = value; AdditionalData?.Remove("agent_conversation_tickets"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_conversation_tickets"); else _explicitNullProperties?.Remove("agent_conversation_tickets"); } }
-        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModel> _explicitNullValueAgentConversationTickets = default!;
+        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModel> AgentConversationTickets { get => _explicitNullValueAgentConversationTickets; set { _explicitNullValueAgentConversationTickets = value; AdditionalData?.Remove("agent_conversation_tickets"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_conversation_tickets"); else _explicitNullProperties?.Remove("agent_conversation_tickets"); } }
+        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModel> _explicitNullValueAgentConversationTickets = default!;
 #endif
         /// <summary>The has_more property</summary>
         public bool? HasMore { get => _explicitNullValueHasMore; set { _explicitNullValueHasMore = value; AdditionalData?.Remove("has_more"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("has_more"); else _explicitNullProperties?.Remove("has_more"); } }
         private bool? _explicitNullValueHasMore = default!;
+        /// <summary>The issues property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModel>? Issues { get => _explicitNullValueIssues; set { _explicitNullValueIssues = value; AdditionalData?.Remove("issues"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issues"); else _explicitNullProperties?.Remove("issues"); } }
+        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModel>? _explicitNullValueIssues = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModel> Issues { get => _explicitNullValueIssues; set { _explicitNullValueIssues = value; AdditionalData?.Remove("issues"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issues"); else _explicitNullProperties?.Remove("issues"); } }
+        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModel> _explicitNullValueIssues = default!;
+#endif
         /// <summary>The next_cursor property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -51,21 +64,21 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         private string _explicitNullValueNextCursor = default!;
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.GetAgentConversationTicketsPageResponseModel"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.GetAgentIssuesPageResponseModel"/> and sets the default values.
         /// </summary>
-        public GetAgentConversationTicketsPageResponseModel()
+        public GetAgentIssuesPageResponseModel()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.GetAgentConversationTicketsPageResponseModel"/></returns>
+        /// <returns>A <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.GetAgentIssuesPageResponseModel"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.ElevenLabs.OpenApiClient.Models.GetAgentConversationTicketsPageResponseModel CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.ElevenLabs.OpenApiClient.Models.GetAgentIssuesPageResponseModel CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.ElevenLabs.OpenApiClient.Models.GetAgentConversationTicketsPageResponseModel(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.ElevenLabs.OpenApiClient.Models.GetAgentIssuesPageResponseModel(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -73,10 +86,11 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
-                { "agent_conversation_tickets", n => { AgentConversationTickets = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModel>(global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModel.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "agent_conversation_tickets", n => { AgentConversationTickets = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModel>(global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModel.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "has_more", n => { HasMore = n.GetBoolValue(); } },
+                { "issues", n => { Issues = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModel>(global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModel.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "next_cursor", n => { NextCursor = n.GetStringValue(); } },
             };
         }
@@ -87,8 +101,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModel>("agent_conversation_tickets", AgentConversationTickets);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModel>("agent_conversation_tickets", AgentConversationTickets);
             writer.WriteBoolValue("has_more", HasMore);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModel>("issues", Issues);
             writer.WriteStringValue("next_cursor", NextCursor);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

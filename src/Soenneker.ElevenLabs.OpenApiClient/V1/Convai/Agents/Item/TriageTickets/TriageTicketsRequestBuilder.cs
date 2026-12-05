@@ -19,6 +19,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.TriageTickets
     public partial class TriageTicketsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The assignableUsers property</summary>
+        [Obsolete("")]
         public global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.TriageTickets.AssignableUsers.AssignableUsersRequestBuilder AssignableUsers
         {
             get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.TriageTickets.AssignableUsers.AssignableUsersRequestBuilder(PathParameters, RequestAdapter);
@@ -28,7 +29,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.TriageTickets
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TriageTicketsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/convai/agents/{agentId}/triage-tickets{?assignee_user_id*,conversation_id*,cursor*,label*,merged_into_ticket_id*,owner_user_id*,page_size*,priorities*,search*,sort_by*,sources*,status*}", pathParameters)
+        public TriageTicketsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/convai/agents/{agentId}/triage-tickets{?assignee_user_id*,conversation_id*,cursor*,label*,merged_into_issue_id*,merged_into_ticket_id*,owner_user_id*,page_size*,priorities*,search*,sort_by*,sources*,status*}", pathParameters)
         {
         }
         /// <summary>
@@ -36,23 +37,24 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.TriageTickets
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TriageTicketsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/convai/agents/{agentId}/triage-tickets{?assignee_user_id*,conversation_id*,cursor*,label*,merged_into_ticket_id*,owner_user_id*,page_size*,priorities*,search*,sort_by*,sources*,status*}", rawUrl)
+        public TriageTicketsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/convai/agents/{agentId}/triage-tickets{?assignee_user_id*,conversation_id*,cursor*,label*,merged_into_issue_id*,merged_into_ticket_id*,owner_user_id*,page_size*,priorities*,search*,sort_by*,sources*,status*}", rawUrl)
         {
         }
         /// <summary>
-        /// List an agent&apos;s issues, ordered by most recently created first unless sorted by priority. These are issues about the agent&apos;s own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
+        /// List an agent&apos;s issues, ordered by most recently created first unless sorted by priority. These are issues about the agent&apos;s own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.GetAgentConversationTicketsPageResponseModel"/></returns>
+        /// <returns>A <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.GetAgentIssuesPageResponseModel"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.HttpValidationError">When receiving a 422 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.ElevenLabs.OpenApiClient.Models.GetAgentConversationTicketsPageResponseModel?> GetAsync(Action<RequestConfiguration<global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.TriageTickets.TriageTicketsRequestBuilder.TriageTicketsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.ElevenLabs.OpenApiClient.Models.GetAgentIssuesPageResponseModel?> GetAsync(Action<RequestConfiguration<global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.TriageTickets.TriageTicketsRequestBuilder.TriageTicketsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.ElevenLabs.OpenApiClient.Models.GetAgentConversationTicketsPageResponseModel> GetAsync(Action<RequestConfiguration<global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.TriageTickets.TriageTicketsRequestBuilder.TriageTicketsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.ElevenLabs.OpenApiClient.Models.GetAgentIssuesPageResponseModel> GetAsync(Action<RequestConfiguration<global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.TriageTickets.TriageTicketsRequestBuilder.TriageTicketsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -62,23 +64,24 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.TriageTickets
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Soenneker.ElevenLabs.OpenApiClient.Models.GetAgentConversationTicketsPageResponseModel>(requestInfo, global::Soenneker.ElevenLabs.OpenApiClient.Models.GetAgentConversationTicketsPageResponseModel.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.ElevenLabs.OpenApiClient.Models.GetAgentIssuesPageResponseModel>(requestInfo, global::Soenneker.ElevenLabs.OpenApiClient.Models.GetAgentIssuesPageResponseModel.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like &apos;add the KB about X&apos;). Without a title, one is derived from the comment. Requires viewer access to the agent.
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModel"/></returns>
+        /// <returns>A <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModel"/></returns>
         /// <param name="body">Manual agent issue to create.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.HttpValidationError">When receiving a 422 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModel?> PostAsync(global::Soenneker.ElevenLabs.OpenApiClient.Models.CreateManualTicketRequestModel body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModel?> PostAsync(global::Soenneker.ElevenLabs.OpenApiClient.Models.CreateManualIssueRequestModel body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModel> PostAsync(global::Soenneker.ElevenLabs.OpenApiClient.Models.CreateManualTicketRequestModel body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModel> PostAsync(global::Soenneker.ElevenLabs.OpenApiClient.Models.CreateManualIssueRequestModel body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -89,13 +92,14 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.TriageTickets
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModel>(requestInfo, global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModel.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModel>(requestInfo, global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModel.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// List an agent&apos;s issues, ordered by most recently created first unless sorted by priority. These are issues about the agent&apos;s own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
+        /// List an agent&apos;s issues, ordered by most recently created first unless sorted by priority. These are issues about the agent&apos;s own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.TriageTickets.TriageTicketsRequestBuilder.TriageTicketsRequestBuilderGetQueryParameters>>? requestConfiguration = default)
@@ -116,13 +120,14 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.TriageTickets
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Manual agent issue to create.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::Soenneker.ElevenLabs.OpenApiClient.Models.CreateManualTicketRequestModel body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Soenneker.ElevenLabs.OpenApiClient.Models.CreateManualIssueRequestModel body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::Soenneker.ElevenLabs.OpenApiClient.Models.CreateManualTicketRequestModel body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Soenneker.ElevenLabs.OpenApiClient.Models.CreateManualIssueRequestModel body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -137,12 +142,13 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.TriageTickets
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.TriageTickets.TriageTicketsRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.TriageTickets.TriageTicketsRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.TriageTickets.TriageTicketsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// List an agent&apos;s issues, ordered by most recently created first unless sorted by priority. These are issues about the agent&apos;s own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
+        /// List an agent&apos;s issues, ordered by most recently created first unless sorted by priority. These are issues about the agent&apos;s own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TriageTicketsRequestBuilderGetQueryParameters 
@@ -190,6 +196,17 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.TriageTickets
             /// <summary>Filter agent issues merged into this issue.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
+            [QueryParameter("merged_into_issue_id")]
+            public string? MergedIntoIssueId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("merged_into_issue_id")]
+            public string MergedIntoIssueId { get; set; }
+#endif
+            /// <summary>Deprecated: use `merged_into_issue_id`.</summary>
+            [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
             [QueryParameter("merged_into_ticket_id")]
             public string? MergedIntoTicketId { get; set; }
 #nullable restore
@@ -214,11 +231,11 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.TriageTickets
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("priorities")]
-            public global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketPriority[]? Priorities { get; set; }
+            public global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssuePriority[]? Priorities { get; set; }
 #nullable restore
 #else
             [QueryParameter("priorities")]
-            public global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketPriority[] Priorities { get; set; }
+            public global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssuePriority[] Priorities { get; set; }
 #endif
             /// <summary>Case-insensitive free-text search across the agent issue&apos;s title, description, comments, and turn comments.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -232,16 +249,16 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.TriageTickets
 #endif
             /// <summary>Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).</summary>
             [QueryParameter("sort_by")]
-            public global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketSortBy? SortBy { get; set; }
+            public global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueSortBy? SortBy { get; set; }
             /// <summary>Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("sources")]
-            public global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketSource[]? Sources { get; set; }
+            public global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueSource[]? Sources { get; set; }
 #nullable restore
 #else
             [QueryParameter("sources")]
-            public global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketSource[] Sources { get; set; }
+            public global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueSource[] Sources { get; set; }
 #endif
             /// <summary>Filter agent issues by status.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

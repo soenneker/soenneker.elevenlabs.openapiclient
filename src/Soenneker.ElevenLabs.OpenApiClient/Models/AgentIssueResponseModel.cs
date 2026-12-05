@@ -9,7 +9,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class AgentConversationTicketResponseModel : IAdditionalDataHolder, IParsable
+    public partial class AgentIssueResponseModel : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
@@ -23,18 +23,24 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("agentqa_ticket_id") is { } nullNodeAgentqaTicketId && nullNodeAgentqaTicketId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgentqaTicketId = null;
             if (parseNode.GetChildNode("assignee_user_id") is null) { _explicitNullValueAssigneeUserId = default!; _explicitNullProperties?.Remove("assignee_user_id"); }
             else if (parseNode.GetChildNode("assignee_user_id") is { } nullNodeAssigneeUserId && nullNodeAssigneeUserId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AssigneeUserId = null;
+            if (parseNode.GetChildNode("comments") is null) { _explicitNullValueComments = default!; _explicitNullProperties?.Remove("comments"); }
+            else if (parseNode.GetChildNode("comments") is { } nullNodeComments && nullNodeComments.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Comments = null;
             if (parseNode.GetChildNode("conversation_ids") is null) { _explicitNullValueConversationIds = default!; _explicitNullProperties?.Remove("conversation_ids"); }
             else if (parseNode.GetChildNode("conversation_ids") is { } nullNodeConversationIds && nullNodeConversationIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConversationIds = null;
             if (parseNode.GetChildNode("created_at_unix_secs") is null) { _explicitNullValueCreatedAtUnixSecs = default!; _explicitNullProperties?.Remove("created_at_unix_secs"); }
             else if (parseNode.GetChildNode("created_at_unix_secs") is { } nullNodeCreatedAtUnixSecs && nullNodeCreatedAtUnixSecs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreatedAtUnixSecs = null;
             if (parseNode.GetChildNode("first_seen_unix_secs") is null) { _explicitNullValueFirstSeenUnixSecs = default!; _explicitNullProperties?.Remove("first_seen_unix_secs"); }
             else if (parseNode.GetChildNode("first_seen_unix_secs") is { } nullNodeFirstSeenUnixSecs && nullNodeFirstSeenUnixSecs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FirstSeenUnixSecs = null;
+            if (parseNode.GetChildNode("issue_id") is null) { _explicitNullValueIssueId = default!; _explicitNullProperties?.Remove("issue_id"); }
+            else if (parseNode.GetChildNode("issue_id") is { } nullNodeIssueId && nullNodeIssueId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IssueId = null;
             if (parseNode.GetChildNode("issue_type") is null) { _explicitNullValueIssueType = default!; _explicitNullProperties?.Remove("issue_type"); }
             else if (parseNode.GetChildNode("issue_type") is { } nullNodeIssueType && nullNodeIssueType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IssueType = null;
             if (parseNode.GetChildNode("labels") is null) { _explicitNullValueLabels = default!; _explicitNullProperties?.Remove("labels"); }
             else if (parseNode.GetChildNode("labels") is { } nullNodeLabels && nullNodeLabels.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Labels = null;
             if (parseNode.GetChildNode("last_seen_unix_secs") is null) { _explicitNullValueLastSeenUnixSecs = default!; _explicitNullProperties?.Remove("last_seen_unix_secs"); }
             else if (parseNode.GetChildNode("last_seen_unix_secs") is { } nullNodeLastSeenUnixSecs && nullNodeLastSeenUnixSecs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LastSeenUnixSecs = null;
+            if (parseNode.GetChildNode("merged_into_issue_id") is null) { _explicitNullValueMergedIntoIssueId = default!; _explicitNullProperties?.Remove("merged_into_issue_id"); }
+            else if (parseNode.GetChildNode("merged_into_issue_id") is { } nullNodeMergedIntoIssueId && nullNodeMergedIntoIssueId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MergedIntoIssueId = null;
             if (parseNode.GetChildNode("merged_into_ticket_id") is null) { _explicitNullValueMergedIntoTicketId = default!; _explicitNullProperties?.Remove("merged_into_ticket_id"); }
             else if (parseNode.GetChildNode("merged_into_ticket_id") is { } nullNodeMergedIntoTicketId && nullNodeMergedIntoTicketId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MergedIntoTicketId = null;
             if (parseNode.GetChildNode("needs_clustering") is null) { _explicitNullValueNeedsClustering = default!; _explicitNullProperties?.Remove("needs_clustering"); }
@@ -79,7 +85,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public string AgentId { get => _explicitNullValueAgentId; set { _explicitNullValueAgentId = value; AdditionalData?.Remove("agent_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_id"); else _explicitNullProperties?.Remove("agent_id"); } }
         private string _explicitNullValueAgentId = default!;
 #endif
-        /// <summary>The agentqa_ticket_id property</summary>
+        /// <summary>Deprecated: use `issue_id`.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AgentqaTicketId { get => _explicitNullValueAgentqaTicketId; set { _explicitNullValueAgentqaTicketId = value; AdditionalData?.Remove("agentqa_ticket_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agentqa_ticket_id"); else _explicitNullProperties?.Remove("agentqa_ticket_id"); } }
@@ -99,6 +106,16 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public string AssigneeUserId { get => _explicitNullValueAssigneeUserId; set { _explicitNullValueAssigneeUserId = value; AdditionalData?.Remove("assignee_user_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("assignee_user_id"); else _explicitNullProperties?.Remove("assignee_user_id"); } }
         private string _explicitNullValueAssigneeUserId = default!;
 #endif
+        /// <summary>Discussion of how to resolve the agent issue, oldest first.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssueCommentResponseModel>? Comments { get => _explicitNullValueComments; set { _explicitNullValueComments = value; AdditionalData?.Remove("comments"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("comments"); else _explicitNullProperties?.Remove("comments"); } }
+        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssueCommentResponseModel>? _explicitNullValueComments = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssueCommentResponseModel> Comments { get => _explicitNullValueComments; set { _explicitNullValueComments = value; AdditionalData?.Remove("comments"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("comments"); else _explicitNullProperties?.Remove("comments"); } }
+        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssueCommentResponseModel> _explicitNullValueComments = default!;
+#endif
         /// <summary>The conversation_ids property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -115,6 +132,16 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>The first_seen_unix_secs property</summary>
         public int? FirstSeenUnixSecs { get => _explicitNullValueFirstSeenUnixSecs; set { _explicitNullValueFirstSeenUnixSecs = value; AdditionalData?.Remove("first_seen_unix_secs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("first_seen_unix_secs"); else _explicitNullProperties?.Remove("first_seen_unix_secs"); } }
         private int? _explicitNullValueFirstSeenUnixSecs = default!;
+        /// <summary>The issue_id property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? IssueId { get => _explicitNullValueIssueId; set { _explicitNullValueIssueId = value; AdditionalData?.Remove("issue_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issue_id"); else _explicitNullProperties?.Remove("issue_id"); } }
+        private string? _explicitNullValueIssueId = default!;
+#nullable restore
+#else
+        public string IssueId { get => _explicitNullValueIssueId; set { _explicitNullValueIssueId = value; AdditionalData?.Remove("issue_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("issue_id"); else _explicitNullProperties?.Remove("issue_id"); } }
+        private string _explicitNullValueIssueId = default!;
+#endif
         /// <summary>Always null. Issue types are labels, written as `issue_type:&lt;value&gt;`.</summary>
         [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -142,6 +169,17 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>The agent issue this one was merged into, set while its status is &apos;merged&apos;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
+        public string? MergedIntoIssueId { get => _explicitNullValueMergedIntoIssueId; set { _explicitNullValueMergedIntoIssueId = value; AdditionalData?.Remove("merged_into_issue_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merged_into_issue_id"); else _explicitNullProperties?.Remove("merged_into_issue_id"); } }
+        private string? _explicitNullValueMergedIntoIssueId = default!;
+#nullable restore
+#else
+        public string MergedIntoIssueId { get => _explicitNullValueMergedIntoIssueId; set { _explicitNullValueMergedIntoIssueId = value; AdditionalData?.Remove("merged_into_issue_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merged_into_issue_id"); else _explicitNullProperties?.Remove("merged_into_issue_id"); } }
+        private string _explicitNullValueMergedIntoIssueId = default!;
+#endif
+        /// <summary>Deprecated: use `merged_into_issue_id`.</summary>
+        [Obsolete("")]
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
         public string? MergedIntoTicketId { get => _explicitNullValueMergedIntoTicketId; set { _explicitNullValueMergedIntoTicketId = value; AdditionalData?.Remove("merged_into_ticket_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merged_into_ticket_id"); else _explicitNullProperties?.Remove("merged_into_ticket_id"); } }
         private string? _explicitNullValueMergedIntoTicketId = default!;
 #nullable restore
@@ -163,17 +201,17 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         private string _explicitNullValueOwnerUserId = default!;
 #endif
         /// <summary>The priority property</summary>
-        public global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketPriority? Priority { get => _explicitNullValuePriority; set { _explicitNullValuePriority = value; AdditionalData?.Remove("priority"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("priority"); else _explicitNullProperties?.Remove("priority"); } }
-        private global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketPriority? _explicitNullValuePriority = default!;
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssuePriority? Priority { get => _explicitNullValuePriority; set { _explicitNullValuePriority = value; AdditionalData?.Remove("priority"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("priority"); else _explicitNullProperties?.Remove("priority"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssuePriority? _explicitNullValuePriority = default!;
         /// <summary>The priority_changes property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketPriorityChangeResponseModel>? PriorityChanges { get => _explicitNullValuePriorityChanges; set { _explicitNullValuePriorityChanges = value; AdditionalData?.Remove("priority_changes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("priority_changes"); else _explicitNullProperties?.Remove("priority_changes"); } }
-        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketPriorityChangeResponseModel>? _explicitNullValuePriorityChanges = default!;
+        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssuePriorityChangeResponseModel>? PriorityChanges { get => _explicitNullValuePriorityChanges; set { _explicitNullValuePriorityChanges = value; AdditionalData?.Remove("priority_changes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("priority_changes"); else _explicitNullProperties?.Remove("priority_changes"); } }
+        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssuePriorityChangeResponseModel>? _explicitNullValuePriorityChanges = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketPriorityChangeResponseModel> PriorityChanges { get => _explicitNullValuePriorityChanges; set { _explicitNullValuePriorityChanges = value; AdditionalData?.Remove("priority_changes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("priority_changes"); else _explicitNullProperties?.Remove("priority_changes"); } }
-        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketPriorityChangeResponseModel> _explicitNullValuePriorityChanges = default!;
+        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssuePriorityChangeResponseModel> PriorityChanges { get => _explicitNullValuePriorityChanges; set { _explicitNullValuePriorityChanges = value; AdditionalData?.Remove("priority_changes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("priority_changes"); else _explicitNullProperties?.Remove("priority_changes"); } }
+        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssuePriorityChangeResponseModel> _explicitNullValuePriorityChanges = default!;
 #endif
         /// <summary>The qa_comment property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -188,38 +226,39 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>Where the list&apos;s `search` query matched. Set only on searched lists.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModelSearchMatch? SearchMatch { get => _explicitNullValueSearchMatch; set { _explicitNullValueSearchMatch = value; AdditionalData?.Remove("search_match"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("search_match"); else _explicitNullProperties?.Remove("search_match"); } }
-        private global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModelSearchMatch? _explicitNullValueSearchMatch = default!;
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModelSearchMatch? SearchMatch { get => _explicitNullValueSearchMatch; set { _explicitNullValueSearchMatch = value; AdditionalData?.Remove("search_match"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("search_match"); else _explicitNullProperties?.Remove("search_match"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModelSearchMatch? _explicitNullValueSearchMatch = default!;
 #nullable restore
 #else
-        public global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModelSearchMatch SearchMatch { get => _explicitNullValueSearchMatch; set { _explicitNullValueSearchMatch = value; AdditionalData?.Remove("search_match"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("search_match"); else _explicitNullProperties?.Remove("search_match"); } }
-        private global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModelSearchMatch _explicitNullValueSearchMatch = default!;
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModelSearchMatch SearchMatch { get => _explicitNullValueSearchMatch; set { _explicitNullValueSearchMatch = value; AdditionalData?.Remove("search_match"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("search_match"); else _explicitNullProperties?.Remove("search_match"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModelSearchMatch _explicitNullValueSearchMatch = default!;
 #endif
         /// <summary>The source property</summary>
-        public global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketSource? Source { get => _explicitNullValueSource; set { _explicitNullValueSource = value; AdditionalData?.Remove("source"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source"); else _explicitNullProperties?.Remove("source"); } }
-        private global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketSource? _explicitNullValueSource = default!;
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueSource? Source { get => _explicitNullValueSource; set { _explicitNullValueSource = value; AdditionalData?.Remove("source"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source"); else _explicitNullProperties?.Remove("source"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueSource? _explicitNullValueSource = default!;
         /// <summary>The status property</summary>
-        public global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
-        private global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketStatus? _explicitNullValueStatus = default!;
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueStatus? _explicitNullValueStatus = default!;
         /// <summary>The status_changes property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketStatusChangeResponseModel>? StatusChanges { get => _explicitNullValueStatusChanges; set { _explicitNullValueStatusChanges = value; AdditionalData?.Remove("status_changes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status_changes"); else _explicitNullProperties?.Remove("status_changes"); } }
-        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketStatusChangeResponseModel>? _explicitNullValueStatusChanges = default!;
+        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssueStatusChangeResponseModel>? StatusChanges { get => _explicitNullValueStatusChanges; set { _explicitNullValueStatusChanges = value; AdditionalData?.Remove("status_changes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status_changes"); else _explicitNullProperties?.Remove("status_changes"); } }
+        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssueStatusChangeResponseModel>? _explicitNullValueStatusChanges = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketStatusChangeResponseModel> StatusChanges { get => _explicitNullValueStatusChanges; set { _explicitNullValueStatusChanges = value; AdditionalData?.Remove("status_changes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status_changes"); else _explicitNullProperties?.Remove("status_changes"); } }
-        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketStatusChangeResponseModel> _explicitNullValueStatusChanges = default!;
+        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssueStatusChangeResponseModel> StatusChanges { get => _explicitNullValueStatusChanges; set { _explicitNullValueStatusChanges = value; AdditionalData?.Remove("status_changes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status_changes"); else _explicitNullProperties?.Remove("status_changes"); } }
+        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssueStatusChangeResponseModel> _explicitNullValueStatusChanges = default!;
 #endif
-        /// <summary>The ticket_comments property</summary>
+        /// <summary>Deprecated: use `comments`.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketCommentResponseModel>? TicketComments { get => _explicitNullValueTicketComments; set { _explicitNullValueTicketComments = value; AdditionalData?.Remove("ticket_comments"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ticket_comments"); else _explicitNullProperties?.Remove("ticket_comments"); } }
-        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketCommentResponseModel>? _explicitNullValueTicketComments = default!;
+        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssueCommentResponseModel>? TicketComments { get => _explicitNullValueTicketComments; set { _explicitNullValueTicketComments = value; AdditionalData?.Remove("ticket_comments"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ticket_comments"); else _explicitNullProperties?.Remove("ticket_comments"); } }
+        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssueCommentResponseModel>? _explicitNullValueTicketComments = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketCommentResponseModel> TicketComments { get => _explicitNullValueTicketComments; set { _explicitNullValueTicketComments = value; AdditionalData?.Remove("ticket_comments"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ticket_comments"); else _explicitNullProperties?.Remove("ticket_comments"); } }
-        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketCommentResponseModel> _explicitNullValueTicketComments = default!;
+        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssueCommentResponseModel> TicketComments { get => _explicitNullValueTicketComments; set { _explicitNullValueTicketComments = value; AdditionalData?.Remove("ticket_comments"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ticket_comments"); else _explicitNullProperties?.Remove("ticket_comments"); } }
+        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssueCommentResponseModel> _explicitNullValueTicketComments = default!;
 #endif
         /// <summary>One-line headline for the agent issue. None only on issues created before titles existed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -255,21 +294,21 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         private string _explicitNullValueWorkspaceId = default!;
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModel"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModel"/> and sets the default values.
         /// </summary>
-        public AgentConversationTicketResponseModel()
+        public AgentIssueResponseModel()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModel"/></returns>
+        /// <returns>A <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModel"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModel CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModel CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModel(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModel(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -277,28 +316,31 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(24)
+            return new Dictionary<string, Action<IParseNode>>(27)
             {
                 { "agent_id", n => { AgentId = n.GetStringValue(); } },
                 { "agentqa_ticket_id", n => { AgentqaTicketId = n.GetStringValue(); } },
                 { "assignee_user_id", n => { AssigneeUserId = n.GetStringValue(); } },
+                { "comments", n => { Comments = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssueCommentResponseModel>(global::Soenneker.ElevenLabs.OpenApiClient.Models.IssueCommentResponseModel.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "conversation_ids", n => { ConversationIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "created_at_unix_secs", n => { CreatedAtUnixSecs = n.GetIntValue(); } },
                 { "first_seen_unix_secs", n => { FirstSeenUnixSecs = n.GetIntValue(); } },
+                { "issue_id", n => { IssueId = n.GetStringValue(); } },
                 { "issue_type", n => { IssueType = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "labels", n => { Labels = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "last_seen_unix_secs", n => { LastSeenUnixSecs = n.GetIntValue(); } },
+                { "merged_into_issue_id", n => { MergedIntoIssueId = n.GetStringValue(); } },
                 { "merged_into_ticket_id", n => { MergedIntoTicketId = n.GetStringValue(); } },
                 { "needs_clustering", n => { NeedsClustering = n.GetBoolValue(); } },
                 { "owner_user_id", n => { OwnerUserId = n.GetStringValue(); } },
-                { "priority", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketPriority>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePriority = default; _explicitNullProperties?.Remove("priority"); AdditionalData["priority"] = unknown; } else { Priority = parsed; AdditionalData.Remove("priority"); } } },
-                { "priority_changes", n => { PriorityChanges = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketPriorityChangeResponseModel>(global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketPriorityChangeResponseModel.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "priority", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssuePriority>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePriority = default; _explicitNullProperties?.Remove("priority"); AdditionalData["priority"] = unknown; } else { Priority = parsed; AdditionalData.Remove("priority"); } } },
+                { "priority_changes", n => { PriorityChanges = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssuePriorityChangeResponseModel>(global::Soenneker.ElevenLabs.OpenApiClient.Models.IssuePriorityChangeResponseModel.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "qa_comment", n => { QaComment = n.GetStringValue(); } },
-                { "search_match", n => { SearchMatch = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModelSearchMatch>(global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModelSearchMatch.CreateFromDiscriminatorValue); } },
-                { "source", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketSource>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSource = default; _explicitNullProperties?.Remove("source"); AdditionalData["source"] = unknown; } else { Source = parsed; AdditionalData.Remove("source"); } } },
-                { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
-                { "status_changes", n => { StatusChanges = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketStatusChangeResponseModel>(global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketStatusChangeResponseModel.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "ticket_comments", n => { TicketComments = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketCommentResponseModel>(global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketCommentResponseModel.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "search_match", n => { SearchMatch = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModelSearchMatch>(global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModelSearchMatch.CreateFromDiscriminatorValue); } },
+                { "source", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueSource>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSource = default; _explicitNullProperties?.Remove("source"); AdditionalData["source"] = unknown; } else { Source = parsed; AdditionalData.Remove("source"); } } },
+                { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
+                { "status_changes", n => { StatusChanges = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssueStatusChangeResponseModel>(global::Soenneker.ElevenLabs.OpenApiClient.Models.IssueStatusChangeResponseModel.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "ticket_comments", n => { TicketComments = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssueCommentResponseModel>(global::Soenneker.ElevenLabs.OpenApiClient.Models.IssueCommentResponseModel.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
                 { "turn_comments", n => { TurnComments = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.TurnCommentResponseModel>(global::Soenneker.ElevenLabs.OpenApiClient.Models.TurnCommentResponseModel.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "updated_at_unix_secs", n => { UpdatedAtUnixSecs = n.GetIntValue(); } },
@@ -315,23 +357,26 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             writer.WriteStringValue("agent_id", AgentId);
             writer.WriteStringValue("agentqa_ticket_id", AgentqaTicketId);
             writer.WriteStringValue("assignee_user_id", AssigneeUserId);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssueCommentResponseModel>("comments", Comments);
             writer.WriteCollectionOfPrimitiveValues<string>("conversation_ids", ConversationIds);
             writer.WriteIntValue("created_at_unix_secs", CreatedAtUnixSecs);
             writer.WriteIntValue("first_seen_unix_secs", FirstSeenUnixSecs);
+            writer.WriteStringValue("issue_id", IssueId);
             writer.WriteObjectValue<UntypedNode>("issue_type", IssueType);
             writer.WriteCollectionOfPrimitiveValues<string>("labels", Labels);
             writer.WriteIntValue("last_seen_unix_secs", LastSeenUnixSecs);
+            writer.WriteStringValue("merged_into_issue_id", MergedIntoIssueId);
             writer.WriteStringValue("merged_into_ticket_id", MergedIntoTicketId);
             writer.WriteBoolValue("needs_clustering", NeedsClustering);
             writer.WriteStringValue("owner_user_id", OwnerUserId);
-            writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketPriority>("priority", Priority);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketPriorityChangeResponseModel>("priority_changes", PriorityChanges);
+            writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssuePriority>("priority", Priority);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssuePriorityChangeResponseModel>("priority_changes", PriorityChanges);
             writer.WriteStringValue("qa_comment", QaComment);
-            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModelSearchMatch>("search_match", SearchMatch);
-            writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketSource>("source", Source);
-            writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketStatus>("status", Status);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketStatusChangeResponseModel>("status_changes", StatusChanges);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketCommentResponseModel>("ticket_comments", TicketComments);
+            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModelSearchMatch>("search_match", SearchMatch);
+            writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueSource>("source", Source);
+            writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueStatus>("status", Status);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssueStatusChangeResponseModel>("status_changes", StatusChanges);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssueCommentResponseModel>("ticket_comments", TicketComments);
             writer.WriteStringValue("title", Title);
             writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.TurnCommentResponseModel>("turn_comments", TurnComments);
             writer.WriteIntValue("updated_at_unix_secs", UpdatedAtUnixSecs);

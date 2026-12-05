@@ -3,25 +3,22 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.ElevenLabs.OpenApiClient.Models
 {
-    /// <summary>Which of the agent issue&apos;s texts matched.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public enum TicketSearchMatchField
+    #pragma warning disable CS1591
+    public enum AgentIssueSource
+    #pragma warning restore CS1591
     {
-        [EnumMember(Value = "title")]
+        [EnumMember(Value = "qa")]
         #pragma warning disable CS1591
-        Title,
+        Qa,
         #pragma warning restore CS1591
-        [EnumMember(Value = "description")]
+        [EnumMember(Value = "agent")]
         #pragma warning disable CS1591
-        Description,
+        Agent,
         #pragma warning restore CS1591
-        [EnumMember(Value = "comment")]
+        [EnumMember(Value = "manual")]
         #pragma warning disable CS1591
-        Comment,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "turn_comment")]
-        #pragma warning disable CS1591
-        TurnComment,
+        Manual,
         #pragma warning restore CS1591
     }
 }

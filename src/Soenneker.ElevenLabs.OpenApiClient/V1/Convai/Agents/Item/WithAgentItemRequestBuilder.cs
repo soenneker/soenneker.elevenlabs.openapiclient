@@ -10,6 +10,7 @@ using Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.Deployments;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.Drafts;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.Duplicate;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.HoldAudio;
+using Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.Issues;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.KnowledgeBase;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.Link;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.MergeProposals;
@@ -64,6 +65,11 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item
         {
             get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.HoldAudio.HoldAudioRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The issues property</summary>
+        public global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.Issues.IssuesRequestBuilder Issues
+        {
+            get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.Issues.IssuesRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The knowledgeBase property</summary>
         public global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.KnowledgeBase.KnowledgeBaseRequestBuilder KnowledgeBase
         {
@@ -101,6 +107,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item
             get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.Topics.TopicsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The triageTickets property</summary>
+        [Obsolete("")]
         public global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.TriageTickets.TriageTicketsRequestBuilder TriageTickets
         {
             get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.TriageTickets.TriageTicketsRequestBuilder(PathParameters, RequestAdapter);

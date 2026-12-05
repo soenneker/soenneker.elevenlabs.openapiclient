@@ -13,6 +13,7 @@ using Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Conversations;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Convai.EnvironmentVariables;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Environments;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Exotel;
+using Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Issues;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Convai.KnowledgeBase;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Llm;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Convai.LlmUsage;
@@ -99,6 +100,11 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Convai
         {
             get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Exotel.ExotelRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The issues property</summary>
+        public global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Issues.IssuesRequestBuilder Issues
+        {
+            get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Issues.IssuesRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The knowledgeBase property</summary>
         public global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.KnowledgeBase.KnowledgeBaseRequestBuilder KnowledgeBase
         {
@@ -165,6 +171,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Convai
             get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Tools.ToolsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The triageTickets property</summary>
+        [Obsolete("")]
         public global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.TriageTickets.TriageTicketsRequestBuilder TriageTickets
         {
             get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.TriageTickets.TriageTicketsRequestBuilder(PathParameters, RequestAdapter);

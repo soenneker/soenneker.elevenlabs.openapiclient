@@ -5,7 +5,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
 {
     /// <summary>Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public enum AgentConversationTicketSortBy
+    public enum AgentIssueSortBy
     {
         [EnumMember(Value = "created_at")]
         #pragma warning disable CS1591

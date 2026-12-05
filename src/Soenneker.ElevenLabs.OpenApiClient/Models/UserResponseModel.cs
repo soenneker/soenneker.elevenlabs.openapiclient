@@ -21,6 +21,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("can_use_delayed_payment_methods") is { } nullNodeCanUseDelayedPaymentMethods && nullNodeCanUseDelayedPaymentMethods.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CanUseDelayedPaymentMethods = null;
             if (parseNode.GetChildNode("created_at") is null) { _explicitNullValueCreatedAt = default!; _explicitNullProperties?.Remove("created_at"); }
             else if (parseNode.GetChildNode("created_at") is { } nullNodeCreatedAt && nullNodeCreatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreatedAt = null;
+            if (parseNode.GetChildNode("email") is null) { _explicitNullValueEmail = default!; _explicitNullProperties?.Remove("email"); }
+            else if (parseNode.GetChildNode("email") is { } nullNodeEmail && nullNodeEmail.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Email = null;
             if (parseNode.GetChildNode("first_name") is null) { _explicitNullValueFirstName = default!; _explicitNullProperties?.Remove("first_name"); }
             else if (parseNode.GetChildNode("first_name") is { } nullNodeFirstName && nullNodeFirstName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FirstName = null;
             if (parseNode.GetChildNode("is_api_key_hashed") is null) { _explicitNullValueIsApiKeyHashed = default!; _explicitNullProperties?.Remove("is_api_key_hashed"); }
@@ -33,6 +35,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("is_onboarding_completed") is { } nullNodeIsOnboardingCompleted && nullNodeIsOnboardingCompleted.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsOnboardingCompleted = null;
             if (parseNode.GetChildNode("partnerstack_partner_default_link") is null) { _explicitNullValuePartnerstackPartnerDefaultLink = default!; _explicitNullProperties?.Remove("partnerstack_partner_default_link"); }
             else if (parseNode.GetChildNode("partnerstack_partner_default_link") is { } nullNodePartnerstackPartnerDefaultLink && nullNodePartnerstackPartnerDefaultLink.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PartnerstackPartnerDefaultLink = null;
+            if (parseNode.GetChildNode("picture") is null) { _explicitNullValuePicture = default!; _explicitNullProperties?.Remove("picture"); }
+            else if (parseNode.GetChildNode("picture") is { } nullNodePicture && nullNodePicture.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Picture = null;
             if (parseNode.GetChildNode("referral_link_code") is null) { _explicitNullValueReferralLinkCode = default!; _explicitNullProperties?.Remove("referral_link_code"); }
             else if (parseNode.GetChildNode("referral_link_code") is { } nullNodeReferralLinkCode && nullNodeReferralLinkCode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReferralLinkCode = null;
             if (parseNode.GetChildNode("seat_type") is null) { _explicitNullValueSeatType = default!; _explicitNullProperties?.Remove("seat_type"); }
@@ -58,6 +62,16 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>The unix timestamp of the user&apos;s creation. 0 if the user was created before the unix timestamp was added.</summary>
         public int? CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("created_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at"); else _explicitNullProperties?.Remove("created_at"); } }
         private int? _explicitNullValueCreatedAt = default!;
+        /// <summary>Email address of the user.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Email { get => _explicitNullValueEmail; set { _explicitNullValueEmail = value; AdditionalData?.Remove("email"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("email"); else _explicitNullProperties?.Remove("email"); } }
+        private string? _explicitNullValueEmail = default!;
+#nullable restore
+#else
+        public string Email { get => _explicitNullValueEmail; set { _explicitNullValueEmail = value; AdditionalData?.Remove("email"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("email"); else _explicitNullProperties?.Remove("email"); } }
+        private string _explicitNullValueEmail = default!;
+#endif
         /// <summary>First name of the user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -90,6 +104,16 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
 #else
         public string PartnerstackPartnerDefaultLink { get => _explicitNullValuePartnerstackPartnerDefaultLink; set { _explicitNullValuePartnerstackPartnerDefaultLink = value; AdditionalData?.Remove("partnerstack_partner_default_link"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("partnerstack_partner_default_link"); else _explicitNullProperties?.Remove("partnerstack_partner_default_link"); } }
         private string _explicitNullValuePartnerstackPartnerDefaultLink = default!;
+#endif
+        /// <summary>URL of the photo from the user&apos;s sign-in provider, such as Google. Null unless requested with `include_picture`, and when there is none or it can&apos;t be read.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Picture { get => _explicitNullValuePicture; set { _explicitNullValuePicture = value; AdditionalData?.Remove("picture"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("picture"); else _explicitNullProperties?.Remove("picture"); } }
+        private string? _explicitNullValuePicture = default!;
+#nullable restore
+#else
+        public string Picture { get => _explicitNullValuePicture; set { _explicitNullValuePicture = value; AdditionalData?.Remove("picture"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("picture"); else _explicitNullProperties?.Remove("picture"); } }
+        private string _explicitNullValuePicture = default!;
 #endif
         /// <summary>The referral link code of the user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -172,16 +196,18 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(15)
+            return new Dictionary<string, Action<IParseNode>>(17)
             {
                 { "can_use_delayed_payment_methods", n => { CanUseDelayedPaymentMethods = n.GetBoolValue(); } },
                 { "created_at", n => { CreatedAt = n.GetIntValue(); } },
+                { "email", n => { Email = n.GetStringValue(); } },
                 { "first_name", n => { FirstName = n.GetStringValue(); } },
                 { "is_api_key_hashed", n => { IsApiKeyHashed = n.GetBoolValue(); } },
                 { "is_new_user", n => { IsNewUser = n.GetBoolValue(); } },
                 { "is_onboarding_checklist_completed", n => { IsOnboardingChecklistCompleted = n.GetBoolValue(); } },
                 { "is_onboarding_completed", n => { IsOnboardingCompleted = n.GetBoolValue(); } },
                 { "partnerstack_partner_default_link", n => { PartnerstackPartnerDefaultLink = n.GetStringValue(); } },
+                { "picture", n => { Picture = n.GetStringValue(); } },
                 { "referral_link_code", n => { ReferralLinkCode = n.GetStringValue(); } },
                 { "seat_type", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.SeatType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSeatType = default; _explicitNullProperties?.Remove("seat_type"); AdditionalData["seat_type"] = unknown; } else { SeatType = parsed; AdditionalData.Remove("seat_type"); } } },
                 { "show_compliance_terms", n => { ShowComplianceTerms = n.GetBoolValue(); } },
@@ -200,12 +226,14 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("can_use_delayed_payment_methods", CanUseDelayedPaymentMethods);
             writer.WriteIntValue("created_at", CreatedAt);
+            writer.WriteStringValue("email", Email);
             writer.WriteStringValue("first_name", FirstName);
             writer.WriteBoolValue("is_api_key_hashed", IsApiKeyHashed);
             writer.WriteBoolValue("is_new_user", IsNewUser);
             writer.WriteBoolValue("is_onboarding_checklist_completed", IsOnboardingChecklistCompleted);
             writer.WriteBoolValue("is_onboarding_completed", IsOnboardingCompleted);
             writer.WriteStringValue("partnerstack_partner_default_link", PartnerstackPartnerDefaultLink);
+            writer.WriteStringValue("picture", Picture);
             writer.WriteStringValue("referral_link_code", ReferralLinkCode);
             writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.SeatType>("seat_type", SeatType);
             writer.WriteBoolValue("show_compliance_terms", ShowComplianceTerms);

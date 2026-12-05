@@ -3,22 +3,21 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.ElevenLabs.OpenApiClient.Models
 {
+    /// <summary>Whether the launcher starts as just the agent&apos;s logo: never, on screens under 768px wide, or always</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
-    public enum AgentConversationTicketSource
-    #pragma warning restore CS1591
+    public enum WidgetStartCollapsed
     {
-        [EnumMember(Value = "qa")]
+        [EnumMember(Value = "never")]
         #pragma warning disable CS1591
-        Qa,
+        Never,
         #pragma warning restore CS1591
-        [EnumMember(Value = "agent")]
+        [EnumMember(Value = "mobile")]
         #pragma warning disable CS1591
-        Agent,
+        Mobile,
         #pragma warning restore CS1591
-        [EnumMember(Value = "manual")]
+        [EnumMember(Value = "always")]
         #pragma warning disable CS1591
-        Manual,
+        Always,
         #pragma warning restore CS1591
     }
 }

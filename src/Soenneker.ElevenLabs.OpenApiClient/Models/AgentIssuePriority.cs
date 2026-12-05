@@ -5,28 +5,24 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public enum AgentConversationTicketStatus
+    public enum AgentIssuePriority
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "open")]
+        [EnumMember(Value = "low")]
         #pragma warning disable CS1591
-        Open,
+        Low,
         #pragma warning restore CS1591
-        [EnumMember(Value = "in_progress")]
+        [EnumMember(Value = "medium")]
         #pragma warning disable CS1591
-        InProgress,
+        Medium,
         #pragma warning restore CS1591
-        [EnumMember(Value = "resolved")]
+        [EnumMember(Value = "high")]
         #pragma warning disable CS1591
-        Resolved,
+        High,
         #pragma warning restore CS1591
-        [EnumMember(Value = "cancelled")]
+        [EnumMember(Value = "urgent")]
         #pragma warning disable CS1591
-        Cancelled,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "merged")]
-        #pragma warning disable CS1591
-        Merged,
+        Urgent,
         #pragma warning restore CS1591
     }
 }

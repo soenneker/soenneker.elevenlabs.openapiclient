@@ -11,7 +11,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     /// Where the list&apos;s `search` query matched. Set only on searched lists.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class AgentConversationTicketResponseModelSearchMatch : IAdditionalDataHolder, IParsable
+    public partial class AgentIssueResponseModelSearchMatch : IAdditionalDataHolder, IParsable
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
@@ -33,8 +33,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Which of the agent issue&apos;s texts matched.</summary>
-        public global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketSearchMatchField? Field { get => _explicitNullValueField; set { _explicitNullValueField = value; AdditionalData?.Remove("field"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("field"); else _explicitNullProperties?.Remove("field"); } }
-        private global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketSearchMatchField? _explicitNullValueField = default!;
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.IssueSearchMatchField? Field { get => _explicitNullValueField; set { _explicitNullValueField = value; AdditionalData?.Remove("field"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("field"); else _explicitNullProperties?.Remove("field"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.IssueSearchMatchField? _explicitNullValueField = default!;
         /// <summary>Exclusive end offset of the match in `snippet`.</summary>
         public int? HighlightEnd { get => _explicitNullValueHighlightEnd; set { _explicitNullValueHighlightEnd = value; AdditionalData?.Remove("highlight_end"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("highlight_end"); else _explicitNullProperties?.Remove("highlight_end"); } }
         private int? _explicitNullValueHighlightEnd = default!;
@@ -55,23 +55,23 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public int? TurnIndex { get => _explicitNullValueTurnIndex; set { _explicitNullValueTurnIndex = value; AdditionalData?.Remove("turn_index"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("turn_index"); else _explicitNullProperties?.Remove("turn_index"); } }
         private int? _explicitNullValueTurnIndex = default!;
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModelSearchMatch"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModelSearchMatch"/> and sets the default values.
         /// </summary>
-        public AgentConversationTicketResponseModelSearchMatch()
+        public AgentIssueResponseModelSearchMatch()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModelSearchMatch"/></returns>
+        /// <returns>A <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModelSearchMatch"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModelSearchMatch CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModelSearchMatch CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
             // Preserve a nullable root response.
             if (parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) return null!;
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentConversationTicketResponseModelSearchMatch(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentIssueResponseModelSearchMatch(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -81,7 +81,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(5)
             {
-                { "field", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketSearchMatchField>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueField = default; _explicitNullProperties?.Remove("field"); AdditionalData["field"] = unknown; } else { Field = parsed; AdditionalData.Remove("field"); } } },
+                { "field", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssueSearchMatchField>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueField = default; _explicitNullProperties?.Remove("field"); AdditionalData["field"] = unknown; } else { Field = parsed; AdditionalData.Remove("field"); } } },
                 { "highlight_end", n => { HighlightEnd = n.GetIntValue(); } },
                 { "highlight_start", n => { HighlightStart = n.GetIntValue(); } },
                 { "snippet", n => { Snippet = n.GetStringValue(); } },
@@ -95,7 +95,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketSearchMatchField>("field", Field);
+            writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.IssueSearchMatchField>("field", Field);
             writer.WriteIntValue("highlight_end", HighlightEnd);
             writer.WriteIntValue("highlight_start", HighlightStart);
             writer.WriteStringValue("snippet", Snippet);

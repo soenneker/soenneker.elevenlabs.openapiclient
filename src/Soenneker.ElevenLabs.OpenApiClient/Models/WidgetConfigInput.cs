@@ -97,6 +97,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("speaking_text") is { } nullNodeSpeakingText && nullNodeSpeakingText.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SpeakingText = null;
             if (parseNode.GetChildNode("start_call_text") is null) { _explicitNullValueStartCallText = default!; _explicitNullProperties?.Remove("start_call_text"); }
             else if (parseNode.GetChildNode("start_call_text") is { } nullNodeStartCallText && nullNodeStartCallText.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StartCallText = null;
+            if (parseNode.GetChildNode("start_collapsed") is null) { _explicitNullValueStartCollapsed = default!; _explicitNullProperties?.Remove("start_collapsed"); }
+            else if (parseNode.GetChildNode("start_collapsed") is { } nullNodeStartCollapsed && nullNodeStartCollapsed.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StartCollapsed = null;
             if (parseNode.GetChildNode("strip_audio_tags") is null) { _explicitNullValueStripAudioTags = default!; _explicitNullProperties?.Remove("strip_audio_tags"); }
             else if (parseNode.GetChildNode("strip_audio_tags") is { } nullNodeStripAudioTags && nullNodeStripAudioTags.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StripAudioTags = null;
             if (parseNode.GetChildNode("styles") is null) { _explicitNullValueStyles = default!; _explicitNullProperties?.Remove("styles"); }
@@ -373,6 +375,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public string StartCallText { get => _explicitNullValueStartCallText; set { _explicitNullValueStartCallText = value; AdditionalData?.Remove("start_call_text"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("start_call_text"); else _explicitNullProperties?.Remove("start_call_text"); } }
         private string _explicitNullValueStartCallText = default!;
 #endif
+        /// <summary>Whether the launcher starts as just the agent&apos;s logo: never, on screens under 768px wide, or always</summary>
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.WidgetStartCollapsed? StartCollapsed { get => _explicitNullValueStartCollapsed; set { _explicitNullValueStartCollapsed = value; AdditionalData?.Remove("start_collapsed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("start_collapsed"); else _explicitNullProperties?.Remove("start_collapsed"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.WidgetStartCollapsed? _explicitNullValueStartCollapsed = default!;
         /// <summary>Whether to strip audio markup from messages.</summary>
         public bool? StripAudioTags { get => _explicitNullValueStripAudioTags; set { _explicitNullValueStripAudioTags = value; AdditionalData?.Remove("strip_audio_tags"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("strip_audio_tags"); else _explicitNullProperties?.Remove("strip_audio_tags"); } }
         private bool? _explicitNullValueStripAudioTags = default!;
@@ -492,6 +497,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             ShowAvatarWhenCollapsed = false;
             ShowConversationId = true;
             ShowResizeButton = true;
+            StartCollapsed = global::Soenneker.ElevenLabs.OpenApiClient.Models.WidgetStartCollapsed.Never;
             StripAudioTags = true;
             SupportsTextOnly = true;
             TextColor = "#000000";
@@ -516,7 +522,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(53)
+            return new Dictionary<string, Action<IParseNode>>(54)
             {
                 { "action_text", n => { ActionText = n.GetStringValue(); } },
                 { "always_expanded", n => { AlwaysExpanded = n.GetBoolValue(); } },
@@ -558,6 +564,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
                 { "show_resize_button", n => { ShowResizeButton = n.GetBoolValue(); } },
                 { "speaking_text", n => { SpeakingText = n.GetStringValue(); } },
                 { "start_call_text", n => { StartCallText = n.GetStringValue(); } },
+                { "start_collapsed", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.WidgetStartCollapsed>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStartCollapsed = default; _explicitNullProperties?.Remove("start_collapsed"); AdditionalData["start_collapsed"] = unknown; } else { StartCollapsed = parsed; AdditionalData.Remove("start_collapsed"); } } },
                 { "strip_audio_tags", n => { StripAudioTags = n.GetBoolValue(); } },
                 { "styles", n => { Styles = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.WidgetStyles>(global::Soenneker.ElevenLabs.OpenApiClient.Models.WidgetStyles.CreateFromDiscriminatorValue); } },
                 { "supports_text_only", n => { SupportsTextOnly = n.GetBoolValue(); } },
@@ -620,6 +627,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             writer.WriteBoolValue("show_resize_button", ShowResizeButton);
             writer.WriteStringValue("speaking_text", SpeakingText);
             writer.WriteStringValue("start_call_text", StartCallText);
+            writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.WidgetStartCollapsed>("start_collapsed", StartCollapsed);
             writer.WriteBoolValue("strip_audio_tags", StripAudioTags);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.WidgetStyles>("styles", Styles);
             writer.WriteBoolValue("supports_text_only", SupportsTextOnly);

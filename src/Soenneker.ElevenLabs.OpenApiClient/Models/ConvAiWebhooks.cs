@@ -21,6 +21,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("events") is { } nullNodeEvents && nullNodeEvents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Events = null;
             if (parseNode.GetChildNode("exclude_transcript") is null) { _explicitNullValueExcludeTranscript = default!; _explicitNullProperties?.Remove("exclude_transcript"); }
             else if (parseNode.GetChildNode("exclude_transcript") is { } nullNodeExcludeTranscript && nullNodeExcludeTranscript.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExcludeTranscript = null;
+            if (parseNode.GetChildNode("include_envelope") is null) { _explicitNullValueIncludeEnvelope = default!; _explicitNullProperties?.Remove("include_envelope"); }
+            else if (parseNode.GetChildNode("include_envelope") is { } nullNodeIncludeEnvelope && nullNodeIncludeEnvelope.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeEnvelope = null;
             if (parseNode.GetChildNode("post_call_webhook_id") is null) { _explicitNullValuePostCallWebhookId = default!; _explicitNullProperties?.Remove("post_call_webhook_id"); }
             else if (parseNode.GetChildNode("post_call_webhook_id") is { } nullNodePostCallWebhookId && nullNodePostCallWebhookId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PostCallWebhookId = null;
             if (parseNode.GetChildNode("send_audio") is null) { _explicitNullValueSendAudio = default!; _explicitNullProperties?.Remove("send_audio"); }
@@ -44,6 +46,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>When true, JSON post-call transcription webhooks omit the turn-by-turn transcript. Analysis, metadata, and other conversation fields are still sent. Ignored for OpenTelemetry transcript format.</summary>
         public bool? ExcludeTranscript { get => _explicitNullValueExcludeTranscript; set { _explicitNullValueExcludeTranscript = value; AdditionalData?.Remove("exclude_transcript"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("exclude_transcript"); else _explicitNullProperties?.Remove("exclude_transcript"); } }
         private bool? _explicitNullValueExcludeTranscript = default!;
+        /// <summary>When the transcript format is OpenTelemetry, send the webhook envelope around the OTLP export. Set false to POST the export itself. Stored as true for every other transcript format.</summary>
+        public bool? IncludeEnvelope { get => _explicitNullValueIncludeEnvelope; set { _explicitNullValueIncludeEnvelope = value; AdditionalData?.Remove("include_envelope"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_envelope"); else _explicitNullProperties?.Remove("include_envelope"); } }
+        private bool? _explicitNullValueIncludeEnvelope = default!;
         /// <summary>The post_call_webhook_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -68,6 +73,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             AdditionalData = new Dictionary<string, object>();
             ExcludeTranscript = false;
+            IncludeEnvelope = true;
             TranscriptFormat = global::Soenneker.ElevenLabs.OpenApiClient.Models.WebhookTranscriptFormat.Json;
         }
         /// <summary>
@@ -86,10 +92,11 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "events", n => { Events = n.GetCollectionOfEnumValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.WebhookEventType>()?.AsList(); } },
                 { "exclude_transcript", n => { ExcludeTranscript = n.GetBoolValue(); } },
+                { "include_envelope", n => { IncludeEnvelope = n.GetBoolValue(); } },
                 { "post_call_webhook_id", n => { PostCallWebhookId = n.GetStringValue(); } },
                 { "send_audio", n => { SendAudio = n.GetBoolValue(); } },
                 { "transcript_format", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.WebhookTranscriptFormat>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueTranscriptFormat = default; _explicitNullProperties?.Remove("transcript_format"); AdditionalData["transcript_format"] = unknown; } else { TranscriptFormat = parsed; AdditionalData.Remove("transcript_format"); } } },
@@ -104,6 +111,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfEnumValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.WebhookEventType>("events", Events);
             writer.WriteBoolValue("exclude_transcript", ExcludeTranscript);
+            writer.WriteBoolValue("include_envelope", IncludeEnvelope);
             writer.WriteStringValue("post_call_webhook_id", PostCallWebhookId);
             writer.WriteBoolValue("send_audio", SendAudio);
             writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.WebhookTranscriptFormat>("transcript_format", TranscriptFormat);
