@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum SmbToolConfigParamsOneOf87Variant_smb_tool_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "report_knowledge_gap")]
+        [EnumMember(Value = "delete_location")]
         #pragma warning disable CS1591
-        ReportKnowledgeGap,
+        DeleteLocation,
         #pragma warning restore CS1591
     }
 }

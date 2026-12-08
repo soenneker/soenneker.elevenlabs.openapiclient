@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum SmbToolConfigParamsOneOf65Variant_smb_tool_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "get_schedule")]
+        [EnumMember(Value = "mark_activity_read")]
         #pragma warning disable CS1591
-        GetSchedule,
+        MarkActivityRead,
         #pragma warning restore CS1591
     }
 }

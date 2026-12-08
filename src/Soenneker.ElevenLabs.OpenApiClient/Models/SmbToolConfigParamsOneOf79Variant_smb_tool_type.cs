@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum SmbToolConfigParamsOneOf79Variant_smb_tool_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "delete_client_interaction")]
+        [EnumMember(Value = "smb_confirm_change")]
         #pragma warning disable CS1591
-        DeleteClientInteraction,
+        SmbConfirmChange,
         #pragma warning restore CS1591
     }
 }

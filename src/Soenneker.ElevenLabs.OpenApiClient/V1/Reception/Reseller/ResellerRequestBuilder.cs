@@ -4,7 +4,9 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Billing;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.BulkOperations;
+using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.EmailBranding;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.TierLadder;
+using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.WelcomeEmail;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces;
 using System.Collections.Generic;
 using System.IO;
@@ -28,10 +30,20 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller
         {
             get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.BulkOperations.BulkOperationsRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The emailBranding property</summary>
+        public global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.EmailBranding.EmailBrandingRequestBuilder EmailBranding
+        {
+            get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.EmailBranding.EmailBrandingRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The tierLadder property</summary>
         public global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.TierLadder.TierLadderRequestBuilder TierLadder
         {
             get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.TierLadder.TierLadderRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The welcomeEmail property</summary>
+        public global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.WelcomeEmail.WelcomeEmailRequestBuilder WelcomeEmail
+        {
+            get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.WelcomeEmail.WelcomeEmailRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The workspaces property</summary>
         public global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.WorkspacesRequestBuilder Workspaces

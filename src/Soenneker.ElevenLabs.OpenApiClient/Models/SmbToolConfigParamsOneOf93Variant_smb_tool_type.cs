@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum SmbToolConfigParamsOneOf93Variant_smb_tool_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "owner_list_assets")]
+        [EnumMember(Value = "opt_out_sms_reminder")]
         #pragma warning disable CS1591
-        OwnerListAssets,
+        OptOutSmsReminder,
         #pragma warning restore CS1591
     }
 }

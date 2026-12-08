@@ -24,6 +24,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("parameters") is null) { _explicitNullValueParameters = default!; _explicitNullProperties?.Remove("parameters"); }
             else if (parseNode.GetChildNode("parameters") is { } nullNodeParameters && nullNodeParameters.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Parameters = null;
+            if (parseNode.GetChildNode("response_timeout_secs") is null) { _explicitNullValueResponseTimeoutSecs = default!; _explicitNullProperties?.Remove("response_timeout_secs"); }
+            else if (parseNode.GetChildNode("response_timeout_secs") is { } nullNodeResponseTimeoutSecs && nullNodeResponseTimeoutSecs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ResponseTimeoutSecs = null;
         }
 
         /// <summary>The description property</summary>
@@ -56,6 +58,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public global::Soenneker.ElevenLabs.OpenApiClient.Models.OpenAiFunctionToolParametersProperty Parameters { get => _explicitNullValueParameters; set { _explicitNullValueParameters = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parameters"); else _explicitNullProperties?.Remove("parameters"); } }
         private global::Soenneker.ElevenLabs.OpenApiClient.Models.OpenAiFunctionToolParametersProperty _explicitNullValueParameters = default!;
 #endif
+        /// <summary>ElevenLabs extension: seconds to wait for this function&apos;s output before the call times out. Between 1 and 120, or -1 to wait indefinitely. Defaults to 20.</summary>
+        public int? ResponseTimeoutSecs { get => _explicitNullValueResponseTimeoutSecs; set { _explicitNullValueResponseTimeoutSecs = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("response_timeout_secs"); else _explicitNullProperties?.Remove("response_timeout_secs"); } }
+        private int? _explicitNullValueResponseTimeoutSecs = default!;
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -77,6 +82,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "parameters", n => { Parameters = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.OpenAiFunctionToolParametersProperty>(global::Soenneker.ElevenLabs.OpenApiClient.Models.OpenAiFunctionToolParametersProperty.CreateFromDiscriminatorValue); } },
+                { "response_timeout_secs", n => { ResponseTimeoutSecs = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -89,7 +95,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             base.Serialize(writer);
             writer.WriteStringValue("description", Description);
             writer.WriteStringValue("name", Name);
-            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.OpenAiFunctionToolParametersProperty>("parameters", Parameters);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.OpenAiFunctionToolParametersProperty>("parameters", Parameters);
+            writer.WriteIntValue("response_timeout_secs", ResponseTimeoutSecs);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

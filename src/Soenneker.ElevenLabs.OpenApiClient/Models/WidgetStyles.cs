@@ -53,6 +53,14 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("dropdown_sheet_radius") is { } nullNodeDropdownSheetRadius && nullNodeDropdownSheetRadius.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DropdownSheetRadius = null;
             if (parseNode.GetChildNode("input_radius") is null) { _explicitNullValueInputRadius = default!; _explicitNullProperties?.Remove("input_radius"); }
             else if (parseNode.GetChildNode("input_radius") is { } nullNodeInputRadius && nullNodeInputRadius.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InputRadius = null;
+            if (parseNode.GetChildNode("launcher_accent") is null) { _explicitNullValueLauncherAccent = default!; _explicitNullProperties?.Remove("launcher_accent"); }
+            else if (parseNode.GetChildNode("launcher_accent") is { } nullNodeLauncherAccent && nullNodeLauncherAccent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LauncherAccent = null;
+            if (parseNode.GetChildNode("launcher_accent_active") is null) { _explicitNullValueLauncherAccentActive = default!; _explicitNullProperties?.Remove("launcher_accent_active"); }
+            else if (parseNode.GetChildNode("launcher_accent_active") is { } nullNodeLauncherAccentActive && nullNodeLauncherAccentActive.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LauncherAccentActive = null;
+            if (parseNode.GetChildNode("launcher_accent_hover") is null) { _explicitNullValueLauncherAccentHover = default!; _explicitNullProperties?.Remove("launcher_accent_hover"); }
+            else if (parseNode.GetChildNode("launcher_accent_hover") is { } nullNodeLauncherAccentHover && nullNodeLauncherAccentHover.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LauncherAccentHover = null;
+            if (parseNode.GetChildNode("launcher_accent_primary") is null) { _explicitNullValueLauncherAccentPrimary = default!; _explicitNullProperties?.Remove("launcher_accent_primary"); }
+            else if (parseNode.GetChildNode("launcher_accent_primary") is { } nullNodeLauncherAccentPrimary && nullNodeLauncherAccentPrimary.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LauncherAccentPrimary = null;
             if (parseNode.GetChildNode("launcher_base") is null) { _explicitNullValueLauncherBase = default!; _explicitNullProperties?.Remove("launcher_base"); }
             else if (parseNode.GetChildNode("launcher_base") is { } nullNodeLauncherBase && nullNodeLauncherBase.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LauncherBase = null;
             if (parseNode.GetChildNode("launcher_base_active") is null) { _explicitNullValueLauncherBaseActive = default!; _explicitNullProperties?.Remove("launcher_base_active"); }
@@ -218,6 +226,46 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>The radius of the input fields.</summary>
         public double? InputRadius { get => _explicitNullValueInputRadius; set { _explicitNullValueInputRadius = value; AdditionalData?.Remove("input_radius"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input_radius"); else _explicitNullProperties?.Remove("input_radius"); } }
         private double? _explicitNullValueInputRadius = default!;
+        /// <summary>The launcher accent background color. Defaults to accent.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LauncherAccent { get => _explicitNullValueLauncherAccent; set { _explicitNullValueLauncherAccent = value; AdditionalData?.Remove("launcher_accent"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("launcher_accent"); else _explicitNullProperties?.Remove("launcher_accent"); } }
+        private string? _explicitNullValueLauncherAccent = default!;
+#nullable restore
+#else
+        public string LauncherAccent { get => _explicitNullValueLauncherAccent; set { _explicitNullValueLauncherAccent = value; AdditionalData?.Remove("launcher_accent"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("launcher_accent"); else _explicitNullProperties?.Remove("launcher_accent"); } }
+        private string _explicitNullValueLauncherAccent = default!;
+#endif
+        /// <summary>The color of the launcher accent background when active (clicked). Defaults to accent_active.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LauncherAccentActive { get => _explicitNullValueLauncherAccentActive; set { _explicitNullValueLauncherAccentActive = value; AdditionalData?.Remove("launcher_accent_active"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("launcher_accent_active"); else _explicitNullProperties?.Remove("launcher_accent_active"); } }
+        private string? _explicitNullValueLauncherAccentActive = default!;
+#nullable restore
+#else
+        public string LauncherAccentActive { get => _explicitNullValueLauncherAccentActive; set { _explicitNullValueLauncherAccentActive = value; AdditionalData?.Remove("launcher_accent_active"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("launcher_accent_active"); else _explicitNullProperties?.Remove("launcher_accent_active"); } }
+        private string _explicitNullValueLauncherAccentActive = default!;
+#endif
+        /// <summary>The color of the launcher accent background when hovered. Defaults to accent_hover.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LauncherAccentHover { get => _explicitNullValueLauncherAccentHover; set { _explicitNullValueLauncherAccentHover = value; AdditionalData?.Remove("launcher_accent_hover"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("launcher_accent_hover"); else _explicitNullProperties?.Remove("launcher_accent_hover"); } }
+        private string? _explicitNullValueLauncherAccentHover = default!;
+#nullable restore
+#else
+        public string LauncherAccentHover { get => _explicitNullValueLauncherAccentHover; set { _explicitNullValueLauncherAccentHover = value; AdditionalData?.Remove("launcher_accent_hover"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("launcher_accent_hover"); else _explicitNullProperties?.Remove("launcher_accent_hover"); } }
+        private string _explicitNullValueLauncherAccentHover = default!;
+#endif
+        /// <summary>The color of primary text against the launcher accent background. Defaults to accent_primary.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LauncherAccentPrimary { get => _explicitNullValueLauncherAccentPrimary; set { _explicitNullValueLauncherAccentPrimary = value; AdditionalData?.Remove("launcher_accent_primary"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("launcher_accent_primary"); else _explicitNullProperties?.Remove("launcher_accent_primary"); } }
+        private string? _explicitNullValueLauncherAccentPrimary = default!;
+#nullable restore
+#else
+        public string LauncherAccentPrimary { get => _explicitNullValueLauncherAccentPrimary; set { _explicitNullValueLauncherAccentPrimary = value; AdditionalData?.Remove("launcher_accent_primary"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("launcher_accent_primary"); else _explicitNullProperties?.Remove("launcher_accent_primary"); } }
+        private string _explicitNullValueLauncherAccentPrimary = default!;
+#endif
         /// <summary>The launcher background color. Defaults to base.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -307,7 +355,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(26)
+            return new Dictionary<string, Action<IParseNode>>(30)
             {
                 { "accent", n => { Accent = n.GetStringValue(); } },
                 { "accent_active", n => { AccentActive = n.GetStringValue(); } },
@@ -327,6 +375,10 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
                 { "compact_sheet_radius", n => { CompactSheetRadius = n.GetDoubleValue(); } },
                 { "dropdown_sheet_radius", n => { DropdownSheetRadius = n.GetDoubleValue(); } },
                 { "input_radius", n => { InputRadius = n.GetDoubleValue(); } },
+                { "launcher_accent", n => { LauncherAccent = n.GetStringValue(); } },
+                { "launcher_accent_active", n => { LauncherAccentActive = n.GetStringValue(); } },
+                { "launcher_accent_hover", n => { LauncherAccentHover = n.GetStringValue(); } },
+                { "launcher_accent_primary", n => { LauncherAccentPrimary = n.GetStringValue(); } },
                 { "launcher_base", n => { LauncherBase = n.GetStringValue(); } },
                 { "launcher_base_active", n => { LauncherBaseActive = n.GetStringValue(); } },
                 { "launcher_base_border", n => { LauncherBaseBorder = n.GetStringValue(); } },
@@ -362,6 +414,10 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             writer.WriteDoubleValue("compact_sheet_radius", CompactSheetRadius);
             writer.WriteDoubleValue("dropdown_sheet_radius", DropdownSheetRadius);
             writer.WriteDoubleValue("input_radius", InputRadius);
+            writer.WriteStringValue("launcher_accent", LauncherAccent);
+            writer.WriteStringValue("launcher_accent_active", LauncherAccentActive);
+            writer.WriteStringValue("launcher_accent_hover", LauncherAccentHover);
+            writer.WriteStringValue("launcher_accent_primary", LauncherAccentPrimary);
             writer.WriteStringValue("launcher_base", LauncherBase);
             writer.WriteStringValue("launcher_base_active", LauncherBaseActive);
             writer.WriteStringValue("launcher_base_border", LauncherBaseBorder);

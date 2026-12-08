@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum SmbToolConfigParamsOneOf81Variant_smb_tool_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "create_location")]
+        [EnumMember(Value = "list_client_interactions")]
         #pragma warning disable CS1591
-        CreateLocation,
+        ListClientInteractions,
         #pragma warning restore CS1591
     }
 }

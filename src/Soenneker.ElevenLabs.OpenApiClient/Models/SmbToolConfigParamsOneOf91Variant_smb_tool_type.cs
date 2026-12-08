@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum SmbToolConfigParamsOneOf91Variant_smb_tool_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "validate_user_verification_code")]
+        [EnumMember(Value = "report_knowledge_gap")]
         #pragma warning disable CS1591
-        ValidateUserVerificationCode,
+        ReportKnowledgeGap,
         #pragma warning restore CS1591
     }
 }
