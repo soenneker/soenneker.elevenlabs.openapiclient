@@ -17,6 +17,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("audio_as_url") is null) { _explicitNullValueAudioAsUrl = default!; _explicitNullProperties?.Remove("audio_as_url"); }
+            else if (parseNode.GetChildNode("audio_as_url") is { } nullNodeAudioAsUrl && nullNodeAudioAsUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AudioAsUrl = null;
             if (parseNode.GetChildNode("events") is null) { _explicitNullValueEvents = default!; _explicitNullProperties?.Remove("events"); }
             else if (parseNode.GetChildNode("events") is { } nullNodeEvents && nullNodeEvents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Events = null;
             if (parseNode.GetChildNode("exclude_transcript") is null) { _explicitNullValueExcludeTranscript = default!; _explicitNullProperties?.Remove("exclude_transcript"); }
@@ -33,6 +35,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>When true, post-call audio webhooks carry a download link to the stored recording (`audio_url`, valid for 24 hours) instead of the base64 MP3 (`full_audio`). Cannot be enabled in zero retention mode or with conversation encryption. The MP3 is still sent when the recording is not stored, and for unredacted audio.</summary>
+        public bool? AudioAsUrl { get => _explicitNullValueAudioAsUrl; set { _explicitNullValueAudioAsUrl = value; AdditionalData?.Remove("audio_as_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("audio_as_url"); else _explicitNullProperties?.Remove("audio_as_url"); } }
+        private bool? _explicitNullValueAudioAsUrl = default!;
         /// <summary>List of event types to send via webhook. Options: transcript, audio, call_initiation_failure, answering_machine_detection, unredacted_transcript, unredacted_audio.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -72,6 +77,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public ConvAiWebhooks()
         {
             AdditionalData = new Dictionary<string, object>();
+            AudioAsUrl = false;
             ExcludeTranscript = false;
             IncludeEnvelope = true;
             TranscriptFormat = global::Soenneker.ElevenLabs.OpenApiClient.Models.WebhookTranscriptFormat.Json;
@@ -92,8 +98,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
+                { "audio_as_url", n => { AudioAsUrl = n.GetBoolValue(); } },
                 { "events", n => { Events = n.GetCollectionOfEnumValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.WebhookEventType>()?.AsList(); } },
                 { "exclude_transcript", n => { ExcludeTranscript = n.GetBoolValue(); } },
                 { "include_envelope", n => { IncludeEnvelope = n.GetBoolValue(); } },
@@ -109,6 +116,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("audio_as_url", AudioAsUrl);
             writer.WriteCollectionOfEnumValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.WebhookEventType>("events", Events);
             writer.WriteBoolValue("exclude_transcript", ExcludeTranscript);
             writer.WriteBoolValue("include_envelope", IncludeEnvelope);

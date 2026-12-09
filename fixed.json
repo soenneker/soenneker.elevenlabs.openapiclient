@@ -65822,6 +65822,39 @@
         },
         "description": "Move a workspace to another of the reseller\u0027s tiers."
       },
+      "ChannelPool": {
+        "title": "ChannelPool",
+        "required": [
+          "channels",
+          "included_units"
+        ],
+        "type": "object",
+        "properties": {
+          "channels": {
+            "title": "Channels",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UsageChannel"
+            }
+          },
+          "included_units": {
+            "title": "Included Units",
+            "minimum": 0.0,
+            "type": "number",
+            "description": "Minutes for voice pools, messages for chat."
+          },
+          "overage_price_per_unit_usd": {
+            "title": "Overage Price Per Unit Usd",
+            "minimum": 0.0,
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Shown per minute or message past the allowance; never billed by us. Null for a hard cap."
+          }
+        },
+        "description": "An allowance; each of its channels draws one unit per minute or message."
+      },
       "ChapterContentBlockInputModel": {
         "title": "ChapterContentBlockInputModel",
         "required": [
@@ -67721,6 +67754,12 @@
             "title": "Exclude Transcript",
             "type": "boolean",
             "description": "When true, JSON post-call transcription webhooks omit the turn-by-turn transcript. Analysis, metadata, and other conversation fields are still sent. Ignored for OpenTelemetry transcript format.",
+            "default": false
+          },
+          "audio_as_url": {
+            "title": "Audio As Url",
+            "type": "boolean",
+            "description": "When true, post-call audio webhooks carry a download link to the stored recording (\u0060audio_url\u0060, valid for 24 hours) instead of the base64 MP3 (\u0060full_audio\u0060). Cannot be enabled in zero retention mode or with conversation encryption. The MP3 is still sent when the recording is not stored, and for unredacted audio.",
             "default": false
           },
           "send_audio": {
@@ -96630,7 +96669,16 @@
             ],
             "title": "Included Minutes Per Month",
             "type": "number",
-            "description": "Phone minutes included each month. A web minute draws half a minute, a chat message a tenth."
+            "description": "Phone minutes included each month. A web minute draws half a minute, a chat message a tenth. 0 when channel_pools is set."
+          },
+          "channel_pools": {
+            "title": "Channel Pools",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChannelPool"
+            },
+            "description": "Monthly allowances per channel, in place of the included minutes, counted in minutes or messages, each with its overage price or none for a hard cap. Empty when the tier has included minutes.",
+            "default": []
           },
           "overage_price_per_minute_usd": {
             "examples": [
@@ -96641,7 +96689,7 @@
               "null",
               "number"
             ],
-            "description": "Charged per minute past the included ones. Null for the trial."
+            "description": "Charged per minute past the included ones. Null for the trial and when channel_pools is set."
           },
           "max_phone_numbers": {
             "examples": [
@@ -100163,6 +100211,9 @@
           },
           "self_subagent": {
             "$ref": "#/components/schemas/SubagentConfigInputSelfSubagent"
+          },
+          "pre_tool_speech": {
+            "$ref": "#/components/schemas/SubagentConfigInputPreToolSpeech"
           }
         }
       },
@@ -100181,6 +100232,9 @@
           },
           "self_subagent": {
             "$ref": "#/components/schemas/SubagentConfigInputSelfSubagent"
+          },
+          "pre_tool_speech": {
+            "$ref": "#/components/schemas/SubagentConfigOutputPreToolSpeech"
           }
         }
       },
@@ -105882,6 +105936,38 @@
             {
               "value": "cumulative",
               "name": "Cumulative"
+            }
+          ]
+        }
+      },
+      "UsageChannel": {
+        "title": "UsageChannel",
+        "enum": [
+          "phone",
+          "web_voice",
+          "human_first",
+          "chat_message"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "UsageChannel",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "phone",
+              "name": "Phone"
+            },
+            {
+              "value": "web_voice",
+              "name": "WebVoice"
+            },
+            {
+              "value": "human_first",
+              "name": "HumanFirst"
+            },
+            {
+              "value": "chat_message",
+              "name": "ChatMessage"
             }
           ]
         }
@@ -128176,6 +128262,55 @@
           }
         }
       },
+      "KnowledgeBaseToolResultModelEntriesItem": {
+        "x-client-original-discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "chunk": "#/components/schemas/KnowledgeBaseChunkEntry",
+            "document": "#/components/schemas/KnowledgeBaseDocumentEntry"
+          }
+        },
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "document": "#/components/schemas/KnowledgeBaseToolResultModelEntriesItemKnowledgeBaseDocumentEntry",
+            "chunk": "#/components/schemas/KnowledgeBaseToolResultModelEntriesItemKnowledgeBaseChunkEntry"
+          }
+        },
+        "x-client-original-tagged-union": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/KnowledgeBaseDocumentEntry"
+            },
+            {
+              "$ref": "#/components/schemas/KnowledgeBaseChunkEntry"
+            }
+          ],
+          "x-client-original-discriminator": {
+            "propertyName": "type",
+            "mapping": {
+              "chunk": "#/components/schemas/KnowledgeBaseChunkEntry",
+              "document": "#/components/schemas/KnowledgeBaseDocumentEntry"
+            }
+          },
+          "discriminator": {
+            "propertyName": "type",
+            "mapping": {
+              "document": "#/components/schemas/KnowledgeBaseDocumentEntry",
+              "chunk": "#/components/schemas/KnowledgeBaseChunkEntry"
+            }
+          }
+        },
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
       "LlmDeprecationInfoModelReplacementModel": {
         "anyOf": [
           {
@@ -135948,7 +136083,7 @@
             "type": "null"
           }
         ],
-        "description": "\u0060simple\u0060 runs one attempt per recipient with always-on calling windows and nothing collected, and cannot be combined with \u0060policy\u0060. \u0060advanced\u0060 uses \u0060policy\u0060 or the workspace configuration, and is the default for phone campaigns."
+        "description": "\u0060simple\u0060 runs one attempt per recipient with always-on calling windows and nothing collected, and cannot be combined with \u0060policy\u0060. \u0060advanced\u0060 uses \u0060policy\u0060 or the workspace configuration, and is the default for voice campaigns."
       },
       "SubmitCampaignRequestChannelConfig": {
         "title": "Channel Config",
@@ -154358,6 +154493,42 @@
           ]
         }
       },
+      "ChunkType": {
+        "title": "Type",
+        "enum": [
+          "chunk"
+        ],
+        "type": "string",
+        "x-client-original-const": "chunk",
+        "x-ms-enum": {
+          "name": "ChunkType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "chunk",
+              "name": "Chunk"
+            }
+          ]
+        }
+      },
+      "DocumentType": {
+        "title": "Type",
+        "enum": [
+          "document"
+        ],
+        "type": "string",
+        "x-client-original-const": "document",
+        "x-ms-enum": {
+          "name": "DocumentType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "document",
+              "name": "Document"
+            }
+          ]
+        }
+      },
       "KnowledgeBaseSummaryBatchSuccessfulResponseModelStatus": {
         "title": "Status",
         "enum": [
@@ -158481,6 +158652,52 @@
             {
               "value": "async",
               "name": "Async"
+            }
+          ]
+        }
+      },
+      "SubagentConfigInputPreToolSpeech": {
+        "title": "Pre Tool Speech",
+        "enum": [
+          "force",
+          "off"
+        ],
+        "type": "string",
+        "description": "Whether the agent says a short line before it runs a sub-agent. \u0027force\u0027 always asks it to, \u0027off\u0027 never does.",
+        "x-ms-enum": {
+          "name": "SubagentConfigInputPreToolSpeech",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "force",
+              "name": "Force"
+            },
+            {
+              "value": "off",
+              "name": "Off"
+            }
+          ]
+        }
+      },
+      "SubagentConfigOutputPreToolSpeech": {
+        "title": "Pre Tool Speech",
+        "enum": [
+          "force",
+          "off"
+        ],
+        "type": "string",
+        "description": "Whether the agent says a short line before it runs a sub-agent. \u0027force\u0027 always asks it to, \u0027off\u0027 never does.",
+        "x-ms-enum": {
+          "name": "SubagentConfigOutputPreToolSpeech",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "force",
+              "name": "Force"
+            },
+            {
+              "value": "off",
+              "name": "Off"
             }
           ]
         }
@@ -180179,6 +180396,77 @@
           }
         ]
       },
+      "KnowledgeBaseToolResultModelEntriesItemKnowledgeBaseDocumentEntry": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/KnowledgeBaseToolResultModelEntriesItem"
+          },
+          {
+            "title": "KnowledgeBaseDocumentEntry",
+            "required": [
+              "type",
+              "document_id",
+              "content"
+            ],
+            "type": "object",
+            "properties": {
+              "type": {
+                "$ref": "#/components/schemas/DocumentType"
+              },
+              "document_id": {
+                "title": "Document Id",
+                "type": "string"
+              },
+              "content": {
+                "title": "Content",
+                "type": "string"
+              },
+              "truncated": {
+                "title": "Truncated",
+                "type": "boolean",
+                "description": "Whether the document was cut to the configured character limit.",
+                "default": false
+              }
+            }
+          }
+        ]
+      },
+      "KnowledgeBaseToolResultModelEntriesItemKnowledgeBaseChunkEntry": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/KnowledgeBaseToolResultModelEntriesItem"
+          },
+          {
+            "title": "KnowledgeBaseChunkEntry",
+            "required": [
+              "type",
+              "document_id",
+              "content"
+            ],
+            "type": "object",
+            "properties": {
+              "type": {
+                "$ref": "#/components/schemas/ChunkType"
+              },
+              "document_id": {
+                "title": "Document Id",
+                "type": "string"
+              },
+              "content": {
+                "title": "Content",
+                "type": "string"
+              },
+              "source_url": {
+                "title": "Source Url",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              }
+            }
+          }
+        ]
+      },
       "ListAuthConnectionsResponseAuthConnectionsItemOneOf1Variant": {
         "allOf": [
           {
@@ -201054,6 +201342,17 @@
                 "title": "Message",
                 "type": "string",
                 "default": "Referenced knowledge base."
+              },
+              "entries": {
+                "title": "Entries",
+                "type": [
+                  "null",
+                  "array"
+                ],
+                "items": {
+                  "$ref": "#/components/schemas/KnowledgeBaseToolResultModelEntriesItem"
+                },
+                "description": "Document content returned by the cat and keyword strategies."
               }
             },
             "required": [
@@ -202256,6 +202555,17 @@
                 "title": "Message",
                 "type": "string",
                 "default": "Referenced knowledge base."
+              },
+              "entries": {
+                "title": "Entries",
+                "type": [
+                  "null",
+                  "array"
+                ],
+                "items": {
+                  "$ref": "#/components/schemas/KnowledgeBaseToolResultModelEntriesItem"
+                },
+                "description": "Document content returned by the cat and keyword strategies."
               }
             },
             "required": [
@@ -214665,6 +214975,63 @@
         }
       }
     },
+    "KnowledgeBaseChunkEntry": {
+      "title": "KnowledgeBaseChunkEntry",
+      "required": [
+        "type",
+        "document_id",
+        "content"
+      ],
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/components/schemas/ChunkType"
+        },
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "content": {
+          "title": "Content",
+          "type": "string"
+        },
+        "source_url": {
+          "title": "Source Url",
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      }
+    },
+    "KnowledgeBaseDocumentEntry": {
+      "title": "KnowledgeBaseDocumentEntry",
+      "required": [
+        "type",
+        "document_id",
+        "content"
+      ],
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/components/schemas/DocumentType"
+        },
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "content": {
+          "title": "Content",
+          "type": "string"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean",
+          "description": "Whether the document was cut to the configured character limit.",
+          "default": false
+        }
+      }
+    },
     "KnowledgeBaseRagToolConfig": {
       "title": "KnowledgeBaseRagToolConfig",
       "type": "object",
@@ -214757,6 +215124,17 @@
           "title": "Message",
           "type": "string",
           "default": "Referenced knowledge base."
+        },
+        "entries": {
+          "title": "Entries",
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {
+            "$ref": "#/components/schemas/KnowledgeBaseToolResultModelEntriesItem"
+          },
+          "description": "Document content returned by the cat and keyword strategies."
         }
       }
     },
@@ -227172,7 +227550,7 @@
       "type": "object",
       "properties": {
         "type": {
-          "$ref": "#/components/schemas/DocumentType"
+          "$ref": "#/components/schemas/WhatsAppTemplateDocumentParamType"
         },
         "document": {
           "$ref": "#/components/schemas/WhatsAppTemplateDocumentParamDetails"
@@ -250485,7 +250863,7 @@
         ]
       }
     },
-    "DocumentType": {
+    "WhatsAppTemplateDocumentParamType": {
       "title": "Type",
       "enum": [
         "document"
@@ -250493,7 +250871,7 @@
       "type": "string",
       "x-client-original-const": "document",
       "x-ms-enum": {
-        "name": "DocumentType",
+        "name": "WhatsAppTemplateDocumentParamType",
         "modelAsString": false,
         "values": [
           {
@@ -272607,6 +272985,17 @@
           "title": "Message",
           "type": "string",
           "default": "Referenced knowledge base."
+        },
+        "entries": {
+          "title": "Entries",
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {
+            "$ref": "#/components/schemas/KnowledgeBaseToolResultModelEntriesItem"
+          },
+          "description": "Document content returned by the cat and keyword strategies."
         }
       },
       "required": [
@@ -273607,6 +273996,17 @@
           "title": "Message",
           "type": "string",
           "default": "Referenced knowledge base."
+        },
+        "entries": {
+          "title": "Entries",
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {
+            "$ref": "#/components/schemas/KnowledgeBaseToolResultModelEntriesItem"
+          },
+          "description": "Document content returned by the cat and keyword strategies."
         }
       },
       "required": [

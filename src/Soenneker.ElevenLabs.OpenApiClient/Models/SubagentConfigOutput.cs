@@ -19,6 +19,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("agents") is null) { _explicitNullValueAgents = default!; _explicitNullProperties?.Remove("agents"); }
             else if (parseNode.GetChildNode("agents") is { } nullNodeAgents && nullNodeAgents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Agents = null;
+            if (parseNode.GetChildNode("pre_tool_speech") is null) { _explicitNullValuePreToolSpeech = default!; _explicitNullProperties?.Remove("pre_tool_speech"); }
+            else if (parseNode.GetChildNode("pre_tool_speech") is { } nullNodePreToolSpeech && nullNodePreToolSpeech.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreToolSpeech = null;
             if (parseNode.GetChildNode("self_subagent") is null) { _explicitNullValueSelfSubagent = default!; _explicitNullProperties?.Remove("self_subagent"); }
             else if (parseNode.GetChildNode("self_subagent") is { } nullNodeSelfSubagent && nullNodeSelfSubagent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SelfSubagent = null;
         }
@@ -35,6 +37,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.SubAgentOutput> Agents { get => _explicitNullValueAgents; set { _explicitNullValueAgents = value; AdditionalData?.Remove("agents"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agents"); else _explicitNullProperties?.Remove("agents"); } }
         private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.SubAgentOutput> _explicitNullValueAgents = default!;
 #endif
+        /// <summary>Whether the agent says a short line before it runs a sub-agent. &apos;force&apos; always asks it to, &apos;off&apos; never does.</summary>
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.SubagentConfigOutputPreToolSpeech? PreToolSpeech { get => _explicitNullValuePreToolSpeech; set { _explicitNullValuePreToolSpeech = value; AdditionalData?.Remove("pre_tool_speech"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pre_tool_speech"); else _explicitNullProperties?.Remove("pre_tool_speech"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.SubagentConfigOutputPreToolSpeech? _explicitNullValuePreToolSpeech = default!;
         /// <summary>Lets this agent hand a single turn to a fresh copy of itself.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -71,6 +76,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "agents", n => { Agents = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.SubAgentOutput>(global::Soenneker.ElevenLabs.OpenApiClient.Models.SubAgentOutput.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "pre_tool_speech", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.SubagentConfigOutputPreToolSpeech>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePreToolSpeech = default; _explicitNullProperties?.Remove("pre_tool_speech"); AdditionalData["pre_tool_speech"] = unknown; } else { PreToolSpeech = parsed; AdditionalData.Remove("pre_tool_speech"); } } },
                 { "self_subagent", n => { SelfSubagent = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.SubagentConfigInputSelfSubagent>(global::Soenneker.ElevenLabs.OpenApiClient.Models.SubagentConfigInputSelfSubagent.CreateFromDiscriminatorValue); } },
             };
         }
@@ -82,6 +88,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.SubAgentOutput>("agents", Agents);
+            writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.SubagentConfigOutputPreToolSpeech>("pre_tool_speech", PreToolSpeech);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.SubagentConfigInputSelfSubagent>("self_subagent", SelfSubagent);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

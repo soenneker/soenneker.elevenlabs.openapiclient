@@ -22,6 +22,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("annual_price_usd") is { } nullNodeAnnualPriceUsd && nullNodeAnnualPriceUsd.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AnnualPriceUsd = null;
             if (parseNode.GetChildNode("assistant_daily_messages") is null) { _explicitNullValueAssistantDailyMessages = default!; _explicitNullProperties?.Remove("assistant_daily_messages"); }
             else if (parseNode.GetChildNode("assistant_daily_messages") is { } nullNodeAssistantDailyMessages && nullNodeAssistantDailyMessages.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AssistantDailyMessages = null;
+            if (parseNode.GetChildNode("channel_pools") is null) { _explicitNullValueChannelPools = default!; _explicitNullProperties?.Remove("channel_pools"); }
+            else if (parseNode.GetChildNode("channel_pools") is { } nullNodeChannelPools && nullNodeChannelPools.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ChannelPools = null;
             if (parseNode.GetChildNode("concurrent_calls") is null) { _explicitNullValueConcurrentCalls = default!; _explicitNullProperties?.Remove("concurrent_calls"); }
             else if (parseNode.GetChildNode("concurrent_calls") is { } nullNodeConcurrentCalls && nullNodeConcurrentCalls.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConcurrentCalls = null;
             if (parseNode.GetChildNode("included_minutes_per_month") is null) { _explicitNullValueIncludedMinutesPerMonth = default!; _explicitNullProperties?.Remove("included_minutes_per_month"); }
@@ -48,10 +50,20 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>Messages the owner can send the Assistant each day.</summary>
         public int? AssistantDailyMessages { get => _explicitNullValueAssistantDailyMessages; set { _explicitNullValueAssistantDailyMessages = value; AdditionalData?.Remove("assistant_daily_messages"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("assistant_daily_messages"); else _explicitNullProperties?.Remove("assistant_daily_messages"); } }
         private int? _explicitNullValueAssistantDailyMessages = default!;
+        /// <summary>Monthly allowances per channel, in place of the included minutes, counted in minutes or messages, each with its overage price or none for a hard cap. Empty when the tier has included minutes.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.ChannelPool>? ChannelPools { get => _explicitNullValueChannelPools; set { _explicitNullValueChannelPools = value; AdditionalData?.Remove("channel_pools"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("channel_pools"); else _explicitNullProperties?.Remove("channel_pools"); } }
+        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.ChannelPool>? _explicitNullValueChannelPools = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.ChannelPool> ChannelPools { get => _explicitNullValueChannelPools; set { _explicitNullValueChannelPools = value; AdditionalData?.Remove("channel_pools"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("channel_pools"); else _explicitNullProperties?.Remove("channel_pools"); } }
+        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.ChannelPool> _explicitNullValueChannelPools = default!;
+#endif
         /// <summary>Calls a workspace on this tier can take at the same time.</summary>
         public int? ConcurrentCalls { get => _explicitNullValueConcurrentCalls; set { _explicitNullValueConcurrentCalls = value; AdditionalData?.Remove("concurrent_calls"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("concurrent_calls"); else _explicitNullProperties?.Remove("concurrent_calls"); } }
         private int? _explicitNullValueConcurrentCalls = default!;
-        /// <summary>Phone minutes included each month. A web minute draws half a minute, a chat message a tenth.</summary>
+        /// <summary>Phone minutes included each month. A web minute draws half a minute, a chat message a tenth. 0 when channel_pools is set.</summary>
         public double? IncludedMinutesPerMonth { get => _explicitNullValueIncludedMinutesPerMonth; set { _explicitNullValueIncludedMinutesPerMonth = value; AdditionalData?.Remove("included_minutes_per_month"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("included_minutes_per_month"); else _explicitNullProperties?.Remove("included_minutes_per_month"); } }
         private double? _explicitNullValueIncludedMinutesPerMonth = default!;
         /// <summary>Business locations a workspace on this tier can have active.</summary>
@@ -69,7 +81,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>What one month is sold for.</summary>
         public double? MonthlyPriceUsd { get => _explicitNullValueMonthlyPriceUsd; set { _explicitNullValueMonthlyPriceUsd = value; AdditionalData?.Remove("monthly_price_usd"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("monthly_price_usd"); else _explicitNullProperties?.Remove("monthly_price_usd"); } }
         private double? _explicitNullValueMonthlyPriceUsd = default!;
-        /// <summary>Charged per minute past the included ones. Null for the trial.</summary>
+        /// <summary>Charged per minute past the included ones. Null for the trial and when channel_pools is set.</summary>
         public double? OveragePricePerMinuteUsd { get => _explicitNullValueOveragePricePerMinuteUsd; set { _explicitNullValueOveragePricePerMinuteUsd = value; AdditionalData?.Remove("overage_price_per_minute_usd"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("overage_price_per_minute_usd"); else _explicitNullProperties?.Remove("overage_price_per_minute_usd"); } }
         private double? _explicitNullValueOveragePricePerMinuteUsd = default!;
         /// <summary>
@@ -95,10 +107,11 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
                 { "annual_price_usd", n => { AnnualPriceUsd = n.GetDoubleValue(); } },
                 { "assistant_daily_messages", n => { AssistantDailyMessages = n.GetIntValue(); } },
+                { "channel_pools", n => { ChannelPools = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.ChannelPool>(global::Soenneker.ElevenLabs.OpenApiClient.Models.ChannelPool.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "concurrent_calls", n => { ConcurrentCalls = n.GetIntValue(); } },
                 { "included_minutes_per_month", n => { IncludedMinutesPerMonth = n.GetDoubleValue(); } },
                 { "max_active_locations", n => { MaxActiveLocations = n.GetIntValue(); } },
@@ -118,6 +131,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("annual_price_usd", AnnualPriceUsd);
             writer.WriteIntValue("assistant_daily_messages", AssistantDailyMessages);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.ChannelPool>("channel_pools", ChannelPools);
             writer.WriteIntValue("concurrent_calls", ConcurrentCalls);
             writer.WriteDoubleValue("included_minutes_per_month", IncludedMinutesPerMonth);
             writer.WriteIntValue("max_active_locations", MaxActiveLocations);
