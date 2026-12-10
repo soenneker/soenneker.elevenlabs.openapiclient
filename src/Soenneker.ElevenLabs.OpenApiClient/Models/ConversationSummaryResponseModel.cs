@@ -23,6 +23,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("agent_message_count") is { } nullNodeAgentMessageCount && nullNodeAgentMessageCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgentMessageCount = null;
             if (parseNode.GetChildNode("agent_name") is null) { _explicitNullValueAgentName = default!; _explicitNullProperties?.Remove("agent_name"); }
             else if (parseNode.GetChildNode("agent_name") is { } nullNodeAgentName && nullNodeAgentName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgentName = null;
+            if (parseNode.GetChildNode("agent_phone_number") is null) { _explicitNullValueAgentPhoneNumber = default!; _explicitNullProperties?.Remove("agent_phone_number"); }
+            else if (parseNode.GetChildNode("agent_phone_number") is { } nullNodeAgentPhoneNumber && nullNodeAgentPhoneNumber.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgentPhoneNumber = null;
             if (parseNode.GetChildNode("branch_id") is null) { _explicitNullValueBranchId = default!; _explicitNullProperties?.Remove("branch_id"); }
             else if (parseNode.GetChildNode("branch_id") is { } nullNodeBranchId && nullNodeBranchId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BranchId = null;
             if (parseNode.GetChildNode("call_duration_secs") is null) { _explicitNullValueCallDurationSecs = default!; _explicitNullProperties?.Remove("call_duration_secs"); }
@@ -69,6 +71,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("transcript_summary") is { } nullNodeTranscriptSummary && nullNodeTranscriptSummary.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TranscriptSummary = null;
             if (parseNode.GetChildNode("user_message_count") is null) { _explicitNullValueUserMessageCount = default!; _explicitNullProperties?.Remove("user_message_count"); }
             else if (parseNode.GetChildNode("user_message_count") is { } nullNodeUserMessageCount && nullNodeUserMessageCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UserMessageCount = null;
+            if (parseNode.GetChildNode("user_phone_number") is null) { _explicitNullValueUserPhoneNumber = default!; _explicitNullProperties?.Remove("user_phone_number"); }
+            else if (parseNode.GetChildNode("user_phone_number") is { } nullNodeUserPhoneNumber && nullNodeUserPhoneNumber.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UserPhoneNumber = null;
             if (parseNode.GetChildNode("version_id") is null) { _explicitNullValueVersionId = default!; _explicitNullProperties?.Remove("version_id"); }
             else if (parseNode.GetChildNode("version_id") is { } nullNodeVersionId && nullNodeVersionId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VersionId = null;
         }
@@ -97,6 +101,16 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
 #else
         public string AgentName { get => _explicitNullValueAgentName; set { _explicitNullValueAgentName = value; AdditionalData?.Remove("agent_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_name"); else _explicitNullProperties?.Remove("agent_name"); } }
         private string _explicitNullValueAgentName = default!;
+#endif
+        /// <summary>The agent&apos;s phone number for a call, SMS, or WhatsApp conversation, when available.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AgentPhoneNumber { get => _explicitNullValueAgentPhoneNumber; set { _explicitNullValueAgentPhoneNumber = value; AdditionalData?.Remove("agent_phone_number"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_phone_number"); else _explicitNullProperties?.Remove("agent_phone_number"); } }
+        private string? _explicitNullValueAgentPhoneNumber = default!;
+#nullable restore
+#else
+        public string AgentPhoneNumber { get => _explicitNullValueAgentPhoneNumber; set { _explicitNullValueAgentPhoneNumber = value; AdditionalData?.Remove("agent_phone_number"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_phone_number"); else _explicitNullProperties?.Remove("agent_phone_number"); } }
+        private string _explicitNullValueAgentPhoneNumber = default!;
 #endif
         /// <summary>The branch_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -244,6 +258,16 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>Number of user transcript turns with text; tool-only turns are not counted. `null` for older conversations before this field whose transcript was deleted.</summary>
         public int? UserMessageCount { get => _explicitNullValueUserMessageCount; set { _explicitNullValueUserMessageCount = value; AdditionalData?.Remove("user_message_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_message_count"); else _explicitNullProperties?.Remove("user_message_count"); } }
         private int? _explicitNullValueUserMessageCount = default!;
+        /// <summary>The user&apos;s phone number for a call, SMS, or WhatsApp conversation, when available. For calls, this is the inbound caller or outbound destination.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? UserPhoneNumber { get => _explicitNullValueUserPhoneNumber; set { _explicitNullValueUserPhoneNumber = value; AdditionalData?.Remove("user_phone_number"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_phone_number"); else _explicitNullProperties?.Remove("user_phone_number"); } }
+        private string? _explicitNullValueUserPhoneNumber = default!;
+#nullable restore
+#else
+        public string UserPhoneNumber { get => _explicitNullValueUserPhoneNumber; set { _explicitNullValueUserPhoneNumber = value; AdditionalData?.Remove("user_phone_number"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_phone_number"); else _explicitNullProperties?.Remove("user_phone_number"); } }
+        private string _explicitNullValueUserPhoneNumber = default!;
+#endif
         /// <summary>The version_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -277,11 +301,12 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(27)
+            return new Dictionary<string, Action<IParseNode>>(29)
             {
                 { "agent_id", n => { AgentId = n.GetStringValue(); } },
                 { "agent_message_count", n => { AgentMessageCount = n.GetIntValue(); } },
                 { "agent_name", n => { AgentName = n.GetStringValue(); } },
+                { "agent_phone_number", n => { AgentPhoneNumber = n.GetStringValue(); } },
                 { "branch_id", n => { BranchId = n.GetStringValue(); } },
                 { "call_duration_secs", n => { CallDurationSecs = n.GetIntValue(); } },
                 { "call_success_score", n => { CallSuccessScore = n.GetDoubleValue(); } },
@@ -305,6 +330,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
                 { "tool_names", n => { ToolNames = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "transcript_summary", n => { TranscriptSummary = n.GetStringValue(); } },
                 { "user_message_count", n => { UserMessageCount = n.GetIntValue(); } },
+                { "user_phone_number", n => { UserPhoneNumber = n.GetStringValue(); } },
                 { "version_id", n => { VersionId = n.GetStringValue(); } },
             };
         }
@@ -318,6 +344,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             writer.WriteStringValue("agent_id", AgentId);
             writer.WriteIntValue("agent_message_count", AgentMessageCount);
             writer.WriteStringValue("agent_name", AgentName);
+            writer.WriteStringValue("agent_phone_number", AgentPhoneNumber);
             writer.WriteStringValue("branch_id", BranchId);
             writer.WriteIntValue("call_duration_secs", CallDurationSecs);
             writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.EvaluationSuccessResult>("call_successful", CallSuccessful);
@@ -341,6 +368,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             writer.WriteCollectionOfPrimitiveValues<string>("tool_names", ToolNames);
             writer.WriteStringValue("transcript_summary", TranscriptSummary);
             writer.WriteIntValue("user_message_count", UserMessageCount);
+            writer.WriteStringValue("user_phone_number", UserPhoneNumber);
             writer.WriteStringValue("version_id", VersionId);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

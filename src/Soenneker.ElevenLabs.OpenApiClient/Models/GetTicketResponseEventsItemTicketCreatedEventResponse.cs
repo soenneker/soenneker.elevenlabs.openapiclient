@@ -33,12 +33,12 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>The author property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketAssigneeChangedEventResponseAuthor? Author { get => _explicitNullValueAuthor; set { _explicitNullValueAuthor = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("author"); else _explicitNullProperties?.Remove("author"); } }
-        private global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketAssigneeChangedEventResponseAuthor? _explicitNullValueAuthor = default!;
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthor? Author { get => _explicitNullValueAuthor; set { _explicitNullValueAuthor = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("author"); else _explicitNullProperties?.Remove("author"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthor? _explicitNullValueAuthor = default!;
 #nullable restore
 #else
-        public global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketAssigneeChangedEventResponseAuthor Author { get => _explicitNullValueAuthor; set { _explicitNullValueAuthor = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("author"); else _explicitNullProperties?.Remove("author"); } }
-        private global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketAssigneeChangedEventResponseAuthor _explicitNullValueAuthor = default!;
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthor Author { get => _explicitNullValueAuthor; set { _explicitNullValueAuthor = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("author"); else _explicitNullProperties?.Remove("author"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthor _explicitNullValueAuthor = default!;
 #endif
         /// <summary>The created_at_unix_secs property</summary>
         public int? CreatedAtUnixSecs { get => _explicitNullValueCreatedAtUnixSecs; set { _explicitNullValueCreatedAtUnixSecs = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_at_unix_secs"); else _explicitNullProperties?.Remove("created_at_unix_secs"); } }
@@ -77,7 +77,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "author", n => { Author = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketAssigneeChangedEventResponseAuthor>(global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketAssigneeChangedEventResponseAuthor.CreateFromDiscriminatorValue); } },
+                { "author", n => { Author = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthor>(global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthor.CreateFromDiscriminatorValue); } },
                 { "created_at_unix_secs", n => { CreatedAtUnixSecs = n.GetIntValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "priority", n => { Priority = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketPriority>(); } },
@@ -92,7 +92,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
-            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketAssigneeChangedEventResponseAuthor>("author", Author);
+            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthor>("author", Author);
             writer.WriteIntValue("created_at_unix_secs", CreatedAtUnixSecs);
             writer.WriteStringValue("id", Id);
             writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketPriority>("priority", Priority);

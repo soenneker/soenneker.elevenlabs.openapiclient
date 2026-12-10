@@ -9,7 +9,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class TicketAssigneeChangedEventResponseAuthor : IAdditionalDataHolder, IParsable
+    public partial class TicketArchivedEventResponseAuthor : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
@@ -34,27 +34,27 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         private string _explicitNullValueType = default!;
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketAssigneeChangedEventResponseAuthor"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthor"/> and sets the default values.
         /// </summary>
-        public TicketAssigneeChangedEventResponseAuthor()
+        public TicketArchivedEventResponseAuthor()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketAssigneeChangedEventResponseAuthor"/></returns>
+        /// <returns>A <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthor"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketAssigneeChangedEventResponseAuthor CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthor CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
             var mappingValue = parseNode.GetChildNode("type")?.GetStringValue();
             return mappingValue switch
             {
-                "ai_agent" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketAssigneeChangedEventResponseAuthorTicketEventAiAgentAuthorResponse(),
-                "human_agent" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketAssigneeChangedEventResponseAuthorTicketEventHumanAgentAuthorResponse(),
-                "requester" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketAssigneeChangedEventResponseAuthorTicketEventRequesterAuthorResponse(),
-                _ => new global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketAssigneeChangedEventResponseAuthor(),
+                "ai_agent" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthorTicketEventAiAgentAuthorResponse(),
+                "human_agent" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthorTicketEventHumanAgentAuthorResponse(),
+                "requester" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthorTicketEventRequesterAuthorResponse(),
+                _ => new global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthor(),
             };
         }
         /// <summary>

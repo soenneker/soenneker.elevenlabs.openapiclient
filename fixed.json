@@ -37744,59 +37744,6 @@
         ],
         "x-fern-sdk-method-name": "update",
         "x-fern-availability": "alpha"
-      },
-      "delete": {
-        "tags": [
-          "Customer Support"
-        ],
-        "summary": "Delete Ticket",
-        "description": "Delete ticket",
-        "operationId": "DeleteTicket",
-        "parameters": [
-          {
-            "name": "ticketId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "title": "Ticket Id",
-              "type": "string"
-            }
-          },
-          {
-            "name": "xi-api-key",
-            "in": "header",
-            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
-            "schema": {
-              "title": "Xi-Api-Key",
-              "type": [
-                "null",
-                "string"
-              ],
-              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Successful Response"
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HttpValidationError"
-                }
-              }
-            }
-          }
-        },
-        "x-fern-sdk-group-name": [
-          "customer_support",
-          "tickets"
-        ],
-        "x-fern-sdk-method-name": "delete",
-        "x-fern-availability": "alpha"
       }
     },
     "/v1/convai/realtime/conversation-groups": {
@@ -41296,7 +41243,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Successful Response"
+            "description": "The captcha image for PVC voice verification.",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetPvcVoiceCaptcha200PngResponseSchema"
+                }
+              }
+            }
           },
           "422": {
             "description": "Validation Error",
@@ -48338,6 +48292,71 @@
           "workspaces"
         ],
         "x-fern-sdk-method-name": "update"
+      },
+      "delete": {
+        "tags": [
+          "smb",
+          "reception"
+        ],
+        "summary": "Soft Delete Reseller Workspace",
+        "description": "Delete the workspace\u0027s Reception data, unassign its phone numbers, remove it from the reseller\u0027s workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace\u0027s subscription to end first.",
+        "operationId": "SmbResellerSoftDeleteWorkspace",
+        "parameters": [
+          {
+            "name": "workspaceId",
+            "in": "path",
+            "description": "ID of the customer workspace. Returned when you provision one; list them with \u0060GET /v1/reception/reseller/workspaces\u0060.",
+            "required": true,
+            "schema": {
+              "examples": [
+                "3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93"
+              ],
+              "title": "Workspace Id",
+              "type": "string",
+              "description": "ID of the customer workspace. Returned when you provision one; list them with \u0060GET /v1/reception/reseller/workspaces\u0060."
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
+            "schema": {
+              "title": "Xi-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResellerWorkspaceSoftDeleteResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "reception",
+          "workspaces"
+        ],
+        "x-fern-sdk-method-name": "delete"
       }
     },
     "/v1/reception/reseller/workspaces/{workspaceId}/complete-onboarding": {
@@ -67756,6 +67775,12 @@
             "description": "When true, JSON post-call transcription webhooks omit the turn-by-turn transcript. Analysis, metadata, and other conversation fields are still sent. Ignored for OpenTelemetry transcript format.",
             "default": false
           },
+          "lite_payload": {
+            "title": "Lite Payload",
+            "type": "boolean",
+            "description": "When true, JSON post-call transcription and analysis webhooks send a smaller payload with the same structure. It leaves out:\n- null, \u0060{}\u0060 and \u0060[]\u0060 fields, and \u0060false\u0060 booleans in transcript turns (a missing boolean means \u0060false\u0060);\n- fields that repeat another one, such as the \u0060analysis\u0060 \u0060*_list\u0060 copies (the keyed results and \u0060scoped\u0060 stay), \u0060detailed_model_usage\u0060, \u0060system__conversation_history\u0060, the \u0060system__time\u0060 variables, and a tool result\u0027s parsed \u0060result\u0060;\n- \u0060metadata.features_usage\u0060 and each data collection item\u0027s \u0060json_schema.description\u0060.\n\nCombines with \u0060exclude_transcript\u0060. Ignored for the OpenTelemetry format.",
+            "default": false
+          },
           "audio_as_url": {
             "title": "Audio As Url",
             "type": "boolean",
@@ -70491,6 +70516,22 @@
           },
           "direction": {
             "$ref": "#/components/schemas/ConversationSummaryResponseModelDirection"
+          },
+          "user_phone_number": {
+            "title": "User Phone Number",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The user\u0027s phone number for a call, SMS, or WhatsApp conversation, when available. For calls, this is the inbound caller or outbound destination."
+          },
+          "agent_phone_number": {
+            "title": "Agent Phone Number",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The agent\u0027s phone number for a call, SMS, or WhatsApp conversation, when available."
           },
           "rating": {
             "title": "Rating",
@@ -94263,6 +94304,15 @@
             ],
             "description": "The language the receptionist starts in, as one of Reception\u0027s language codes, such as \u0060fr\u0060, or \u0060pt-br\u0060 for Brazilian Portuguese; not a locale like \u0060fr-CA\u0060 or a name like \u0060French\u0060. Needs \u0060business_country\u0060. A language set by your default template takes precedence."
           },
+          "template_id": {
+            "title": "Template Id",
+            "maxLength": 100,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The template the receptionist starts from, used with \u0060complete_onboarding\u0060. It must be one businesses can choose, for the business\u0027s vertical or \u0060other\u0060. Without it, the receptionist starts from your default for the vertical."
+          },
           "charge_customer": {
             "title": "Charge Customer",
             "type": "boolean",
@@ -97008,6 +97058,25 @@
             "title": "Customer Facing Agent Id",
             "type": "string",
             "description": "The receptionist onboarding created or promoted."
+          }
+        }
+      },
+      "ResellerWorkspaceSoftDeleteResponse": {
+        "title": "ResellerWorkspaceSoftDeleteResponse",
+        "required": [
+          "workspace_id",
+          "is_deleted"
+        ],
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "title": "Workspace Id",
+            "type": "string"
+          },
+          "is_deleted": {
+            "title": "Is Deleted",
+            "type": "boolean",
+            "description": "Always true: the workspace no longer appears in the reseller\u0027s workspace list."
           }
         }
       },
@@ -102749,7 +102818,7 @@
             "$ref": "#/components/schemas/TicketEventVisibility"
           },
           "author": {
-            "$ref": "#/components/schemas/TicketAssigneeChangedEventResponseAuthor"
+            "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
           },
           "created_at_unix_secs": {
             "title": "Created At Unix Secs",
@@ -105514,6 +105583,9 @@
         "title": "UpdateTicketRequest",
         "type": "object",
         "properties": {
+          "archived": {
+            "$ref": "#/components/schemas/UpdateTicketRequestArchived"
+          },
           "subject": {
             "title": "Subject",
             "type": [
@@ -127830,6 +127902,7 @@
             "subject_changed": "#/components/schemas/TicketSubjectChangedEventResponse",
             "subscribers_changed": "#/components/schemas/TicketSubscribersChangedEventResponse",
             "tag_ids_changed": "#/components/schemas/TicketTagIdsChangedEventResponse",
+            "ticket_archived": "#/components/schemas/TicketArchivedEventResponse",
             "ticket_created": "#/components/schemas/TicketCreatedEventResponse",
             "ticket_deleted": "#/components/schemas/TicketDeletedEventResponse"
           }
@@ -127840,6 +127913,7 @@
             "message": "#/components/schemas/GetTicketResponseEventsItemTicketMessageEventResponse",
             "ticket_created": "#/components/schemas/GetTicketResponseEventsItemTicketCreatedEventResponse",
             "ticket_deleted": "#/components/schemas/GetTicketResponseEventsItemTicketDeletedEventResponse",
+            "ticket_archived": "#/components/schemas/GetTicketResponseEventsItemTicketArchivedEventResponse",
             "assignee_changed": "#/components/schemas/GetTicketResponseEventsItemTicketAssigneeChangedEventResponse",
             "secondary_assignee_changed": "#/components/schemas/GetTicketResponseEventsItemTicketSecondaryAssigneeChangedEventResponse",
             "subscribers_changed": "#/components/schemas/GetTicketResponseEventsItemTicketSubscribersChangedEventResponse",
@@ -127860,6 +127934,9 @@
             },
             {
               "$ref": "#/components/schemas/TicketDeletedEventResponse"
+            },
+            {
+              "$ref": "#/components/schemas/TicketArchivedEventResponse"
             },
             {
               "$ref": "#/components/schemas/TicketAssigneeChangedEventResponse"
@@ -127898,6 +127975,7 @@
               "subject_changed": "#/components/schemas/TicketSubjectChangedEventResponse",
               "subscribers_changed": "#/components/schemas/TicketSubscribersChangedEventResponse",
               "tag_ids_changed": "#/components/schemas/TicketTagIdsChangedEventResponse",
+              "ticket_archived": "#/components/schemas/TicketArchivedEventResponse",
               "ticket_created": "#/components/schemas/TicketCreatedEventResponse",
               "ticket_deleted": "#/components/schemas/TicketDeletedEventResponse"
             }
@@ -127908,6 +127986,7 @@
               "message": "#/components/schemas/TicketMessageEventResponse",
               "ticket_created": "#/components/schemas/TicketCreatedEventResponse",
               "ticket_deleted": "#/components/schemas/TicketDeletedEventResponse",
+              "ticket_archived": "#/components/schemas/TicketArchivedEventResponse",
               "assignee_changed": "#/components/schemas/TicketAssigneeChangedEventResponse",
               "secondary_assignee_changed": "#/components/schemas/TicketSecondaryAssigneeChangedEventResponse",
               "subscribers_changed": "#/components/schemas/TicketSubscribersChangedEventResponse",
@@ -136782,7 +136861,7 @@
           "description": "The access information of the test invocation"
         }
       },
-      "TicketAssigneeChangedEventResponseAuthor": {
+      "TicketArchivedEventResponseAuthor": {
         "title": "Author",
         "x-client-original-discriminator": {
           "propertyName": "type",
@@ -136795,9 +136874,9 @@
         "discriminator": {
           "propertyName": "type",
           "mapping": {
-            "requester": "#/components/schemas/TicketAssigneeChangedEventResponseAuthorTicketEventRequesterAuthorResponse",
-            "ai_agent": "#/components/schemas/TicketAssigneeChangedEventResponseAuthorTicketEventAiAgentAuthorResponse",
-            "human_agent": "#/components/schemas/TicketAssigneeChangedEventResponseAuthorTicketEventHumanAgentAuthorResponse"
+            "requester": "#/components/schemas/TicketArchivedEventResponseAuthorTicketEventRequesterAuthorResponse",
+            "ai_agent": "#/components/schemas/TicketArchivedEventResponseAuthorTicketEventAiAgentAuthorResponse",
+            "human_agent": "#/components/schemas/TicketArchivedEventResponseAuthorTicketEventHumanAgentAuthorResponse"
           }
         },
         "x-client-original-tagged-union": {
@@ -139008,6 +139087,19 @@
             }
           ]
         }
+      },
+      "UpdateTicketRequestArchived": {
+        "title": "Archived",
+        "anyOf": [
+          {
+            "type": "boolean",
+            "default": true,
+            "x-client-original-const": true
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "UpdateTicketRequestAssignee": {
         "title": "Assignee",
@@ -143875,6 +143967,10 @@
         "items": {
           "$ref": "#/components/schemas/SampleResponseModel"
         }
+      },
+      "GetPvcVoiceCaptcha200PngResponseSchema": {
+        "type": "string",
+        "format": "binary"
       },
       "ResponseSmbListServicesSchema": {
         "title": "Response Smb List Services",
@@ -159614,6 +159710,24 @@
             {
               "value": "ai_agent",
               "name": "AiAgent"
+            }
+          ]
+        }
+      },
+      "TicketArchivedType": {
+        "title": "Type",
+        "enum": [
+          "ticket_archived"
+        ],
+        "type": "string",
+        "x-client-original-const": "ticket_archived",
+        "x-ms-enum": {
+          "name": "TicketArchivedType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ticket_archived",
+              "name": "TicketArchived"
             }
           ]
         }
@@ -179809,7 +179923,7 @@
                 "$ref": "#/components/schemas/TicketEventVisibility"
               },
               "author": {
-                "$ref": "#/components/schemas/TicketAssigneeChangedEventResponseAuthor"
+                "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
               },
               "created_at_unix_secs": {
                 "title": "Created At Unix Secs",
@@ -179851,7 +179965,7 @@
                 "$ref": "#/components/schemas/TicketEventVisibility"
               },
               "author": {
-                "$ref": "#/components/schemas/TicketAssigneeChangedEventResponseAuthor"
+                "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
               },
               "created_at_unix_secs": {
                 "title": "Created At Unix Secs",
@@ -179891,7 +180005,7 @@
                 "$ref": "#/components/schemas/TicketEventVisibility"
               },
               "author": {
-                "$ref": "#/components/schemas/TicketAssigneeChangedEventResponseAuthor"
+                "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
               },
               "created_at_unix_secs": {
                 "title": "Created At Unix Secs",
@@ -179899,6 +180013,43 @@
               },
               "type": {
                 "$ref": "#/components/schemas/TicketDeletedType"
+              }
+            }
+          }
+        ]
+      },
+      "GetTicketResponseEventsItemTicketArchivedEventResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GetTicketResponseEventsItem"
+          },
+          {
+            "title": "TicketArchivedEventResponse",
+            "required": [
+              "id",
+              "visibility",
+              "author",
+              "created_at_unix_secs",
+              "type"
+            ],
+            "type": "object",
+            "properties": {
+              "id": {
+                "title": "Id",
+                "type": "string"
+              },
+              "visibility": {
+                "$ref": "#/components/schemas/TicketEventVisibility"
+              },
+              "author": {
+                "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
+              },
+              "created_at_unix_secs": {
+                "title": "Created At Unix Secs",
+                "type": "integer"
+              },
+              "type": {
+                "$ref": "#/components/schemas/TicketArchivedType"
               }
             }
           }
@@ -179930,7 +180081,7 @@
                 "$ref": "#/components/schemas/TicketEventVisibility"
               },
               "author": {
-                "$ref": "#/components/schemas/TicketAssigneeChangedEventResponseAuthor"
+                "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
               },
               "created_at_unix_secs": {
                 "title": "Created At Unix Secs",
@@ -179975,7 +180126,7 @@
                 "$ref": "#/components/schemas/TicketEventVisibility"
               },
               "author": {
-                "$ref": "#/components/schemas/TicketAssigneeChangedEventResponseAuthor"
+                "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
               },
               "created_at_unix_secs": {
                 "title": "Created At Unix Secs",
@@ -180020,7 +180171,7 @@
                 "$ref": "#/components/schemas/TicketEventVisibility"
               },
               "author": {
-                "$ref": "#/components/schemas/TicketAssigneeChangedEventResponseAuthor"
+                "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
               },
               "created_at_unix_secs": {
                 "title": "Created At Unix Secs",
@@ -180073,7 +180224,7 @@
                 "$ref": "#/components/schemas/TicketEventVisibility"
               },
               "author": {
-                "$ref": "#/components/schemas/TicketAssigneeChangedEventResponseAuthor"
+                "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
               },
               "created_at_unix_secs": {
                 "title": "Created At Unix Secs",
@@ -180120,7 +180271,7 @@
                 "$ref": "#/components/schemas/TicketEventVisibility"
               },
               "author": {
-                "$ref": "#/components/schemas/TicketAssigneeChangedEventResponseAuthor"
+                "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
               },
               "created_at_unix_secs": {
                 "title": "Created At Unix Secs",
@@ -180165,7 +180316,7 @@
                 "$ref": "#/components/schemas/TicketEventVisibility"
               },
               "author": {
-                "$ref": "#/components/schemas/TicketAssigneeChangedEventResponseAuthor"
+                "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
               },
               "created_at_unix_secs": {
                 "title": "Created At Unix Secs",
@@ -180210,7 +180361,7 @@
                 "$ref": "#/components/schemas/TicketEventVisibility"
               },
               "author": {
-                "$ref": "#/components/schemas/TicketAssigneeChangedEventResponseAuthor"
+                "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
               },
               "created_at_unix_secs": {
                 "title": "Created At Unix Secs",
@@ -180263,7 +180414,7 @@
                 "$ref": "#/components/schemas/TicketEventVisibility"
               },
               "author": {
-                "$ref": "#/components/schemas/TicketAssigneeChangedEventResponseAuthor"
+                "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
               },
               "created_at_unix_secs": {
                 "title": "Created At Unix Secs",
@@ -192662,10 +192813,10 @@
           }
         ]
       },
-      "TicketAssigneeChangedEventResponseAuthorTicketEventRequesterAuthorResponse": {
+      "TicketArchivedEventResponseAuthorTicketEventRequesterAuthorResponse": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/TicketAssigneeChangedEventResponseAuthor"
+            "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
           },
           {
             "title": "TicketEventRequesterAuthorResponse",
@@ -192718,10 +192869,10 @@
           }
         ]
       },
-      "TicketAssigneeChangedEventResponseAuthorTicketEventAiAgentAuthorResponse": {
+      "TicketArchivedEventResponseAuthorTicketEventAiAgentAuthorResponse": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/TicketAssigneeChangedEventResponseAuthor"
+            "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
           },
           {
             "title": "TicketEventAIAgentAuthorResponse",
@@ -192750,10 +192901,10 @@
           }
         ]
       },
-      "TicketAssigneeChangedEventResponseAuthorTicketEventHumanAgentAuthorResponse": {
+      "TicketArchivedEventResponseAuthorTicketEventHumanAgentAuthorResponse": {
         "allOf": [
           {
-            "$ref": "#/components/schemas/TicketAssigneeChangedEventResponseAuthor"
+            "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
           },
           {
             "title": "TicketEventHumanAgentAuthorResponse",
@@ -223688,6 +223839,36 @@
         }
       }
     },
+    "TicketArchivedEventResponse": {
+      "title": "TicketArchivedEventResponse",
+      "required": [
+        "id",
+        "visibility",
+        "author",
+        "created_at_unix_secs",
+        "type"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "visibility": {
+          "$ref": "#/components/schemas/TicketEventVisibility"
+        },
+        "author": {
+          "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
+        },
+        "created_at_unix_secs": {
+          "title": "Created At Unix Secs",
+          "type": "integer"
+        },
+        "type": {
+          "$ref": "#/components/schemas/TicketArchivedType"
+        }
+      }
+    },
     "TicketAssigneeChangedEventResponse": {
       "title": "TicketAssigneeChangedEventResponse",
       "required": [
@@ -223709,7 +223890,7 @@
           "$ref": "#/components/schemas/TicketEventVisibility"
         },
         "author": {
-          "$ref": "#/components/schemas/TicketAssigneeChangedEventResponseAuthor"
+          "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
         },
         "created_at_unix_secs": {
           "title": "Created At Unix Secs",
@@ -223746,7 +223927,7 @@
           "$ref": "#/components/schemas/TicketEventVisibility"
         },
         "author": {
-          "$ref": "#/components/schemas/TicketAssigneeChangedEventResponseAuthor"
+          "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
         },
         "created_at_unix_secs": {
           "title": "Created At Unix Secs",
@@ -223781,7 +223962,7 @@
           "$ref": "#/components/schemas/TicketEventVisibility"
         },
         "author": {
-          "$ref": "#/components/schemas/TicketAssigneeChangedEventResponseAuthor"
+          "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
         },
         "created_at_unix_secs": {
           "title": "Created At Unix Secs",
@@ -223825,7 +224006,7 @@
           "$ref": "#/components/schemas/TicketEventVisibility"
         },
         "author": {
-          "$ref": "#/components/schemas/TicketAssigneeChangedEventResponseAuthor"
+          "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
         },
         "created_at_unix_secs": {
           "title": "Created At Unix Secs",
@@ -224022,7 +224203,7 @@
           "$ref": "#/components/schemas/TicketEventVisibility"
         },
         "author": {
-          "$ref": "#/components/schemas/TicketAssigneeChangedEventResponseAuthor"
+          "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
         },
         "created_at_unix_secs": {
           "title": "Created At Unix Secs",
@@ -224169,7 +224350,7 @@
           "$ref": "#/components/schemas/TicketEventVisibility"
         },
         "author": {
-          "$ref": "#/components/schemas/TicketAssigneeChangedEventResponseAuthor"
+          "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
         },
         "created_at_unix_secs": {
           "title": "Created At Unix Secs",
@@ -224207,7 +224388,7 @@
           "$ref": "#/components/schemas/TicketEventVisibility"
         },
         "author": {
-          "$ref": "#/components/schemas/TicketAssigneeChangedEventResponseAuthor"
+          "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
         },
         "created_at_unix_secs": {
           "title": "Created At Unix Secs",
@@ -224245,7 +224426,7 @@
           "$ref": "#/components/schemas/TicketEventVisibility"
         },
         "author": {
-          "$ref": "#/components/schemas/TicketAssigneeChangedEventResponseAuthor"
+          "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
         },
         "created_at_unix_secs": {
           "title": "Created At Unix Secs",
@@ -224285,7 +224466,7 @@
           "$ref": "#/components/schemas/TicketEventVisibility"
         },
         "author": {
-          "$ref": "#/components/schemas/TicketAssigneeChangedEventResponseAuthor"
+          "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
         },
         "created_at_unix_secs": {
           "title": "Created At Unix Secs",
@@ -224331,7 +224512,7 @@
           "$ref": "#/components/schemas/TicketEventVisibility"
         },
         "author": {
-          "$ref": "#/components/schemas/TicketAssigneeChangedEventResponseAuthor"
+          "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
         },
         "created_at_unix_secs": {
           "title": "Created At Unix Secs",
@@ -240744,6 +240925,36 @@
         ]
       }
     },
+    "TicketAssigneeChangedEventResponseAuthor": {
+      "title": "Author",
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/TicketEventRequesterAuthorResponse"
+        },
+        {
+          "$ref": "#/components/schemas/TicketEventAiAgentAuthorResponse"
+        },
+        {
+          "$ref": "#/components/schemas/TicketEventHumanAgentAuthorResponse"
+        }
+      ],
+      "x-client-original-discriminator": {
+        "propertyName": "type",
+        "mapping": {
+          "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
+          "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse",
+          "requester": "#/components/schemas/TicketEventRequesterAuthorResponse"
+        }
+      },
+      "discriminator": {
+        "propertyName": "type",
+        "mapping": {
+          "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+          "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
+          "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse"
+        }
+      }
+    },
     "TicketCreatedEventResponseAuthor": {
       "title": "Author",
       "oneOf": [
@@ -245056,6 +245267,10 @@
       "items": {
         "$ref": "#/components/schemas/SampleResponseModel"
       }
+    },
+    "GetPvcVoiceCaptcha200PngResponse": {
+      "type": "string",
+      "format": "binary"
     },
     "ResponseSmbListServices": {
       "title": "Response Smb List Services",

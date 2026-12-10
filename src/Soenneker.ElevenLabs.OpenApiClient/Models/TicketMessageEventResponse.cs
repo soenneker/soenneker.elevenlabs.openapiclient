@@ -36,12 +36,12 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>The author property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketAssigneeChangedEventResponseAuthor? Author { get => _explicitNullValueAuthor; set { _explicitNullValueAuthor = value; AdditionalData?.Remove("author"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("author"); else _explicitNullProperties?.Remove("author"); } }
-        private global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketAssigneeChangedEventResponseAuthor? _explicitNullValueAuthor = default!;
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthor? Author { get => _explicitNullValueAuthor; set { _explicitNullValueAuthor = value; AdditionalData?.Remove("author"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("author"); else _explicitNullProperties?.Remove("author"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthor? _explicitNullValueAuthor = default!;
 #nullable restore
 #else
-        public global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketAssigneeChangedEventResponseAuthor Author { get => _explicitNullValueAuthor; set { _explicitNullValueAuthor = value; AdditionalData?.Remove("author"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("author"); else _explicitNullProperties?.Remove("author"); } }
-        private global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketAssigneeChangedEventResponseAuthor _explicitNullValueAuthor = default!;
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthor Author { get => _explicitNullValueAuthor; set { _explicitNullValueAuthor = value; AdditionalData?.Remove("author"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("author"); else _explicitNullProperties?.Remove("author"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthor _explicitNullValueAuthor = default!;
 #endif
         /// <summary>The body property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -97,7 +97,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(6)
             {
-                { "author", n => { Author = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketAssigneeChangedEventResponseAuthor>(global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketAssigneeChangedEventResponseAuthor.CreateFromDiscriminatorValue); } },
+                { "author", n => { Author = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthor>(global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthor.CreateFromDiscriminatorValue); } },
                 { "body", n => { Body = n.GetStringValue(); } },
                 { "created_at_unix_secs", n => { CreatedAtUnixSecs = n.GetIntValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
@@ -112,7 +112,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketAssigneeChangedEventResponseAuthor>("author", Author);
+            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthor>("author", Author);
             writer.WriteStringValue("body", Body);
             writer.WriteIntValue("created_at_unix_secs", CreatedAtUnixSecs);
             writer.WriteStringValue("id", Id);

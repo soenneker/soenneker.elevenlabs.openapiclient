@@ -60,6 +60,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
                 "subject_changed" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.GetTicketResponseEventsItemTicketSubjectChangedEventResponse(),
                 "subscribers_changed" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.GetTicketResponseEventsItemTicketSubscribersChangedEventResponse(),
                 "tag_ids_changed" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.GetTicketResponseEventsItemTicketTagIdsChangedEventResponse(),
+                "ticket_archived" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.GetTicketResponseEventsItemTicketArchivedEventResponse(),
                 "ticket_created" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.GetTicketResponseEventsItemTicketCreatedEventResponse(),
                 "ticket_deleted" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.GetTicketResponseEventsItemTicketDeletedEventResponse(),
                 _ => new global::Soenneker.ElevenLabs.OpenApiClient.Models.GetTicketResponseEventsItem(),
