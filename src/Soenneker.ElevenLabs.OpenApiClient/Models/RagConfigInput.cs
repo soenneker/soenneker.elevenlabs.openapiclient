@@ -21,6 +21,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("embedding_model") is { } nullNodeEmbeddingModel && nullNodeEmbeddingModel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EmbeddingModel = null;
             if (parseNode.GetChildNode("enabled") is null) { _explicitNullValueEnabled = default!; _explicitNullProperties?.Remove("enabled"); }
             else if (parseNode.GetChildNode("enabled") is { } nullNodeEnabled && nullNodeEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Enabled = null;
+            if (parseNode.GetChildNode("include_source_urls") is null) { _explicitNullValueIncludeSourceUrls = default!; _explicitNullProperties?.Remove("include_source_urls"); }
+            else if (parseNode.GetChildNode("include_source_urls") is { } nullNodeIncludeSourceUrls && nullNodeIncludeSourceUrls.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeSourceUrls = null;
             if (parseNode.GetChildNode("knowledge_base_tool_info") is null) { _explicitNullValueKnowledgeBaseToolInfo = default!; _explicitNullProperties?.Remove("knowledge_base_tool_info"); }
             else if (parseNode.GetChildNode("knowledge_base_tool_info") is { } nullNodeKnowledgeBaseToolInfo && nullNodeKnowledgeBaseToolInfo.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) KnowledgeBaseToolInfo = null;
             if (parseNode.GetChildNode("max_documents_length") is null) { _explicitNullValueMaxDocumentsLength = default!; _explicitNullProperties?.Remove("max_documents_length"); }
@@ -43,6 +45,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>The enabled property</summary>
         public bool? Enabled { get => _explicitNullValueEnabled; set { _explicitNullValueEnabled = value; AdditionalData?.Remove("enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enabled"); else _explicitNullProperties?.Remove("enabled"); } }
         private bool? _explicitNullValueEnabled = default!;
+        /// <summary>When true, knowledge base content keeps its markdown links, and retrieved chunks from URL-sourced documents are annotated with the canonical page URL so the agent can cite it. When false, markdown links are replaced by their text.</summary>
+        public bool? IncludeSourceUrls { get => _explicitNullValueIncludeSourceUrls; set { _explicitNullValueIncludeSourceUrls = value; AdditionalData?.Remove("include_source_urls"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_source_urls"); else _explicitNullProperties?.Remove("include_source_urls"); } }
+        private bool? _explicitNullValueIncludeSourceUrls = default!;
         /// <summary>When set, the agent uses the knowledge_base tool instead of the legacy knowledge_base_rag tool. None means the agent is not opted in.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -83,6 +88,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             AdditionalData = new Dictionary<string, object>();
             EmbeddingModel = global::Soenneker.ElevenLabs.OpenApiClient.Models.EmbeddingModelEnum.E5Mistral7BInstruct;
             Enabled = false;
+            IncludeSourceUrls = false;
             MaxDocumentsLength = 50000;
             MaxRetrievedRagChunksCount = 20;
             MaxVectorDistance = 0.6;
@@ -103,10 +109,11 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "embedding_model", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.EmbeddingModelEnum>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueEmbeddingModel = default; _explicitNullProperties?.Remove("embedding_model"); AdditionalData["embedding_model"] = unknown; } else { EmbeddingModel = parsed; AdditionalData.Remove("embedding_model"); } } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
+                { "include_source_urls", n => { IncludeSourceUrls = n.GetBoolValue(); } },
                 { "knowledge_base_tool_info", n => { KnowledgeBaseToolInfo = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.RagConfigInputKnowledgeBaseToolInfo>(global::Soenneker.ElevenLabs.OpenApiClient.Models.RagConfigInputKnowledgeBaseToolInfo.CreateFromDiscriminatorValue); } },
                 { "max_documents_length", n => { MaxDocumentsLength = n.GetIntValue(); } },
                 { "max_retrieved_rag_chunks_count", n => { MaxRetrievedRagChunksCount = n.GetIntValue(); } },
@@ -124,6 +131,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.EmbeddingModelEnum>("embedding_model", EmbeddingModel);
             writer.WriteBoolValue("enabled", Enabled);
+            writer.WriteBoolValue("include_source_urls", IncludeSourceUrls);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.RagConfigInputKnowledgeBaseToolInfo>("knowledge_base_tool_info", KnowledgeBaseToolInfo);
             writer.WriteIntValue("max_documents_length", MaxDocumentsLength);
             writer.WriteIntValue("max_retrieved_rag_chunks_count", MaxRetrievedRagChunksCount);

@@ -55,6 +55,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("main_language") is { } nullNodeMainLanguage && nullNodeMainLanguage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MainLanguage = null;
             if (parseNode.GetChildNode("phone_call") is null) { _explicitNullValuePhoneCall = default!; _explicitNullProperties?.Remove("phone_call"); }
             else if (parseNode.GetChildNode("phone_call") is { } nullNodePhoneCall && nullNodePhoneCall.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PhoneCall = null;
+            if (parseNode.GetChildNode("post_call_webhooks") is null) { _explicitNullValuePostCallWebhooks = default!; _explicitNullProperties?.Remove("post_call_webhooks"); }
+            else if (parseNode.GetChildNode("post_call_webhooks") is { } nullNodePostCallWebhooks && nullNodePostCallWebhooks.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PostCallWebhooks = null;
             if (parseNode.GetChildNode("queue_wait_secs") is null) { _explicitNullValueQueueWaitSecs = default!; _explicitNullProperties?.Remove("queue_wait_secs"); }
             else if (parseNode.GetChildNode("queue_wait_secs") is { } nullNodeQueueWaitSecs && nullNodeQueueWaitSecs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) QueueWaitSecs = null;
             if (parseNode.GetChildNode("rag_usage") is null) { _explicitNullValueRagUsage = default!; _explicitNullProperties?.Remove("rag_usage"); }
@@ -222,6 +224,16 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryMetadataCommonModelPhoneCallAnyOf1 PhoneCall { get => _explicitNullValuePhoneCall; set { _explicitNullValuePhoneCall = value; AdditionalData?.Remove("phone_call"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("phone_call"); else _explicitNullProperties?.Remove("phone_call"); } }
         private global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryMetadataCommonModelPhoneCallAnyOf1 _explicitNullValuePhoneCall = default!;
 #endif
+        /// <summary>Delivery status of each post-call webhook event the conversation&apos;s webhook settings send. Unset until the conversation&apos;s post-call webhooks run, and for conversations from before this field was added.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryMetadataCommonModelPostCallWebhooks? PostCallWebhooks { get => _explicitNullValuePostCallWebhooks; set { _explicitNullValuePostCallWebhooks = value; AdditionalData?.Remove("post_call_webhooks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("post_call_webhooks"); else _explicitNullProperties?.Remove("post_call_webhooks"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryMetadataCommonModelPostCallWebhooks? _explicitNullValuePostCallWebhooks = default!;
+#nullable restore
+#else
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryMetadataCommonModelPostCallWebhooks PostCallWebhooks { get => _explicitNullValuePostCallWebhooks; set { _explicitNullValuePostCallWebhooks = value; AdditionalData?.Remove("post_call_webhooks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("post_call_webhooks"); else _explicitNullProperties?.Remove("post_call_webhooks"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryMetadataCommonModelPostCallWebhooks _explicitNullValuePostCallWebhooks = default!;
+#endif
         /// <summary>Seconds the caller was held in the concurrency wait queue. Excluded from call_duration_secs and from billed time. None when the conversation was never queued.</summary>
         public double? QueueWaitSecs { get => _explicitNullValueQueueWaitSecs; set { _explicitNullValueQueueWaitSecs = value; AdditionalData?.Remove("queue_wait_secs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("queue_wait_secs"); else _explicitNullProperties?.Remove("queue_wait_secs"); } }
         private double? _explicitNullValueQueueWaitSecs = default!;
@@ -329,7 +341,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(30)
+            return new Dictionary<string, Action<IParseNode>>(31)
             {
                 { "accepted_time_unix_secs", n => { AcceptedTimeUnixSecs = n.GetIntValue(); } },
                 { "agent_created_from", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentDefinitionSource>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAgentCreatedFrom = default; _explicitNullProperties?.Remove("agent_created_from"); AdditionalData["agent_created_from"] = unknown; } else { AgentCreatedFrom = parsed; AdditionalData.Remove("agent_created_from"); } } },
@@ -351,6 +363,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
                 { "initiator_id", n => { InitiatorId = n.GetStringValue(); } },
                 { "main_language", n => { MainLanguage = n.GetStringValue(); } },
                 { "phone_call", n => { PhoneCall = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryMetadataCommonModelPhoneCallAnyOf1>(global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryMetadataCommonModelPhoneCallAnyOf1.CreateFromDiscriminatorValue); } },
+                { "post_call_webhooks", n => { PostCallWebhooks = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryMetadataCommonModelPostCallWebhooks>(global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryMetadataCommonModelPostCallWebhooks.CreateFromDiscriminatorValue); } },
                 { "queue_wait_secs", n => { QueueWaitSecs = n.GetDoubleValue(); } },
                 { "rag_usage", n => { RagUsage = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryMetadataCommonModelRagUsage>(global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryMetadataCommonModelRagUsage.CreateFromDiscriminatorValue); } },
                 { "sms", n => { Sms = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryMetadataCommonModelSms>(global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryMetadataCommonModelSms.CreateFromDiscriminatorValue); } },
@@ -389,6 +402,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             writer.WriteStringValue("initiator_id", InitiatorId);
             writer.WriteStringValue("main_language", MainLanguage);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryMetadataCommonModelPhoneCallAnyOf1>("phone_call", PhoneCall);
+            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryMetadataCommonModelPostCallWebhooks>("post_call_webhooks", PostCallWebhooks);
             writer.WriteDoubleValue("queue_wait_secs", QueueWaitSecs);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryMetadataCommonModelRagUsage>("rag_usage", RagUsage);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryMetadataCommonModelSms>("sms", Sms);

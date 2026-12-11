@@ -49256,7 +49256,12 @@
               }
             }
           }
-        }
+        },
+        "x-fern-sdk-group-name": [
+          "reception",
+          "email_branding"
+        ],
+        "x-fern-sdk-method-name": "get"
       },
       "put": {
         "tags": [
@@ -49312,7 +49317,12 @@
               }
             }
           }
-        }
+        },
+        "x-fern-sdk-group-name": [
+          "reception",
+          "email_branding"
+        ],
+        "x-fern-sdk-method-name": "update"
       }
     },
     "/v1/reception/reseller/welcome-email": {
@@ -49367,7 +49377,12 @@
               }
             }
           }
-        }
+        },
+        "x-fern-sdk-group-name": [
+          "reception",
+          "welcome_email"
+        ],
+        "x-fern-sdk-method-name": "get"
       },
       "put": {
         "tags": [
@@ -49430,7 +49445,12 @@
               }
             }
           }
-        }
+        },
+        "x-fern-sdk-group-name": [
+          "reception",
+          "welcome_email"
+        ],
+        "x-fern-sdk-method-name": "update"
       }
     },
     "/v1/reception/reseller/welcome-email/reset": {
@@ -49485,7 +49505,12 @@
               }
             }
           }
-        }
+        },
+        "x-fern-sdk-group-name": [
+          "reception",
+          "welcome_email"
+        ],
+        "x-fern-sdk-method-name": "reset"
       }
     },
     "/v1/reception/reseller/billing/invoices": {
@@ -56324,6 +56349,12 @@
           "Domain Verification Management",
           "Domain Verification Removal",
           "Domain Verification Status Update",
+          "ElevenAI Account Created",
+          "ElevenAI Meeting Access Updated",
+          "ElevenAI Meeting Auto Shared",
+          "ElevenAI Meeting Published",
+          "ElevenAI Meeting Share Link Rotated",
+          "ElevenAI Meeting Unpublished",
           "Encryption Key Deleted",
           "Encryption Key Paused",
           "Encryption Key Registered",
@@ -56575,6 +56606,30 @@
             {
               "value": "Domain Verification Status Update",
               "name": "DomainVerificationStatusUpdate"
+            },
+            {
+              "value": "ElevenAI Account Created",
+              "name": "ElevenAiAccountCreated"
+            },
+            {
+              "value": "ElevenAI Meeting Access Updated",
+              "name": "ElevenAiMeetingAccessUpdated"
+            },
+            {
+              "value": "ElevenAI Meeting Auto Shared",
+              "name": "ElevenAiMeetingAutoShared"
+            },
+            {
+              "value": "ElevenAI Meeting Published",
+              "name": "ElevenAiMeetingPublished"
+            },
+            {
+              "value": "ElevenAI Meeting Share Link Rotated",
+              "name": "ElevenAiMeetingShareLinkRotated"
+            },
+            {
+              "value": "ElevenAI Meeting Unpublished",
+              "name": "ElevenAiMeetingUnpublished"
             },
             {
               "value": "Encryption Key Deleted",
@@ -57447,7 +57502,7 @@
             "items": {
               "type": "string"
             },
-            "description": "List of terms that should not trigger an interruption when spoken by the user (e.g. \u0027gotcha\u0027, \u0027understood\u0027). Uses case-insensitive exact matching."
+            "description": "Words or phrases a listener can say while the agent keeps speaking. A short utterance matches when it consists entirely of listed terms, including repetitions or combinations. Matching is case-insensitive. For example, listing \u0022okay\u0022 and \u0022got it\u0022 matches \u0022Okay, got it.\u0022"
           },
           "interruption_ignore_term_languages": {
             "title": "Interruption Ignore Term Languages",
@@ -63226,6 +63281,58 @@
           },
           "file_format": {
             "$ref": "#/components/schemas/BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostFileFormat"
+          },
+          "voice_changer_mode": {
+            "$ref": "#/components/schemas/BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostVoiceChangerMode"
+          },
+          "pitch_shift_semitones": {
+            "examples": [
+              0
+            ],
+            "title": "Pitch Shift Semitones",
+            "maximum": 24.0,
+            "minimum": -24.0,
+            "type": "number",
+            "description": "Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.",
+            "default": 0.0
+          },
+          "accent_strength": {
+            "examples": [
+              1
+            ],
+            "title": "Accent Strength",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "type": "number",
+            "description": "Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker\u0027s accent, unchanged) to 1 (full): the target voice\u0027s own, or target_accent when set.",
+            "default": 0.0
+          },
+          "melody_strength": {
+            "examples": [
+              1
+            ],
+            "title": "Melody Strength",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker\u0027s contour, in the voice\u0027s register) to 1 (a melody in the voice\u0027s own intonation). Unset uses the model\u0027s default, the speaker\u0027s contour."
+          },
+          "cadence_strength": {
+            "examples": [
+              0
+            ],
+            "title": "Cadence Strength",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "type": "number",
+            "description": "Only usable with Voice Changer v2 models. How far the timing takes on the voice\u0027s own, from 0 (the speaker\u0027s timing) to 1 (the voice\u0027s speaking rate and pause length). Changes the output\u0027s duration. Speech only; singing keeps the song\u0027s timing.",
+            "default": 0.0
+          },
+          "target_accent": {
+            "$ref": "#/components/schemas/BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccent"
           }
         }
       },
@@ -63278,6 +63385,58 @@
           },
           "file_format": {
             "$ref": "#/components/schemas/BodyVoiceChangerV1VoiceChangerVoiceIdPostFileFormat"
+          },
+          "voice_changer_mode": {
+            "$ref": "#/components/schemas/BodyVoiceChangerV1VoiceChangerVoiceIdPostVoiceChangerMode"
+          },
+          "pitch_shift_semitones": {
+            "examples": [
+              0
+            ],
+            "title": "Pitch Shift Semitones",
+            "maximum": 24.0,
+            "minimum": -24.0,
+            "type": "number",
+            "description": "Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.",
+            "default": 0.0
+          },
+          "accent_strength": {
+            "examples": [
+              1
+            ],
+            "title": "Accent Strength",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "type": "number",
+            "description": "Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker\u0027s accent, unchanged) to 1 (full): the target voice\u0027s own, or target_accent when set.",
+            "default": 0.0
+          },
+          "melody_strength": {
+            "examples": [
+              1
+            ],
+            "title": "Melody Strength",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker\u0027s contour, in the voice\u0027s register) to 1 (a melody in the voice\u0027s own intonation). Unset uses the model\u0027s default, the speaker\u0027s contour."
+          },
+          "cadence_strength": {
+            "examples": [
+              0
+            ],
+            "title": "Cadence Strength",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "type": "number",
+            "description": "Only usable with Voice Changer v2 models. How far the timing takes on the voice\u0027s own, from 0 (the speaker\u0027s timing) to 1 (the voice\u0027s speaking rate and pause length). Changes the output\u0027s duration. Speech only; singing keeps the song\u0027s timing.",
+            "default": 0.0
+          },
+          "target_accent": {
+            "$ref": "#/components/schemas/BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccent"
           }
         }
       },
@@ -68616,6 +68775,9 @@
             "items": {
               "$ref": "#/components/schemas/ConversationVoiceRewardModel"
             }
+          },
+          "post_call_webhooks": {
+            "$ref": "#/components/schemas/ConversationHistoryMetadataCommonModelPostCallWebhooks"
           },
           "cost_fiat": {
             "title": "Cost Fiat",
@@ -88473,6 +88635,193 @@
           }
         }
       },
+      "PostCallWebhookDelivery": {
+        "title": "PostCallWebhookDelivery",
+        "required": [
+          "status",
+          "reason",
+          "http_status_code",
+          "webhook_id",
+          "attempts",
+          "updated_at_unix_secs"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/PostCallWebhookDeliveryStatus"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/PostCallWebhookDeliveryReasonComposed"
+          },
+          "http_status_code": {
+            "title": "Http Status Code",
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The status code the endpoint answered with."
+          },
+          "webhook_id": {
+            "title": "Webhook Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The webhook the event is sent to; unset when none is configured."
+          },
+          "attempts": {
+            "title": "Attempts",
+            "type": "integer",
+            "description": "Number of the latest delivery attempt, including a retry skipped or failed before sending; 0 when the first attempt was skipped or failed before sending."
+          },
+          "updated_at_unix_secs": {
+            "title": "Updated At Unix Secs",
+            "type": "integer",
+            "description": "When this status was recorded."
+          }
+        }
+      },
+      "PostCallWebhookDeliveryReason": {
+        "title": "PostCallWebhookDeliveryReason",
+        "enum": [
+          "not_configured",
+          "webhook_disabled",
+          "webhook_auto_disabled",
+          "webhook_not_found",
+          "configuration_error",
+          "redaction_failed",
+          "persistent_session",
+          "no_audio",
+          "internal_error",
+          "timeout",
+          "connection_error",
+          "http_error",
+          "retry_queue_full"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostCallWebhookDeliveryReason",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "not_configured",
+              "name": "NotConfigured"
+            },
+            {
+              "value": "webhook_disabled",
+              "name": "WebhookDisabled"
+            },
+            {
+              "value": "webhook_auto_disabled",
+              "name": "WebhookAutoDisabled"
+            },
+            {
+              "value": "webhook_not_found",
+              "name": "WebhookNotFound"
+            },
+            {
+              "value": "configuration_error",
+              "name": "ConfigurationError"
+            },
+            {
+              "value": "redaction_failed",
+              "name": "RedactionFailed"
+            },
+            {
+              "value": "persistent_session",
+              "name": "PersistentSession"
+            },
+            {
+              "value": "no_audio",
+              "name": "NoAudio"
+            },
+            {
+              "value": "internal_error",
+              "name": "InternalError"
+            },
+            {
+              "value": "timeout",
+              "name": "Timeout"
+            },
+            {
+              "value": "connection_error",
+              "name": "ConnectionError"
+            },
+            {
+              "value": "http_error",
+              "name": "HttpError"
+            },
+            {
+              "value": "retry_queue_full",
+              "name": "RetryQueueFull"
+            }
+          ]
+        }
+      },
+      "PostCallWebhookDeliveryStatus": {
+        "title": "PostCallWebhookDeliveryStatus",
+        "enum": [
+          "delivered",
+          "retrying",
+          "failed",
+          "skipped"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostCallWebhookDeliveryStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "delivered",
+              "name": "Delivered"
+            },
+            {
+              "value": "retrying",
+              "name": "Retrying"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            },
+            {
+              "value": "skipped",
+              "name": "Skipped"
+            }
+          ]
+        }
+      },
+      "PostCallWebhookType": {
+        "title": "PostCallWebhookType",
+        "enum": [
+          "transcript",
+          "unredacted_transcript",
+          "audio",
+          "unredacted_audio"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostCallWebhookType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "transcript",
+              "name": "Transcript"
+            },
+            {
+              "value": "unredacted_transcript",
+              "name": "UnredactedTranscript"
+            },
+            {
+              "value": "audio",
+              "name": "Audio"
+            },
+            {
+              "value": "unredacted_audio",
+              "name": "UnredactedAudio"
+            }
+          ]
+        }
+      },
       "PostWorkspaceSecretRequest": {
         "title": "PostWorkspaceSecretRequest",
         "required": [
@@ -91808,6 +92157,12 @@
           },
           "knowledge_base_tool_info": {
             "$ref": "#/components/schemas/RagConfigInputKnowledgeBaseToolInfo"
+          },
+          "include_source_urls": {
+            "title": "Include Source Urls",
+            "type": "boolean",
+            "description": "When true, knowledge base content keeps its markdown links, and retrieved chunks from URL-sourced documents are annotated with the canonical page URL so the agent can cite it. When false, markdown links are replaced by their text.",
+            "default": false
           }
         }
       },
@@ -91885,6 +92240,12 @@
           },
           "knowledge_base_tool_info": {
             "$ref": "#/components/schemas/RagConfigInputKnowledgeBaseToolInfo"
+          },
+          "include_source_urls": {
+            "title": "Include Source Urls",
+            "type": "boolean",
+            "description": "When true, knowledge base content keeps its markdown links, and retrieved chunks from URL-sourced documents are annotated with the canonical page URL so the agent can cite it. When false, markdown links are replaced by their text.",
+            "default": false
           }
         }
       },
@@ -93426,7 +93787,7 @@
           "record_after_transfers": {
             "title": "Record After Transfers",
             "type": "boolean",
-            "description": "Keep recording after a call is transferred and add that audio to the call recording.",
+            "description": "Legacy per-receptionist switch for recording after a transfer, superseded by the workspace\u0027s agent-info record_after_transfers. Only read to seed that setting for agent info saved before it existed; changing it here has no effect.",
             "default": false
           },
           "procedures": {
@@ -99148,6 +99509,36 @@
           }
         }
       },
+      "SpeechEnginePublicJwk": {
+        "title": "SpeechEnginePublicJwk",
+        "required": [
+          "kid",
+          "pub"
+        ],
+        "type": "object",
+        "properties": {
+          "kid": {
+            "title": "Kid",
+            "type": "string",
+            "description": "Key identifier matching the JWT header \u0060kid\u0060."
+          },
+          "kty": {
+            "$ref": "#/components/schemas/AkpKty"
+          },
+          "alg": {
+            "$ref": "#/components/schemas/MlDsa44Alg"
+          },
+          "use": {
+            "$ref": "#/components/schemas/SigUse"
+          },
+          "pub": {
+            "title": "Pub",
+            "type": "string",
+            "description": "Base64url-encoded 1,312-byte ML-DSA-44 public key (NIST FIPS 204 / RFC 9964)."
+          }
+        },
+        "description": "RFC 9964 public AKP JWK for verifying upstream Speech Engine ML-DSA-44 JWTs."
+      },
       "SpeechEngineResponse": {
         "title": "SpeechEngineResponse",
         "required": [
@@ -99210,6 +99601,10 @@
           "auth": {
             "description": "Who may start a conversation with this speech engine",
             "$ref": "#/components/schemas/SpeechEngineAuthConfig"
+          },
+          "upstream_auth": {
+            "description": "Public ML-DSA-44 verification keys (RFC 9964 AKP JWKs) for authenticating inbound Speech Engine WebSocket connections from ElevenLabs via the \u0060X-ElevenLabs-Speech-Engine-Signature\u0060 ML-DSA-44 JWT header.",
+            "$ref": "#/components/schemas/SpeechEngineUpstreamAuthConfig"
           },
           "language": {
             "title": "Language",
@@ -99381,6 +99776,29 @@
           "updated_at_unix_secs": 1714086400,
           "voice_id": "UCaNsl8F6Xh4GALkVMLS"
         }
+      },
+      "SpeechEngineUpstreamAuthConfig": {
+        "title": "SpeechEngineUpstreamAuthConfig",
+        "type": "object",
+        "properties": {
+          "issuer": {
+            "title": "Issuer",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Expected JWT \u0060iss\u0060 claim for \u0060X-ElevenLabs-Speech-Engine-Signature\u0060 tokens minted by this stack for the workspace."
+          },
+          "keys": {
+            "title": "Keys",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpeechEnginePublicJwk"
+            },
+            "description": "Active ML-DSA-44 public JWKs (RFC 9964 \u0060kty: AKP\u0060) used to verify the ML-DSA-44 JWT carried in the \u0060X-ElevenLabs-Speech-Engine-Signature\u0060 header on inbound Speech Engine WebSocket connections."
+          }
+        },
+        "description": "Public verification metadata for authenticating inbound Speech Engine connections from ElevenLabs."
       },
       "SpeechHistoryItemResponseModel": {
         "title": "SpeechHistoryItemResponseModel",
@@ -104152,7 +104570,7 @@
             "items": {
               "type": "string"
             },
-            "description": "List of terms that should not trigger an interruption when spoken by the user (e.g. \u0027gotcha\u0027, \u0027understood\u0027). Uses case-insensitive exact matching."
+            "description": "Words or phrases a listener can say while the agent keeps speaking. A short utterance matches when it consists entirely of listed terms, including repetitions or combinations. Matching is case-insensitive. For example, listing \u0022okay\u0022 and \u0022got it\u0022 matches \u0022Okay, got it.\u0022"
           },
           "interruption_ignore_term_languages": {
             "title": "Interruption Ignore Term Languages",
@@ -122150,6 +122568,32 @@
           ]
         }
       },
+      "ConversationHistoryMetadataCommonModelPostCallWebhooks": {
+        "propertyNames": {
+          "$ref": "#/components/schemas/PostCallWebhookType"
+        },
+        "type": [
+          "object",
+          "null"
+        ],
+        "additionalProperties": {
+          "$ref": "#/components/schemas/PostCallWebhookDelivery"
+        },
+        "title": "Post Call Webhooks",
+        "description": "Delivery status of each post-call webhook event the conversation\u0027s webhook settings send. Unset until the conversation\u0027s post-call webhooks run, and for conversations from before this field was added.",
+        "x-client-original-nullable-union": {
+          "title": "Post Call Webhooks",
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ConversationHistoryMetadataCommonModelPostCallWebhooksAnyOf1"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Delivery status of each post-call webhook event the conversation\u0027s webhook settings send. Unset until the conversation\u0027s post-call webhooks run, and for conversations from before this field was added."
+        }
+      },
       "ConversationHistoryTranscriptCommonModelInputAgentMetadata": {
         "title": "AgentMetadata",
         "required": [
@@ -122310,6 +122754,14 @@
               "null",
               "string"
             ]
+          },
+          "language": {
+            "title": "Language",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Language of the message in this turn. Set on agent turns with generated speech, to the language the agent was speaking in."
           }
         },
         "x-client-original-nullable-union": {
@@ -122921,7 +123373,7 @@
             "items": {
               "type": "string"
             },
-            "description": "List of terms that should not trigger an interruption when spoken by the user (e.g. \u0027gotcha\u0027, \u0027understood\u0027). Uses case-insensitive exact matching."
+            "description": "Words or phrases a listener can say while the agent keeps speaking. A short utterance matches when it consists entirely of listed terms, including repetitions or combinations. Matching is case-insensitive. For example, listing \u0022okay\u0022 and \u0022got it\u0022 matches \u0022Okay, got it.\u0022"
           },
           "interruption_ignore_term_languages": {
             "title": "Interruption Ignore Term Languages",
@@ -130715,6 +131167,17 @@
           "description": "Configuration for Twilio\u0027s carrier-level answering machine detection (AMD). Omit or set to null to disable it. Ignored for non-Twilio providers and for inbound calls. The resulting verdict is delivered as its own \u0060answering_machine_detection\u0060 webhook event, which requires that event to be enabled on the workspace or agent webhook settings; it is not part of the conversation or the post-call webhook. Detection runs asynchronously so it never delays the start of the conversation, and the verdict can arrive at any point during the call -- with \u0060detect_message_end\u0060, even after it has ended. Twilio bills separately for AMD."
         }
       },
+      "PostCallWebhookDeliveryReasonComposed": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/PostCallWebhookDeliveryReason"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Why the webhook was skipped or its last attempt failed."
+      },
       "ProcedureAtVersionResponseModelVisibility": {
         "title": "ProcedureVisibility",
         "required": [
@@ -132191,6 +132654,14 @@
           },
           "knowledge_base_tool_info": {
             "$ref": "#/components/schemas/RagConfigInputKnowledgeBaseToolInfo"
+          },
+          "include_source_urls": {
+            "title": "Include Source Urls",
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "When true, knowledge base content keeps its markdown links, and retrieved chunks from URL-sourced documents are annotated with the canonical page URL so the agent can cite it. When false, markdown links are replaced by their text."
           }
         },
         "description": "Configuration for RAG",
@@ -132422,6 +132893,14 @@
           },
           "knowledge_base_tool_info": {
             "$ref": "#/components/schemas/RagConfigInputKnowledgeBaseToolInfo"
+          },
+          "include_source_urls": {
+            "title": "Include Source Urls",
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "When true, knowledge base content keeps its markdown links, and retrieved chunks from URL-sourced documents are annotated with the canonical page URL so the agent can cite it. When false, markdown links are replaced by their text."
           }
         },
         "description": "Configuration for RAG",
@@ -133371,7 +133850,7 @@
           "record_after_transfers": {
             "title": "Record After Transfers",
             "type": "boolean",
-            "description": "Keep recording after a call is transferred and add that audio to the call recording."
+            "description": "Legacy per-receptionist switch for recording after a transfer, superseded by the workspace\u0027s agent-info record_after_transfers. Only read to seed that setting for agent info saved before it existed; changing it here has no effect."
           },
           "enable_secure_mode": {
             "title": "Enable Secure Mode",
@@ -138758,7 +139237,7 @@
             "items": {
               "type": "string"
             },
-            "description": "List of terms that should not trigger an interruption when spoken by the user (e.g. \u0027gotcha\u0027, \u0027understood\u0027). Uses case-insensitive exact matching."
+            "description": "Words or phrases a listener can say while the agent keeps speaking. A short utterance matches when it consists entirely of listed terms, including repetitions or combinations. Matching is case-insensitive. For example, listing \u0022okay\u0022 and \u0022got it\u0022 matches \u0022Okay, got it.\u0022"
           },
           "interruption_ignore_term_languages": {
             "title": "Interruption Ignore Term Languages",
@@ -148306,6 +148785,100 @@
           }
         ]
       },
+      "BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostVoiceChangerMode": {
+        "examples": [
+          "singing"
+        ],
+        "title": "Voice Changer Mode",
+        "enum": [
+          "speech",
+          "singing"
+        ],
+        "type": "string",
+        "description": "Only usable with Voice Changer v2 models. \u0022speech\u0022 matches the source register to the voice; \u0022singing\u0022 keeps the sung key (octave lock) and renders with the singing model.",
+        "x-ms-enum": {
+          "name": "BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostVoiceChangerMode",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "speech",
+              "name": "Speech"
+            },
+            {
+              "value": "singing",
+              "name": "Singing"
+            }
+          ]
+        }
+      },
+      "BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccent": {
+        "examples": [
+          "british"
+        ],
+        "title": "Target Accent",
+        "description": "Only usable with Voice Changer v2 models. An accent to apply instead of the target voice\u0027s own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.",
+        "anyOf": [
+          {
+            "examples": [
+              "british"
+            ],
+            "title": "Target Accent",
+            "enum": [
+              "american",
+              "british",
+              "australian",
+              "canadian",
+              "indian",
+              "nigerian",
+              "scottish",
+              "south_african"
+            ],
+            "type": "string",
+            "description": "Only usable with Voice Changer v2 models. An accent to apply instead of the target voice\u0027s own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.",
+            "x-ms-enum": {
+              "name": "BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccent",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "american",
+                  "name": "American"
+                },
+                {
+                  "value": "british",
+                  "name": "British"
+                },
+                {
+                  "value": "australian",
+                  "name": "Australian"
+                },
+                {
+                  "value": "canadian",
+                  "name": "Canadian"
+                },
+                {
+                  "value": "indian",
+                  "name": "Indian"
+                },
+                {
+                  "value": "nigerian",
+                  "name": "Nigerian"
+                },
+                {
+                  "value": "scottish",
+                  "name": "Scottish"
+                },
+                {
+                  "value": "south_african",
+                  "name": "SouthAfrican"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "BodyVoiceChangerV1VoiceChangerVoiceIdPostFileFormat": {
         "examples": [
           "pcm_s16le_16",
@@ -148337,6 +148910,100 @@
                 {
                   "value": "other",
                   "name": "Other"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "BodyVoiceChangerV1VoiceChangerVoiceIdPostVoiceChangerMode": {
+        "examples": [
+          "singing"
+        ],
+        "title": "Voice Changer Mode",
+        "enum": [
+          "speech",
+          "singing"
+        ],
+        "type": "string",
+        "description": "Only usable with Voice Changer v2 models. \u0022speech\u0022 matches the source register to the voice; \u0022singing\u0022 keeps the sung key (octave lock) and renders with the singing model.",
+        "x-ms-enum": {
+          "name": "BodyVoiceChangerV1VoiceChangerVoiceIdPostVoiceChangerMode",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "speech",
+              "name": "Speech"
+            },
+            {
+              "value": "singing",
+              "name": "Singing"
+            }
+          ]
+        }
+      },
+      "BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccent": {
+        "examples": [
+          "british"
+        ],
+        "title": "Target Accent",
+        "description": "Only usable with Voice Changer v2 models. An accent to apply instead of the target voice\u0027s own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.",
+        "anyOf": [
+          {
+            "examples": [
+              "british"
+            ],
+            "title": "Target Accent",
+            "enum": [
+              "american",
+              "british",
+              "australian",
+              "canadian",
+              "indian",
+              "nigerian",
+              "scottish",
+              "south_african"
+            ],
+            "type": "string",
+            "description": "Only usable with Voice Changer v2 models. An accent to apply instead of the target voice\u0027s own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.",
+            "x-ms-enum": {
+              "name": "BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccent",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "american",
+                  "name": "American"
+                },
+                {
+                  "value": "british",
+                  "name": "British"
+                },
+                {
+                  "value": "australian",
+                  "name": "Australian"
+                },
+                {
+                  "value": "canadian",
+                  "name": "Canadian"
+                },
+                {
+                  "value": "indian",
+                  "name": "Indian"
+                },
+                {
+                  "value": "nigerian",
+                  "name": "Nigerian"
+                },
+                {
+                  "value": "scottish",
+                  "name": "Scottish"
+                },
+                {
+                  "value": "south_african",
+                  "name": "SouthAfrican"
                 }
               ]
             }
@@ -158420,6 +159087,63 @@
             {
               "value": "failed",
               "name": "Failed"
+            }
+          ]
+        }
+      },
+      "AkpKty": {
+        "title": "Kty",
+        "enum": [
+          "AKP"
+        ],
+        "type": "string",
+        "description": "JSON Web Key type (RFC 9964 Algorithm Key Pair).",
+        "x-client-original-const": "AKP",
+        "x-ms-enum": {
+          "name": "AkpKty",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "AKP",
+              "name": "Akp"
+            }
+          ]
+        }
+      },
+      "MlDsa44Alg": {
+        "title": "Alg",
+        "enum": [
+          "ML-DSA-44"
+        ],
+        "type": "string",
+        "description": "JWT signing algorithm (NIST FIPS 204 / RFC 9964).",
+        "x-client-original-const": "ML-DSA-44",
+        "x-ms-enum": {
+          "name": "MlDsa44Alg",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ML-DSA-44",
+              "name": "MlDsa44"
+            }
+          ]
+        }
+      },
+      "SigUse": {
+        "title": "Use",
+        "enum": [
+          "sig"
+        ],
+        "type": "string",
+        "description": "Public key use.",
+        "x-client-original-const": "sig",
+        "x-ms-enum": {
+          "name": "SigUse",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "sig",
+              "name": "Sig"
             }
           ]
         }
@@ -188044,7 +188768,7 @@
               "per_resource_timezones": {
                 "title": "Per Resource Timezones",
                 "type": "boolean",
-                "description": "Whether to offer a working_hours timezone, set from the workspace\u0027s enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.",
+                "description": "Whether to offer an operating_hours timezone, set from the workspace\u0027s enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.",
                 "default": false
               }
             },
@@ -188083,7 +188807,7 @@
               "per_resource_timezones": {
                 "title": "Per Resource Timezones",
                 "type": "boolean",
-                "description": "Whether to offer a working_hours timezone, set from the workspace\u0027s enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.",
+                "description": "Whether to offer an operating_hours timezone, set from the workspace\u0027s enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.",
                 "default": false
               }
             },
@@ -188191,7 +188915,7 @@
               "per_resource_timezones": {
                 "title": "Per Resource Timezones",
                 "type": "boolean",
-                "description": "Whether to offer an available_hours timezone, set from the workspace\u0027s enable_per_resource_timezones.",
+                "description": "Whether to offer an operating_hours timezone, set from the workspace\u0027s enable_per_resource_timezones.",
                 "default": false
               }
             },
@@ -188230,7 +188954,7 @@
               "per_resource_timezones": {
                 "title": "Per Resource Timezones",
                 "type": "boolean",
-                "description": "Whether to offer an available_hours timezone, set from the workspace\u0027s enable_per_resource_timezones.",
+                "description": "Whether to offer an operating_hours timezone, set from the workspace\u0027s enable_per_resource_timezones.",
                 "default": false
               }
             },
@@ -207073,39 +207797,6 @@
       },
       "description": "Cost of running post-call analysis on this conversation.\nPresent once an analysis pass has run, billed or not."
     },
-    "Annotations": {
-      "title": "Annotations",
-      "type": "object",
-      "properties": {
-        "audience": {
-          "title": "Audience",
-          "type": [
-            "null",
-            "array"
-          ],
-          "items": {
-            "$ref": "#/components/schemas/AnnotationsAudienceItem"
-          }
-        },
-        "priority": {
-          "title": "Priority",
-          "maximum": 1.0,
-          "minimum": 0.0,
-          "type": [
-            "null",
-            "number"
-          ]
-        },
-        "lastModified": {
-          "title": "Lastmodified",
-          "type": [
-            "null",
-            "string"
-          ]
-        }
-      },
-      "description": "Optional annotations the client can use to inform how objects are used or displayed."
-    },
     "AnswerKnowledgeGapParams": {
       "title": "AnswerKnowledgeGapParams",
       "type": "object",
@@ -207779,34 +208470,6 @@
         }
       }
     },
-    "AudioContent": {
-      "title": "AudioContent",
-      "required": [
-        "data",
-        "mimeType"
-      ],
-      "type": "object",
-      "properties": {
-        "type": {
-          "$ref": "#/components/schemas/AudioType"
-        },
-        "data": {
-          "title": "Data",
-          "type": "string"
-        },
-        "mimeType": {
-          "title": "Mimetype",
-          "type": "string"
-        },
-        "annotations": {
-          "$ref": "#/components/schemas/AudioContentAnnotations"
-        },
-        "_meta": {
-          "$ref": "#/components/schemas/AudioContentMetaProperty"
-        }
-      },
-      "description": "Audio provided to or from an LLM."
-    },
     "AudioNativeProjectSettingsResponseModel": {
       "title": "AudioNativeProjectSettingsResponseModel",
       "required": [
@@ -207908,7 +208571,7 @@
           ]
         },
         "type": {
-          "$ref": "#/components/schemas/AudioSchemaType"
+          "$ref": "#/components/schemas/AudioType"
         }
       },
       "additionalProperties": false
@@ -208312,35 +208975,6 @@
           "$ref": "#/components/schemas/BinaryMode"
         }
       }
-    },
-    "BlobResourceContents": {
-      "title": "BlobResourceContents",
-      "required": [
-        "uri",
-        "blob"
-      ],
-      "type": "object",
-      "properties": {
-        "uri": {
-          "title": "Uri",
-          "type": "string"
-        },
-        "mimeType": {
-          "title": "Mimetype",
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "_meta": {
-          "$ref": "#/components/schemas/BlobResourceContentsMetaProperty"
-        },
-        "blob": {
-          "title": "Blob",
-          "type": "string"
-        }
-      },
-      "description": "Binary contents of a resource."
     },
     "BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost": {
       "title": "Body_Regenerate_Dubbing_Target_v1_dubbing_project__project_id__language__language_id__transcript_regenerate_post",
@@ -210634,6 +211268,14 @@
             "null",
             "string"
           ]
+        },
+        "language": {
+          "title": "Language",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Language of the message in this turn. Set on agent turns with generated speech, to the language the agent was speaking in."
         }
       }
     },
@@ -210668,7 +211310,7 @@
         "per_resource_timezones": {
           "title": "Per Resource Timezones",
           "type": "boolean",
-          "description": "Whether to offer an available_hours timezone, set from the workspace\u0027s enable_per_resource_timezones.",
+          "description": "Whether to offer an operating_hours timezone, set from the workspace\u0027s enable_per_resource_timezones.",
           "default": false
         }
       }
@@ -210889,7 +211531,7 @@
         "per_resource_timezones": {
           "title": "Per Resource Timezones",
           "type": "boolean",
-          "description": "Whether to offer a working_hours timezone, set from the workspace\u0027s enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.",
+          "description": "Whether to offer an operating_hours timezone, set from the workspace\u0027s enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.",
           "default": false
         }
       },
@@ -212679,28 +213321,6 @@
       },
       "additionalProperties": false,
       "description": "Overrides for the voice\u0027s saved settings, applied to one generation."
-    },
-    "EmbeddedResource": {
-      "title": "EmbeddedResource",
-      "required": [
-        "resource"
-      ],
-      "type": "object",
-      "properties": {
-        "type": {
-          "$ref": "#/components/schemas/ResourceType"
-        },
-        "resource": {
-          "$ref": "#/components/schemas/EmbeddedResourceResource"
-        },
-        "annotations": {
-          "$ref": "#/components/schemas/AudioContentAnnotations"
-        },
-        "_meta": {
-          "$ref": "#/components/schemas/EmbeddedResourceMetaProperty"
-        }
-      },
-      "description": "The contents of a resource, embedded into a prompt or tool call result.\n\nIt is up to the client how best to render embedded resources for the benefit\nof the LLM and/or the user."
     },
     "EndCallToolConfig": {
       "title": "EndCallToolConfig",
@@ -214816,34 +215436,6 @@
           }
         }
       }
-    },
-    "ImageContent": {
-      "title": "ImageContent",
-      "required": [
-        "data",
-        "mimeType"
-      ],
-      "type": "object",
-      "properties": {
-        "type": {
-          "$ref": "#/components/schemas/ImageContentType"
-        },
-        "data": {
-          "title": "Data",
-          "type": "string"
-        },
-        "mimeType": {
-          "title": "Mimetype",
-          "type": "string"
-        },
-        "annotations": {
-          "$ref": "#/components/schemas/AudioContentAnnotations"
-        },
-        "_meta": {
-          "$ref": "#/components/schemas/ImageContentMetaProperty"
-        }
-      },
-      "description": "An image provided to or from an LLM."
     },
     "ImageSchema": {
       "title": "ImageSchema",
@@ -219475,6 +220067,14 @@
         },
         "knowledge_base_tool_info": {
           "$ref": "#/components/schemas/RagConfigInputKnowledgeBaseToolInfo"
+        },
+        "include_source_urls": {
+          "title": "Include Source Urls",
+          "type": [
+            "null",
+            "boolean"
+          ],
+          "description": "When true, knowledge base content keeps its markdown links, and retrieved chunks from URL-sourced documents are annotated with the canonical page URL so the agent can cite it. When false, markdown links are replaced by their text."
         }
       }
     },
@@ -219549,6 +220149,14 @@
         },
         "knowledge_base_tool_info": {
           "$ref": "#/components/schemas/RagConfigInputKnowledgeBaseToolInfo"
+        },
+        "include_source_urls": {
+          "title": "Include Source Urls",
+          "type": [
+            "null",
+            "boolean"
+          ],
+          "description": "When true, knowledge base content keeps its markdown links, and retrieved chunks from URL-sourced documents are annotated with the canonical page URL so the agent can cite it. When false, markdown links are replaced by their text."
         }
       }
     },
@@ -219713,7 +220321,7 @@
         "record_after_transfers": {
           "title": "Record After Transfers",
           "type": "boolean",
-          "description": "Keep recording after a call is transferred and add that audio to the call recording."
+          "description": "Legacy per-receptionist switch for recording after a transfer, superseded by the workspace\u0027s agent-info record_after_transfers. Only read to seed that setting for agent info saved before it existed; changing it here has no effect."
         },
         "enable_secure_mode": {
           "title": "Enable Secure Mode",
@@ -220087,72 +220695,6 @@
         }
       },
       "description": "Wrapper for anyOf/allOf composition constraints scoped to required fields."
-    },
-    "ResourceLink": {
-      "title": "ResourceLink",
-      "required": [
-        "name",
-        "uri"
-      ],
-      "type": "object",
-      "properties": {
-        "name": {
-          "title": "Name",
-          "type": "string"
-        },
-        "title": {
-          "title": "Title",
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "uri": {
-          "title": "Uri",
-          "type": "string"
-        },
-        "description": {
-          "title": "Description",
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "mimeType": {
-          "title": "Mimetype",
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "size": {
-          "title": "Size",
-          "type": [
-            "null",
-            "integer"
-          ]
-        },
-        "icons": {
-          "title": "Icons",
-          "type": [
-            "null",
-            "array"
-          ],
-          "items": {
-            "$ref": "#/components/schemas/Icon"
-          }
-        },
-        "annotations": {
-          "$ref": "#/components/schemas/AudioContentAnnotations"
-        },
-        "_meta": {
-          "$ref": "#/components/schemas/ResourceLinkMetaProperty"
-        },
-        "type": {
-          "$ref": "#/components/schemas/ResourceLinkType"
-        }
-      },
-      "description": "A resource that the server is capable of reading, included in a prompt or tool call result.\n\nNote: resource links returned by tools are not guaranteed to appear in the results of \u0060resources/list\u0060 requests."
     },
     "ResponseConversationErrorType": {
       "title": "ResponseConversationErrorType",
@@ -223728,29 +224270,6 @@
         }
       }
     },
-    "TextContent": {
-      "title": "TextContent",
-      "required": [
-        "text"
-      ],
-      "type": "object",
-      "properties": {
-        "type": {
-          "$ref": "#/components/schemas/TextContentType"
-        },
-        "text": {
-          "title": "Text",
-          "type": "string"
-        },
-        "annotations": {
-          "$ref": "#/components/schemas/AudioContentAnnotations"
-        },
-        "_meta": {
-          "$ref": "#/components/schemas/TextContentMetaProperty"
-        }
-      },
-      "description": "Text provided to or from an LLM."
-    },
     "TextContentPart": {
       "title": "TextContentPart",
       "required": [
@@ -223768,35 +224287,6 @@
         }
       },
       "additionalProperties": false
-    },
-    "TextResourceContents": {
-      "title": "TextResourceContents",
-      "required": [
-        "uri",
-        "text"
-      ],
-      "type": "object",
-      "properties": {
-        "uri": {
-          "title": "Uri",
-          "type": "string"
-        },
-        "mimeType": {
-          "title": "Mimetype",
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "_meta": {
-          "$ref": "#/components/schemas/TextResourceContentsMetaProperty"
-        },
-        "text": {
-          "title": "Text",
-          "type": "string"
-        }
-      },
-      "description": "Text contents of a resource."
     },
     "TicketAiAgentAssigneeRequest": {
       "title": "TicketAIAgentAssigneeRequest",
@@ -225479,7 +225969,7 @@
           "items": {
             "type": "string"
           },
-          "description": "List of terms that should not trigger an interruption when spoken by the user (e.g. \u0027gotcha\u0027, \u0027understood\u0027). Uses case-insensitive exact matching."
+          "description": "Words or phrases a listener can say while the agent keeps speaking. A short utterance matches when it consists entirely of listed terms, including repetitions or combinations. Matching is case-insensitive. For example, listing \u0022okay\u0022 and \u0022got it\u0022 matches \u0022Okay, got it.\u0022"
         },
         "interruption_ignore_term_languages": {
           "title": "Interruption Ignore Term Languages",
@@ -225880,7 +226370,7 @@
         "per_resource_timezones": {
           "title": "Per Resource Timezones",
           "type": "boolean",
-          "description": "Whether to offer an available_hours timezone, set from the workspace\u0027s enable_per_resource_timezones.",
+          "description": "Whether to offer an operating_hours timezone, set from the workspace\u0027s enable_per_resource_timezones.",
           "default": false
         }
       }
@@ -225997,7 +226487,7 @@
         "per_resource_timezones": {
           "title": "Per Resource Timezones",
           "type": "boolean",
-          "description": "Whether to offer a working_hours timezone, set from the workspace\u0027s enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.",
+          "description": "Whether to offer an operating_hours timezone, set from the workspace\u0027s enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.",
           "default": false
         }
       },
@@ -229622,52 +230112,6 @@
           }
         ],
         "description": "User overrides applied on top of the base api_schema"
-      }
-    },
-    "AudioContentAnnotations": {
-      "title": "Annotations",
-      "type": [
-        "object",
-        "null"
-      ],
-      "properties": {
-        "audience": {
-          "title": "Audience",
-          "type": [
-            "null",
-            "array"
-          ],
-          "items": {
-            "$ref": "#/components/schemas/AnnotationsAudienceItem"
-          }
-        },
-        "priority": {
-          "title": "Priority",
-          "maximum": 1.0,
-          "minimum": 0.0,
-          "type": [
-            "null",
-            "number"
-          ]
-        },
-        "lastModified": {
-          "title": "Lastmodified",
-          "type": [
-            "null",
-            "string"
-          ]
-        }
-      },
-      "description": "Optional annotations the client can use to inform how objects are used or displayed.",
-      "x-client-original-nullable-union": {
-        "anyOf": [
-          {
-            "$ref": "#/components/schemas/Annotations"
-          },
-          {
-            "type": "null"
-          }
-        ]
       }
     },
     "AudioWithTimestampsResponseModelAlignment": {
@@ -234511,6 +234955,14 @@
             "null",
             "string"
           ]
+        },
+        "language": {
+          "title": "Language",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Language of the message in this turn. Set on agent turns with generated speech, to the language the agent was speaking in."
         }
       },
       "x-client-original-nullable-union": {
@@ -234754,6 +235206,14 @@
             "null",
             "string"
           ]
+        },
+        "language": {
+          "title": "Language",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Language of the message in this turn. Set on agent turns with generated speech, to the language the agent was speaking in."
         }
       },
       "x-client-original-nullable-union": {
@@ -235024,7 +235484,7 @@
           "items": {
             "type": "string"
           },
-          "description": "List of terms that should not trigger an interruption when spoken by the user (e.g. \u0027gotcha\u0027, \u0027understood\u0027). Uses case-insensitive exact matching."
+          "description": "Words or phrases a listener can say while the agent keeps speaking. A short utterance matches when it consists entirely of listed terms, including repetitions or combinations. Matching is case-insensitive. For example, listing \u0022okay\u0022 and \u0022got it\u0022 matches \u0022Okay, got it.\u0022"
         },
         "interruption_ignore_term_languages": {
           "title": "Interruption Ignore Term Languages",
@@ -235629,63 +236089,6 @@
         }
       ],
       "description": "Include to send the generation\u0027s result to the workspace\u0027s configured flows webhooks once it completes or fails. The webhook payload matches the terminal response of the corresponding GET endpoint."
-    },
-    "EmbeddedResourceResource": {
-      "title": "Resource",
-      "anyOf": [
-        {
-          "$ref": "#/components/schemas/TextResourceContents"
-        },
-        {
-          "$ref": "#/components/schemas/BlobResourceContents"
-        }
-      ]
-    },
-    "EmbeddedResourceAnnotations": {
-      "title": "Annotations",
-      "type": [
-        "object",
-        "null"
-      ],
-      "properties": {
-        "audience": {
-          "title": "Audience",
-          "type": [
-            "null",
-            "array"
-          ],
-          "items": {
-            "$ref": "#/components/schemas/AnnotationsAudienceItem"
-          }
-        },
-        "priority": {
-          "title": "Priority",
-          "maximum": 1.0,
-          "minimum": 0.0,
-          "type": [
-            "null",
-            "number"
-          ]
-        },
-        "lastModified": {
-          "title": "Lastmodified",
-          "type": [
-            "null",
-            "string"
-          ]
-        }
-      },
-      "description": "Optional annotations the client can use to inform how objects are used or displayed.",
-      "x-client-original-nullable-union": {
-        "anyOf": [
-          {
-            "$ref": "#/components/schemas/Annotations"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      }
     },
     "ExotelWarmTransferConfigOutputTransferDestination": {
       "title": "Transfer Destination",
@@ -237207,52 +237610,6 @@
         }
       ],
       "description": "Simulate the test as if the conversation originated from this channel."
-    },
-    "ImageContentAnnotations": {
-      "title": "Annotations",
-      "type": [
-        "object",
-        "null"
-      ],
-      "properties": {
-        "audience": {
-          "title": "Audience",
-          "type": [
-            "null",
-            "array"
-          ],
-          "items": {
-            "$ref": "#/components/schemas/AnnotationsAudienceItem"
-          }
-        },
-        "priority": {
-          "title": "Priority",
-          "maximum": 1.0,
-          "minimum": 0.0,
-          "type": [
-            "null",
-            "number"
-          ]
-        },
-        "lastModified": {
-          "title": "Lastmodified",
-          "type": [
-            "null",
-            "string"
-          ]
-        }
-      },
-      "description": "Optional annotations the client can use to inform how objects are used or displayed.",
-      "x-client-original-nullable-union": {
-        "anyOf": [
-          {
-            "$ref": "#/components/schemas/Annotations"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      }
     },
     "IssuePriorityChangeResponseModelPriority": {
       "anyOf": [
@@ -239788,52 +240145,6 @@
         "description": "The reseller-managed subscription, when this workspace has one. None means the reseller sells nothing here: no tier is assigned yet, or the workspace pays for its own subscription (see charge_customer)."
       }
     },
-    "ResourceLinkAnnotations": {
-      "title": "Annotations",
-      "type": [
-        "object",
-        "null"
-      ],
-      "properties": {
-        "audience": {
-          "title": "Audience",
-          "type": [
-            "null",
-            "array"
-          ],
-          "items": {
-            "$ref": "#/components/schemas/AnnotationsAudienceItem"
-          }
-        },
-        "priority": {
-          "title": "Priority",
-          "maximum": 1.0,
-          "minimum": 0.0,
-          "type": [
-            "null",
-            "number"
-          ]
-        },
-        "lastModified": {
-          "title": "Lastmodified",
-          "type": [
-            "null",
-            "string"
-          ]
-        }
-      },
-      "description": "Optional annotations the client can use to inform how objects are used or displayed.",
-      "x-client-original-nullable-union": {
-        "anyOf": [
-          {
-            "$ref": "#/components/schemas/Annotations"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      }
-    },
     "ResponseUnitTestModelFromConversationMetadata": {
       "title": "TestFromConversationMetadata",
       "required": [
@@ -240877,52 +241188,6 @@
           }
         ],
         "description": "Configuration for Twilio\u0027s carrier-level answering machine detection (AMD). Omit or set to null to disable it. Ignored for non-Twilio providers and for inbound calls. The resulting verdict is delivered as its own \u0060answering_machine_detection\u0060 webhook event, which requires that event to be enabled on the workspace or agent webhook settings; it is not part of the conversation or the post-call webhook. Detection runs asynchronously so it never delays the start of the conversation, and the verdict can arrive at any point during the call -- with \u0060detect_message_end\u0060, even after it has ended. Twilio bills separately for AMD."
-      }
-    },
-    "TextContentAnnotations": {
-      "title": "Annotations",
-      "type": [
-        "object",
-        "null"
-      ],
-      "properties": {
-        "audience": {
-          "title": "Audience",
-          "type": [
-            "null",
-            "array"
-          ],
-          "items": {
-            "$ref": "#/components/schemas/AnnotationsAudienceItem"
-          }
-        },
-        "priority": {
-          "title": "Priority",
-          "maximum": 1.0,
-          "minimum": 0.0,
-          "type": [
-            "null",
-            "number"
-          ]
-        },
-        "lastModified": {
-          "title": "Lastmodified",
-          "type": [
-            "null",
-            "string"
-          ]
-        }
-      },
-      "description": "Optional annotations the client can use to inform how objects are used or displayed.",
-      "x-client-original-nullable-union": {
-        "anyOf": [
-          {
-            "$ref": "#/components/schemas/Annotations"
-          },
-          {
-            "type": "null"
-          }
-        ]
       }
     },
     "TicketAssigneeChangedEventResponseAuthor": {
@@ -243392,20 +243657,6 @@
         "$ref": "#/components/schemas/ApiIntegrationWebhookOverridesRequestHeadersAdditionalProperties"
       }
     },
-    "AudioContentMeta": {
-      "title": "Meta",
-      "type": [
-        "null",
-        "object"
-      ]
-    },
-    "BlobResourceContentsMeta": {
-      "title": "Meta",
-      "type": [
-        "null",
-        "object"
-      ]
-    },
     "BodyCreateDubbingLanguageTargetV1DubbingProjectProjectIdLanguagePostTranslations": {
       "title": "Translations",
       "maxProperties": 20000,
@@ -243925,13 +244176,6 @@
       ],
       "description": "A dictionary of dynamic variable placeholders and their values"
     },
-    "EmbeddedResourceMeta": {
-      "title": "Meta",
-      "type": [
-        "null",
-        "object"
-      ]
-    },
     "EndProcedureToolConfigProcedures": {
       "title": "Procedures",
       "type": "object",
@@ -244059,13 +244303,6 @@
       "title": "Dynamic Variables",
       "type": "object",
       "description": "Dynamic variables to replace in the agent config during testing"
-    },
-    "ImageContentMeta": {
-      "title": "Meta",
-      "type": [
-        "null",
-        "object"
-      ]
     },
     "InboundSipTrunkConfigRequestModelAttributesToHeaders": {
       "title": "Attributes To Headers",
@@ -244568,13 +244805,6 @@
       },
       "description": "Your own key-value pairs for the workspace."
     },
-    "ResourceLinkMeta": {
-      "title": "Meta",
-      "type": [
-        "null",
-        "object"
-      ]
-    },
     "ResourceMetadataResponseModelRoleToGroupIds": {
       "title": "Role To Group Ids",
       "type": "object",
@@ -244753,20 +244983,6 @@
         "$ref": "#/components/schemas/TemplateOutput"
       },
       "description": "The run\u0027s outputs, keyed by output port id. Each is a \u0060TemplateOutput\u0060 discriminated on \u0060type\u0060, the \u0060type\u0060 of its port\u0027s \u0060content_schema\u0060."
-    },
-    "TextContentMeta": {
-      "title": "Meta",
-      "type": [
-        "null",
-        "object"
-      ]
-    },
-    "TextResourceContentsMeta": {
-      "title": "Meta",
-      "type": [
-        "null",
-        "object"
-      ]
     },
     "ToolInputSchema": {
       "title": "Inputschema",
@@ -245672,61 +245888,12 @@
         }
       }
     },
-    "AudioContentMetaProperty": {
-      "title": "Meta",
-      "type": [
-        "null",
-        "object"
-      ]
-    },
-    "BlobResourceContentsMetaProperty": {
-      "title": "Meta",
-      "type": [
-        "null",
-        "object"
-      ]
-    },
-    "EmbeddedResourceMetaProperty": {
-      "title": "Meta",
-      "type": [
-        "null",
-        "object"
-      ]
-    },
-    "ImageContentMetaProperty": {
-      "title": "Meta",
-      "type": [
-        "null",
-        "object"
-      ]
-    },
     "OTelAttributeValueProperty": {
       "title": "Value",
       "type": "object",
       "additionalProperties": {
         "$ref": "#/components/schemas/OTelAttributeValueAdditionalProperties"
       }
-    },
-    "ResourceLinkMetaProperty": {
-      "title": "Meta",
-      "type": [
-        "null",
-        "object"
-      ]
-    },
-    "TextContentMetaProperty": {
-      "title": "Meta",
-      "type": [
-        "null",
-        "object"
-      ]
-    },
-    "TextResourceContentsMetaProperty": {
-      "title": "Meta",
-      "type": [
-        "null",
-        "object"
-      ]
     },
     "AddOperatorType": {
       "title": "Type",
@@ -246178,27 +246345,6 @@
         ]
       }
     },
-    "AnnotationsAudienceItem": {
-      "enum": [
-        "user",
-        "assistant"
-      ],
-      "type": "string",
-      "x-ms-enum": {
-        "name": "AnnotationsAudienceItem",
-        "modelAsString": false,
-        "values": [
-          {
-            "value": "user",
-            "name": "User"
-          },
-          {
-            "value": "assistant",
-            "name": "Assistant"
-          }
-        ]
-      }
-    },
     "AnswerKnowledgeGapSmbToolType": {
       "title": "Smb Tool Type",
       "enum": [
@@ -246298,24 +246444,6 @@
       "x-client-original-const": "audio",
       "x-ms-enum": {
         "name": "AudioType",
-        "modelAsString": false,
-        "values": [
-          {
-            "value": "audio",
-            "name": "Audio"
-          }
-        ]
-      }
-    },
-    "AudioSchemaType": {
-      "title": "Type",
-      "enum": [
-        "audio"
-      ],
-      "type": "string",
-      "x-client-original-const": "audio",
-      "x-ms-enum": {
-        "name": "AudioSchemaType",
         "modelAsString": false,
         "values": [
           {
@@ -247444,24 +247572,6 @@
         ]
       }
     },
-    "ResourceType": {
-      "title": "Type",
-      "enum": [
-        "resource"
-      ],
-      "type": "string",
-      "x-client-original-const": "resource",
-      "x-ms-enum": {
-        "name": "ResourceType",
-        "modelAsString": false,
-        "values": [
-          {
-            "value": "resource",
-            "name": "Resource"
-          }
-        ]
-      }
-    },
     "EndCallSystemToolType": {
       "title": "System Tool Type",
       "enum": [
@@ -247975,24 +248085,6 @@
           {
             "value": "get_workspace_plan",
             "name": "GetWorkspacePlan"
-          }
-        ]
-      }
-    },
-    "ImageContentType": {
-      "title": "Type",
-      "enum": [
-        "image"
-      ],
-      "type": "string",
-      "x-client-original-const": "image",
-      "x-ms-enum": {
-        "name": "ImageContentType",
-        "modelAsString": false,
-        "values": [
-          {
-            "value": "image",
-            "name": "Image"
           }
         ]
       }
@@ -249326,24 +249418,6 @@
         ]
       }
     },
-    "ResourceLinkType": {
-      "title": "Type",
-      "enum": [
-        "resource_link"
-      ],
-      "type": "string",
-      "x-client-original-const": "resource_link",
-      "x-ms-enum": {
-        "name": "ResourceLinkType",
-        "modelAsString": false,
-        "values": [
-          {
-            "value": "resource_link",
-            "name": "ResourceLink"
-          }
-        ]
-      }
-    },
     "ResponseUnitTestModelType": {
       "title": "Type",
       "enum": [
@@ -249986,24 +250060,6 @@
       "x-client-original-const": "text",
       "x-ms-enum": {
         "name": "TextBlockType",
-        "modelAsString": false,
-        "values": [
-          {
-            "value": "text",
-            "name": "Text"
-          }
-        ]
-      }
-    },
-    "TextContentType": {
-      "title": "Type",
-      "enum": [
-        "text"
-      ],
-      "type": "string",
-      "x-client-original-const": "text",
-      "x-ms-enum": {
-        "name": "TextContentType",
         "modelAsString": false,
         "values": [
           {
@@ -262276,7 +262332,7 @@
         "per_resource_timezones": {
           "title": "Per Resource Timezones",
           "type": "boolean",
-          "description": "Whether to offer a working_hours timezone, set from the workspace\u0027s enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.",
+          "description": "Whether to offer an operating_hours timezone, set from the workspace\u0027s enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.",
           "default": false
         }
       },
@@ -262308,7 +262364,7 @@
         "per_resource_timezones": {
           "title": "Per Resource Timezones",
           "type": "boolean",
-          "description": "Whether to offer a working_hours timezone, set from the workspace\u0027s enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.",
+          "description": "Whether to offer an operating_hours timezone, set from the workspace\u0027s enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.",
           "default": false
         }
       },
@@ -262395,7 +262451,7 @@
         "per_resource_timezones": {
           "title": "Per Resource Timezones",
           "type": "boolean",
-          "description": "Whether to offer an available_hours timezone, set from the workspace\u0027s enable_per_resource_timezones.",
+          "description": "Whether to offer an operating_hours timezone, set from the workspace\u0027s enable_per_resource_timezones.",
           "default": false
         }
       },
@@ -262427,7 +262483,7 @@
         "per_resource_timezones": {
           "title": "Per Resource Timezones",
           "type": "boolean",
-          "description": "Whether to offer an available_hours timezone, set from the workspace\u0027s enable_per_resource_timezones.",
+          "description": "Whether to offer an operating_hours timezone, set from the workspace\u0027s enable_per_resource_timezones.",
           "default": false
         }
       },
@@ -276278,6 +276334,15 @@
       "type": "object",
       "additionalProperties": {
         "$ref": "#/components/schemas/BehaviorOverride"
+      }
+    },
+    "ConversationHistoryMetadataCommonModelPostCallWebhooksAnyOf1": {
+      "propertyNames": {
+        "$ref": "#/components/schemas/PostCallWebhookType"
+      },
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/components/schemas/PostCallWebhookDelivery"
       }
     },
     "ResponseListPhoneNumbersV1ConvaiPhoneNumbersGetItemOneOf1Variant": {

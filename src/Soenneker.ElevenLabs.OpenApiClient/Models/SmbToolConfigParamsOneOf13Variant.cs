@@ -22,7 +22,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("per_resource_timezones") is { } nullNodePerResourceTimezones && nullNodePerResourceTimezones.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PerResourceTimezones = null;
         }
 
-        /// <summary>Whether to offer an available_hours timezone, set from the workspace&apos;s enable_per_resource_timezones.</summary>
+        /// <summary>Whether to offer an operating_hours timezone, set from the workspace&apos;s enable_per_resource_timezones.</summary>
         public bool? PerResourceTimezones { get => _explicitNullValuePerResourceTimezones; set { _explicitNullValuePerResourceTimezones = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("per_resource_timezones"); else _explicitNullProperties?.Remove("per_resource_timezones"); } }
         private bool? _explicitNullValuePerResourceTimezones = default!;
         /// <summary>

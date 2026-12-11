@@ -49,6 +49,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("tts") is { } nullNodeTts && nullNodeTts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Tts = null;
             if (parseNode.GetChildNode("turn") is null) { _explicitNullValueTurn = default!; _explicitNullProperties?.Remove("turn"); }
             else if (parseNode.GetChildNode("turn") is { } nullNodeTurn && nullNodeTurn.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Turn = null;
+            if (parseNode.GetChildNode("upstream_auth") is null) { _explicitNullValueUpstreamAuth = default!; _explicitNullProperties?.Remove("upstream_auth"); }
+            else if (parseNode.GetChildNode("upstream_auth") is { } nullNodeUpstreamAuth && nullNodeUpstreamAuth.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpstreamAuth = null;
             if (parseNode.GetChildNode("vad") is null) { _explicitNullValueVad = default!; _explicitNullProperties?.Remove("vad"); }
             else if (parseNode.GetChildNode("vad") is { } nullNodeVad && nullNodeVad.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Vad = null;
         }
@@ -208,6 +210,16 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public global::Soenneker.ElevenLabs.OpenApiClient.Models.BaseTurnConfig Turn { get => _explicitNullValueTurn; set { _explicitNullValueTurn = value; AdditionalData?.Remove("turn"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("turn"); else _explicitNullProperties?.Remove("turn"); } }
         private global::Soenneker.ElevenLabs.OpenApiClient.Models.BaseTurnConfig _explicitNullValueTurn = default!;
 #endif
+        /// <summary>Public ML-DSA-44 verification keys (RFC 9964 AKP JWKs) for authenticating inbound Speech Engine WebSocket connections from ElevenLabs via the `X-ElevenLabs-Speech-Engine-Signature` ML-DSA-44 JWT header.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.SpeechEngineUpstreamAuthConfig? UpstreamAuth { get => _explicitNullValueUpstreamAuth; set { _explicitNullValueUpstreamAuth = value; AdditionalData?.Remove("upstream_auth"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("upstream_auth"); else _explicitNullProperties?.Remove("upstream_auth"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.SpeechEngineUpstreamAuthConfig? _explicitNullValueUpstreamAuth = default!;
+#nullable restore
+#else
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.SpeechEngineUpstreamAuthConfig UpstreamAuth { get => _explicitNullValueUpstreamAuth; set { _explicitNullValueUpstreamAuth = value; AdditionalData?.Remove("upstream_auth"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("upstream_auth"); else _explicitNullProperties?.Remove("upstream_auth"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.SpeechEngineUpstreamAuthConfig _explicitNullValueUpstreamAuth = default!;
+#endif
         /// <summary>The vad property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -241,7 +253,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(17)
+            return new Dictionary<string, Action<IParseNode>>(18)
             {
                 { "access_info", n => { AccessInfo = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.SpeechEngineResponseAccessInfo>(global::Soenneker.ElevenLabs.OpenApiClient.Models.SpeechEngineResponseAccessInfo.CreateFromDiscriminatorValue); } },
                 { "asr", n => { Asr = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AsrConversationalConfig>(global::Soenneker.ElevenLabs.OpenApiClient.Models.AsrConversationalConfig.CreateFromDiscriminatorValue); } },
@@ -259,6 +271,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
                 { "tags", n => { Tags = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "tts", n => { Tts = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.TtsConversationalConfigOutput>(global::Soenneker.ElevenLabs.OpenApiClient.Models.TtsConversationalConfigOutput.CreateFromDiscriminatorValue); } },
                 { "turn", n => { Turn = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.BaseTurnConfig>(global::Soenneker.ElevenLabs.OpenApiClient.Models.BaseTurnConfig.CreateFromDiscriminatorValue); } },
+                { "upstream_auth", n => { UpstreamAuth = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.SpeechEngineUpstreamAuthConfig>(global::Soenneker.ElevenLabs.OpenApiClient.Models.SpeechEngineUpstreamAuthConfig.CreateFromDiscriminatorValue); } },
                 { "vad", n => { Vad = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.VadConfig>(global::Soenneker.ElevenLabs.OpenApiClient.Models.VadConfig.CreateFromDiscriminatorValue); } },
             };
         }
@@ -285,6 +298,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             writer.WriteCollectionOfPrimitiveValues<string>("tags", Tags);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.TtsConversationalConfigOutput>("tts", Tts);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.BaseTurnConfig>("turn", Turn);
+            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.SpeechEngineUpstreamAuthConfig>("upstream_auth", UpstreamAuth);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.VadConfig>("vad", Vad);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

@@ -66,7 +66,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public List<string> InterruptionIgnoreTermLanguages { get => _explicitNullValueInterruptionIgnoreTermLanguages; set { _explicitNullValueInterruptionIgnoreTermLanguages = value; AdditionalData?.Remove("interruption_ignore_term_languages"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("interruption_ignore_term_languages"); else _explicitNullProperties?.Remove("interruption_ignore_term_languages"); } }
         private List<string> _explicitNullValueInterruptionIgnoreTermLanguages = default!;
 #endif
-        /// <summary>List of terms that should not trigger an interruption when spoken by the user (e.g. &apos;gotcha&apos;, &apos;understood&apos;). Uses case-insensitive exact matching.</summary>
+        /// <summary>Words or phrases a listener can say while the agent keeps speaking. A short utterance matches when it consists entirely of listed terms, including repetitions or combinations. Matching is case-insensitive. For example, listing &quot;okay&quot; and &quot;got it&quot; matches &quot;Okay, got it.&quot;</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? InterruptionIgnoreTerms { get => _explicitNullValueInterruptionIgnoreTerms; set { _explicitNullValueInterruptionIgnoreTerms = value; AdditionalData?.Remove("interruption_ignore_terms"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("interruption_ignore_terms"); else _explicitNullProperties?.Remove("interruption_ignore_terms"); } }

@@ -23,6 +23,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("convai_tts_cascade") is { } nullNodeConvaiTtsCascade && nullNodeConvaiTtsCascade.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConvaiTtsCascade = null;
             if (parseNode.GetChildNode("convai_tts_model") is null) { _explicitNullValueConvaiTtsModel = default!; _explicitNullProperties?.Remove("convai_tts_model"); }
             else if (parseNode.GetChildNode("convai_tts_model") is { } nullNodeConvaiTtsModel && nullNodeConvaiTtsModel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConvaiTtsModel = null;
+            if (parseNode.GetChildNode("language") is null) { _explicitNullValueLanguage = default!; _explicitNullProperties?.Remove("language"); }
+            else if (parseNode.GetChildNode("language") is { } nullNodeLanguage && nullNodeLanguage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Language = null;
             if (parseNode.GetChildNode("metrics") is null) { _explicitNullValueMetrics = default!; _explicitNullProperties?.Remove("metrics"); }
             else if (parseNode.GetChildNode("metrics") is { } nullNodeMetrics && nullNodeMetrics.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Metrics = null;
             if (parseNode.GetChildNode("voice_id") is null) { _explicitNullValueVoiceId = default!; _explicitNullProperties?.Remove("voice_id"); }
@@ -60,6 +62,16 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
 #else
         public string ConvaiTtsModel { get => _explicitNullValueConvaiTtsModel; set { _explicitNullValueConvaiTtsModel = value; AdditionalData?.Remove("convai_tts_model"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("convai_tts_model"); else _explicitNullProperties?.Remove("convai_tts_model"); } }
         private string _explicitNullValueConvaiTtsModel = default!;
+#endif
+        /// <summary>Language of the message in this turn. Set on agent turns with generated speech, to the language the agent was speaking in.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Language { get => _explicitNullValueLanguage; set { _explicitNullValueLanguage = value; AdditionalData?.Remove("language"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("language"); else _explicitNullProperties?.Remove("language"); } }
+        private string? _explicitNullValueLanguage = default!;
+#nullable restore
+#else
+        public string Language { get => _explicitNullValueLanguage; set { _explicitNullValueLanguage = value; AdditionalData?.Remove("language"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("language"); else _explicitNullProperties?.Remove("language"); } }
+        private string _explicitNullValueLanguage = default!;
 #endif
         /// <summary>The metrics property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -106,11 +118,12 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "convai_asr_provider", n => { ConvaiAsrProvider = n.GetStringValue(); } },
                 { "convai_tts_cascade", n => { ConvaiTtsCascade = n.GetStringValue(); } },
                 { "convai_tts_model", n => { ConvaiTtsModel = n.GetStringValue(); } },
+                { "language", n => { Language = n.GetStringValue(); } },
                 { "metrics", n => { Metrics = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationTurnMetricsMetricsProperty>(global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationTurnMetricsMetricsProperty.CreateFromDiscriminatorValue); } },
                 { "voice_id", n => { VoiceId = n.GetStringValue(); } },
             };
@@ -125,6 +138,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             writer.WriteStringValue("convai_asr_provider", ConvaiAsrProvider);
             writer.WriteStringValue("convai_tts_cascade", ConvaiTtsCascade);
             writer.WriteStringValue("convai_tts_model", ConvaiTtsModel);
+            writer.WriteStringValue("language", Language);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationTurnMetricsMetricsProperty>("metrics", Metrics);
             writer.WriteStringValue("voice_id", VoiceId);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
