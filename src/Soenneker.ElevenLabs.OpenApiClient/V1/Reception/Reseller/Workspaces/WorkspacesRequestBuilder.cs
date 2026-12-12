@@ -4,7 +4,9 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.ElevenLabs.OpenApiClient.Models;
+using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.BillingPeriods;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Item;
+using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Usage;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -18,6 +20,16 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WorkspacesRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The billingPeriods property</summary>
+        public global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.BillingPeriods.BillingPeriodsRequestBuilder BillingPeriods
+        {
+            get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.BillingPeriods.BillingPeriodsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The usage property</summary>
+        public global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Usage.UsageRequestBuilder Usage
+        {
+            get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Usage.UsageRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>Gets an item from the Soenneker.ElevenLabs.OpenApiClient.v1.reception.reseller.workspaces.item collection</summary>
         /// <param name="position">ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.</param>
         /// <returns>A <see cref="global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Item.WithWorkspaceItemRequestBuilder"/></returns>

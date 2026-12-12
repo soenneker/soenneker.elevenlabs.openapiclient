@@ -48053,6 +48053,408 @@
         "x-fern-sdk-method-name": "add_url"
       }
     },
+    "/v1/reception/reseller/workspaces/usage": {
+      "get": {
+        "tags": [
+          "smb",
+          "reception"
+        ],
+        "summary": "List Reseller Workspaces Usage",
+        "description": "Usage per channel over the window for each workspace attributed to the caller\u0027s reseller, with cursor-based pagination; a workspace with no usage has empty totals. On an enterprise contract usage counts by when it was recorded, the same windows ElevenLabs bills from; otherwise by when the conversation started",
+        "operationId": "SmbListResellerWorkspacesUsage",
+        "parameters": [
+          {
+            "name": "start_unix",
+            "in": "query",
+            "description": "Start of the usage window, inclusive",
+            "required": true,
+            "schema": {
+              "title": "Start Unix",
+              "minimum": 0,
+              "type": "integer",
+              "description": "Start of the usage window, inclusive"
+            }
+          },
+          {
+            "name": "end_unix",
+            "in": "query",
+            "description": "End of the usage window, exclusive",
+            "required": true,
+            "schema": {
+              "title": "End Unix",
+              "minimum": 0,
+              "type": "integer",
+              "description": "End of the usage window, exclusive"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Pagination cursor from previous response",
+            "schema": {
+              "title": "Cursor",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Pagination cursor from previous response"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Number of workspaces per page",
+            "schema": {
+              "title": "Page Size",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "description": "Number of workspaces per page",
+              "default": 50
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
+            "schema": {
+              "title": "Xi-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResellerWorkspacesUsageResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "reception",
+          "workspaces",
+          "usage"
+        ],
+        "x-fern-sdk-method-name": "list"
+      }
+    },
+    "/v1/reception/reseller/workspaces/{workspaceId}/usage": {
+      "get": {
+        "tags": [
+          "smb",
+          "reception"
+        ],
+        "summary": "Get Reseller Workspace Usage",
+        "description": "Usage per channel for one workspace over the window",
+        "operationId": "SmbGetResellerWorkspaceUsage",
+        "parameters": [
+          {
+            "name": "workspaceId",
+            "in": "path",
+            "description": "ID of the customer workspace. Returned when you provision one; list them with \u0060GET /v1/reception/reseller/workspaces\u0060.",
+            "required": true,
+            "schema": {
+              "examples": [
+                "3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93"
+              ],
+              "title": "Workspace Id",
+              "type": "string",
+              "description": "ID of the customer workspace. Returned when you provision one; list them with \u0060GET /v1/reception/reseller/workspaces\u0060."
+            }
+          },
+          {
+            "name": "start_unix",
+            "in": "query",
+            "description": "Start of the usage window, inclusive",
+            "required": true,
+            "schema": {
+              "title": "Start Unix",
+              "minimum": 0,
+              "type": "integer",
+              "description": "Start of the usage window, inclusive"
+            }
+          },
+          {
+            "name": "end_unix",
+            "in": "query",
+            "description": "End of the usage window, exclusive",
+            "required": true,
+            "schema": {
+              "title": "End Unix",
+              "minimum": 0,
+              "type": "integer",
+              "description": "End of the usage window, exclusive"
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
+            "schema": {
+              "title": "Xi-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResellerWorkspaceUsage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "reception",
+          "workspaces",
+          "usage"
+        ],
+        "x-fern-sdk-method-name": "get"
+      }
+    },
+    "/v1/reception/reseller/workspaces/billing-periods": {
+      "get": {
+        "tags": [
+          "smb",
+          "reception"
+        ],
+        "summary": "List Reseller Workspaces Billing Periods",
+        "description": "Closed billing periods for each workspace attributed to the caller\u0027s reseller: the tier\u0027s allowance and what was used against it, as of the close. With cursor-based pagination over workspaces",
+        "operationId": "SmbListResellerWorkspacesBillingPeriods",
+        "parameters": [
+          {
+            "name": "periods",
+            "in": "query",
+            "description": "The latest N closed periods per workspace. Give this or \u0060ended_after_unix\u0060",
+            "schema": {
+              "title": "Periods",
+              "maximum": 12,
+              "minimum": 1,
+              "type": [
+                "null",
+                "integer"
+              ],
+              "description": "The latest N closed periods per workspace. Give this or \u0060ended_after_unix\u0060"
+            }
+          },
+          {
+            "name": "ended_after_unix",
+            "in": "query",
+            "description": "Closed periods that ended at or after this time, at most 366 days ago. Give this or \u0060periods\u0060",
+            "schema": {
+              "title": "Ended After Unix",
+              "minimum": 0,
+              "type": [
+                "null",
+                "integer"
+              ],
+              "description": "Closed periods that ended at or after this time, at most 366 days ago. Give this or \u0060periods\u0060"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Pagination cursor from previous response",
+            "schema": {
+              "title": "Cursor",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Pagination cursor from previous response"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Number of workspaces per page",
+            "schema": {
+              "title": "Page Size",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "description": "Number of workspaces per page",
+              "default": 50
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
+            "schema": {
+              "title": "Xi-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReceptionResellerWorkspacesBillingPeriodsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "reception",
+          "workspaces",
+          "billing_periods"
+        ],
+        "x-fern-sdk-method-name": "list"
+      }
+    },
+    "/v1/reception/reseller/workspaces/{workspaceId}/billing-periods": {
+      "get": {
+        "tags": [
+          "smb",
+          "reception"
+        ],
+        "summary": "Get Reseller Workspace Billing Periods",
+        "description": "Closed billing periods for one workspace",
+        "operationId": "SmbGetResellerWorkspaceBillingPeriods",
+        "parameters": [
+          {
+            "name": "workspaceId",
+            "in": "path",
+            "description": "ID of the customer workspace. Returned when you provision one; list them with \u0060GET /v1/reception/reseller/workspaces\u0060.",
+            "required": true,
+            "schema": {
+              "examples": [
+                "3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93"
+              ],
+              "title": "Workspace Id",
+              "type": "string",
+              "description": "ID of the customer workspace. Returned when you provision one; list them with \u0060GET /v1/reception/reseller/workspaces\u0060."
+            }
+          },
+          {
+            "name": "periods",
+            "in": "query",
+            "description": "The latest N closed periods per workspace. Give this or \u0060ended_after_unix\u0060",
+            "schema": {
+              "title": "Periods",
+              "maximum": 12,
+              "minimum": 1,
+              "type": [
+                "null",
+                "integer"
+              ],
+              "description": "The latest N closed periods per workspace. Give this or \u0060ended_after_unix\u0060"
+            }
+          },
+          {
+            "name": "ended_after_unix",
+            "in": "query",
+            "description": "Closed periods that ended at or after this time, at most 366 days ago. Give this or \u0060periods\u0060",
+            "schema": {
+              "title": "Ended After Unix",
+              "minimum": 0,
+              "type": [
+                "null",
+                "integer"
+              ],
+              "description": "Closed periods that ended at or after this time, at most 366 days ago. Give this or \u0060periods\u0060"
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
+            "schema": {
+              "title": "Xi-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReceptionResellerWorkspaceBillingPeriods"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "reception",
+          "workspaces",
+          "billing_periods"
+        ],
+        "x-fern-sdk-method-name": "get"
+      }
+    },
     "/v1/reception/reseller/workspaces": {
       "get": {
         "tags": [
@@ -54920,7 +55322,7 @@
           "allowed_values_dynamic_variable": {
             "title": "Allowed Values Dynamic Variable",
             "type": "string",
-            "description": "DEPRECATED: use \u0060allowed_values\u0060 instead. When set, the LLM provides the value but the runtime rejects any value not present in the list held by this dynamic variable (must be a JSON array such as [\u0022ws_alpha\u0022, \u0022ws_beta\u0022]). Use to let the LLM pick from a server-verified set (e.g. the IDs the current user is allowed to access). Requires description; mutually exclusive with dynamic_variable, is_system_provided, constant_value, and is_omitted.",
+            "description": "DEPRECATED: use \u0060allowed_values\u0060 instead. When set, the LLM provides the value but the runtime rejects any value not held by this dynamic variable (a single value, or a JSON array such as [\u0022ws_alpha\u0022, \u0022ws_beta\u0022]). Use to let the LLM pick from a server-verified set (e.g. the IDs the current user is allowed to access). Requires description; mutually exclusive with dynamic_variable, is_system_provided, constant_value, and is_omitted.",
             "default": "",
             "deprecated": true
           },
@@ -58484,12 +58886,11 @@
           },
           "finetune_strength": {
             "title": "Finetune Strength",
-            "maximum": 2.0,
+            "maximum": 1.0,
             "exclusiveMinimum": 0.0,
             "type": "number",
             "description": "How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when \u0060finetune_id\u0060 is also provided.",
-            "default": 1.0,
-            "x-fern-ignore": true
+            "default": 1.0
           },
           "use_phonetic_names": {
             "title": "Use Phonetic Names",
@@ -58605,12 +59006,11 @@
           },
           "finetune_strength": {
             "title": "Finetune Strength",
-            "maximum": 2.0,
+            "maximum": 1.0,
             "exclusiveMinimum": 0.0,
             "type": "number",
             "description": "How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when \u0060finetune_id\u0060 is also provided.",
-            "default": 1.0,
-            "x-fern-ignore": true
+            "default": 1.0
           },
           "use_phonetic_names": {
             "title": "Use Phonetic Names",
@@ -58766,6 +59166,14 @@
               "string"
             ],
             "description": "Optional shortcut: also create a language target in this BCP-47 language, queued to start once the project is ready \u2014 equivalent to creating the project and then creating one language target. Must be one of the [languages the dubbing model supports](https://elevenlabs.io/docs/help-center/product/dubbing/which-languages-are-supported-in-dubbing), and a region-qualified tag must be one of the supported dialects. This is the first language target, so it consumes the project\u0027s minimum charge rather than adding to it. Its ID is returned in \u0060language_ids\u0060."
+          },
+          "priority": {
+            "title": "Priority",
+            "maximum": 9.0,
+            "minimum": 0.0,
+            "type": "integer",
+            "description": "Queue priority of this project, from 0 (lowest, the default) to 9 (highest). When your workspace has more dubbing work waiting than its concurrency limit allows, waiting work from higher-priority projects on the same model starts first; work of equal priority starts in the order it was submitted. It only reorders your own waiting work (shared by all workspaces under one consolidated billing account), and does not affect work already running, cost, or your place relative to other accounts.",
+            "default": 0
           },
           "transcript": {
             "title": "Transcript",
@@ -61848,12 +62256,11 @@
           },
           "finetune_strength": {
             "title": "Finetune Strength",
-            "maximum": 2.0,
+            "maximum": 1.0,
             "exclusiveMinimum": 0.0,
             "type": "number",
             "description": "How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when \u0060finetune_id\u0060 is also provided.",
-            "default": 1.0,
-            "x-fern-ignore": true
+            "default": 1.0
           },
           "use_phonetic_names": {
             "title": "Use Phonetic Names",
@@ -61942,12 +62349,11 @@
           },
           "finetune_strength": {
             "title": "Finetune Strength",
-            "maximum": 2.0,
+            "maximum": 1.0,
             "exclusiveMinimum": 0.0,
             "type": "number",
             "description": "How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when \u0060finetune_id\u0060 is also provided.",
-            "default": 1.0,
-            "x-fern-ignore": true
+            "default": 1.0
           },
           "use_phonetic_names": {
             "title": "Use Phonetic Names",
@@ -73215,7 +73621,7 @@
           "allowed_values_dynamic_variable": {
             "title": "Allowed Values Dynamic Variable",
             "type": "string",
-            "description": "DEPRECATED: use \u0060allowed_values\u0060 instead. When set, the LLM provides the value but the runtime rejects any value not present in the list held by this dynamic variable (must be a JSON array such as [\u0022ws_alpha\u0022, \u0022ws_beta\u0022]). Use to let the LLM pick from a server-verified set (e.g. the IDs the current user is allowed to access). Requires description; mutually exclusive with dynamic_variable, is_system_provided, constant_value, and is_omitted.",
+            "description": "DEPRECATED: use \u0060allowed_values\u0060 instead. When set, the LLM provides the value but the runtime rejects any value not held by this dynamic variable (a single value, or a JSON array such as [\u0022ws_alpha\u0022, \u0022ws_beta\u0022]). Use to let the LLM pick from a server-verified set (e.g. the IDs the current user is allowed to access). Requires description; mutually exclusive with dynamic_variable, is_system_provided, constant_value, and is_omitted.",
             "default": "",
             "deprecated": true
           },
@@ -80071,6 +80477,8 @@
           "profanity",
           "religion_or_politics",
           "medical_and_legal",
+          "synthetic_voice",
+          "human_voice",
           "guardrail"
         ],
         "type": "string",
@@ -80143,6 +80551,14 @@
               "name": "MedicalAndLegal"
             },
             {
+              "value": "synthetic_voice",
+              "name": "SyntheticVoice"
+            },
+            {
+              "value": "human_voice",
+              "name": "HumanVoice"
+            },
+            {
               "value": "guardrail",
               "name": "Guardrail"
             }
@@ -80171,6 +80587,14 @@
           "prompt_injection": {
             "$ref": "#/components/schemas/PromptInjectionGuardrail"
           },
+          "synthetic_voice": {
+            "description": "Flags caller audio as synthetic. There is no configurable trigger action.",
+            "$ref": "#/components/schemas/SyntheticVoiceGuardrail"
+          },
+          "human_voice": {
+            "description": "Flags caller audio as human. There is no configurable trigger action.",
+            "$ref": "#/components/schemas/HumanVoiceGuardrail"
+          },
           "content": {
             "$ref": "#/components/schemas/ContentGuardrailInput"
           },
@@ -80194,6 +80618,14 @@
           },
           "prompt_injection": {
             "$ref": "#/components/schemas/PromptInjectionGuardrail"
+          },
+          "synthetic_voice": {
+            "description": "Flags caller audio as synthetic. There is no configurable trigger action.",
+            "$ref": "#/components/schemas/SyntheticVoiceGuardrail"
+          },
+          "human_voice": {
+            "description": "Flags caller audio as human. There is no configurable trigger action.",
+            "$ref": "#/components/schemas/HumanVoiceGuardrail"
           },
           "content": {
             "$ref": "#/components/schemas/ContentGuardrailOutput"
@@ -80399,6 +80831,18 @@
             }
           ]
         }
+      },
+      "HumanVoiceGuardrail": {
+        "title": "HumanVoiceGuardrail",
+        "type": "object",
+        "properties": {
+          "is_enabled": {
+            "title": "Is Enabled",
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "description": "Flags caller audio as human. There is no configurable trigger action."
       },
       "Icon": {
         "title": "Icon",
@@ -82225,6 +82669,37 @@
         },
         "description": "LLM usage of a conversation, split by whether the generated response reached the user."
       },
+      "LlmChargeType": {
+        "enum": [
+          "llm_input_tokens",
+          "llm_output_tokens",
+          "llm_input_cache_read_tokens",
+          "llm_input_cache_write_tokens"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "LlmChargeType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "llm_input_tokens",
+              "name": "LlmInputTokens"
+            },
+            {
+              "value": "llm_output_tokens",
+              "name": "LlmOutputTokens"
+            },
+            {
+              "value": "llm_input_cache_read_tokens",
+              "name": "LlmInputCacheReadTokens"
+            },
+            {
+              "value": "llm_input_cache_write_tokens",
+              "name": "LlmInputCacheWriteTokens"
+            }
+          ]
+        }
+      },
       "LlmDeprecationConfigModel": {
         "title": "LLMDeprecationConfigModel",
         "required": [
@@ -83771,7 +84246,7 @@
           "allowed_values_dynamic_variable": {
             "title": "Allowed Values Dynamic Variable",
             "type": "string",
-            "description": "DEPRECATED: use \u0060allowed_values\u0060 instead. When set, the LLM provides the value but the runtime rejects any value not present in the list held by this dynamic variable (must be a JSON array such as [\u0022ws_alpha\u0022, \u0022ws_beta\u0022]). Use to let the LLM pick from a server-verified set (e.g. the IDs the current user is allowed to access). Requires description; mutually exclusive with dynamic_variable, is_system_provided, constant_value, and is_omitted.",
+            "description": "DEPRECATED: use \u0060allowed_values\u0060 instead. When set, the LLM provides the value but the runtime rejects any value not held by this dynamic variable (a single value, or a JSON array such as [\u0022ws_alpha\u0022, \u0022ws_beta\u0022]). Use to let the LLM pick from a server-verified set (e.g. the IDs the current user is allowed to access). Requires description; mutually exclusive with dynamic_variable, is_system_provided, constant_value, and is_omitted.",
             "default": "",
             "deprecated": true
           },
@@ -93813,6 +94288,54 @@
           }
         }
       },
+      "ReceptionGrantReason": {
+        "title": "ReceptionGrantReason",
+        "enum": [
+          "new_subscription",
+          "renewal",
+          "tier_change",
+          "annual_refresh",
+          "trial",
+          "admin",
+          "subscription_ended"
+        ],
+        "type": "string",
+        "description": "Why a period ended. Stripe values map from \u0060\u0060invoice.billing_reason\u0060\u0060.",
+        "x-ms-enum": {
+          "name": "ReceptionGrantReason",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "new_subscription",
+              "name": "NewSubscription"
+            },
+            {
+              "value": "renewal",
+              "name": "Renewal"
+            },
+            {
+              "value": "tier_change",
+              "name": "TierChange"
+            },
+            {
+              "value": "annual_refresh",
+              "name": "AnnualRefresh"
+            },
+            {
+              "value": "trial",
+              "name": "Trial"
+            },
+            {
+              "value": "admin",
+              "name": "Admin"
+            },
+            {
+              "value": "subscription_ended",
+              "name": "SubscriptionEnded"
+            }
+          ]
+        }
+      },
       "ReceptionGroupMembership": {
         "title": "ReceptionGroupMembership",
         "required": [
@@ -94724,6 +95247,75 @@
           }
         }
       },
+      "ReceptionResellerBillingPeriod": {
+        "title": "ReceptionResellerBillingPeriod",
+        "required": [
+          "billing_cycle_id",
+          "billing_period",
+          "start_unix",
+          "end_unix",
+          "closed_by",
+          "tier",
+          "counters"
+        ],
+        "type": "object",
+        "properties": {
+          "billing_cycle_id": {
+            "title": "Billing Cycle Id",
+            "type": "string"
+          },
+          "billing_period": {
+            "$ref": "#/components/schemas/ReceptionResellerBillingPeriodBillingPeriod"
+          },
+          "start_unix": {
+            "title": "Start Unix",
+            "type": "integer"
+          },
+          "end_unix": {
+            "title": "End Unix",
+            "type": "integer",
+            "description": "When the period closed; earlier than scheduled after a tier change."
+          },
+          "closed_by": {
+            "description": "Why a period ended. Stripe values map from \u0060\u0060invoice.billing_reason\u0060\u0060.",
+            "$ref": "#/components/schemas/ReceptionGrantReason"
+          },
+          "tier": {
+            "$ref": "#/components/schemas/ResellerPeriodTier"
+          },
+          "counters": {
+            "description": "As of the close.",
+            "$ref": "#/components/schemas/ResellerPeriodCounters"
+          }
+        }
+      },
+      "ReceptionResellerWorkspaceBillingPeriods": {
+        "title": "ReceptionResellerWorkspaceBillingPeriods",
+        "required": [
+          "workspace_id",
+          "business_name",
+          "periods"
+        ],
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "title": "Workspace Id",
+            "type": "string"
+          },
+          "business_name": {
+            "title": "Business Name",
+            "type": "string"
+          },
+          "periods": {
+            "title": "Periods",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReceptionResellerBillingPeriod"
+            },
+            "description": "Closed periods, newest first."
+          }
+        }
+      },
       "ReceptionResellerWorkspaceTeamResponse": {
         "title": "ReceptionResellerWorkspaceTeamResponse",
         "required": [
@@ -94756,6 +95348,34 @@
             "title": "Seats Used",
             "type": "integer",
             "description": "Members plus pending invites, as the invite check counts them."
+          }
+        }
+      },
+      "ReceptionResellerWorkspacesBillingPeriodsResponse": {
+        "title": "ReceptionResellerWorkspacesBillingPeriodsResponse",
+        "required": [
+          "workspaces"
+        ],
+        "type": "object",
+        "properties": {
+          "workspaces": {
+            "title": "Workspaces",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReceptionResellerWorkspaceBillingPeriods"
+            }
+          },
+          "next_cursor": {
+            "title": "Next Cursor",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "has_more": {
+            "title": "Has More",
+            "type": "boolean",
+            "default": false
           }
         }
       },
@@ -96704,6 +97324,68 @@
         },
         "description": "A set of fields that must all be present to satisfy this constraint."
       },
+      "ResellerChannelPoolAllowance": {
+        "title": "ResellerChannelPoolAllowance",
+        "required": [
+          "channels",
+          "included_units"
+        ],
+        "type": "object",
+        "properties": {
+          "channels": {
+            "title": "Channels",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UsageChannel"
+            }
+          },
+          "included_units": {
+            "title": "Included Units",
+            "type": "number",
+            "description": "Minutes, or messages for chat."
+          }
+        }
+      },
+      "ResellerChannelPoolCounter": {
+        "title": "ResellerChannelPoolCounter",
+        "required": [
+          "channels",
+          "units_used"
+        ],
+        "type": "object",
+        "properties": {
+          "channels": {
+            "title": "Channels",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UsageChannel"
+            }
+          },
+          "units_used": {
+            "title": "Units Used",
+            "type": "number",
+            "description": "Minutes, or messages for chat."
+          }
+        }
+      },
+      "ResellerChannelUsage": {
+        "title": "ResellerChannelUsage",
+        "required": [
+          "channel",
+          "quantity"
+        ],
+        "type": "object",
+        "properties": {
+          "channel": {
+            "$ref": "#/components/schemas/UsageChannel"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "number",
+            "description": "Minutes, or messages for chat_message."
+          }
+        }
+      },
       "ResellerEmailBranding": {
         "title": "ResellerEmailBranding",
         "type": "object",
@@ -97036,6 +97718,127 @@
             "title": "Has More",
             "type": "boolean",
             "default": false
+          }
+        }
+      },
+      "ResellerLlmTokenUsage": {
+        "title": "ResellerLLMTokenUsage",
+        "required": [
+          "charge_type",
+          "quantity"
+        ],
+        "type": "object",
+        "properties": {
+          "charge_type": {
+            "$ref": "#/components/schemas/LlmChargeType"
+          },
+          "quantity": {
+            "title": "Quantity",
+            "type": "number",
+            "description": "Tokens, summed across models."
+          }
+        }
+      },
+      "ResellerPeriodCounters": {
+        "title": "ResellerPeriodCounters",
+        "required": [
+          "credits_used",
+          "overage_credits",
+          "channel_pools"
+        ],
+        "type": "object",
+        "properties": {
+          "credits_used": {
+            "title": "Credits Used",
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Null on a per-channel tier."
+          },
+          "overage_credits": {
+            "title": "Overage Credits",
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Credits past the allowance billed as overage; null on a per-channel tier."
+          },
+          "channel_pools": {
+            "title": "Channel Pools",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResellerChannelPoolCounter"
+            }
+          }
+        }
+      },
+      "ResellerPeriodTier": {
+        "title": "ResellerPeriodTier",
+        "required": [
+          "tier_id",
+          "tier_name",
+          "credits",
+          "channel_pools"
+        ],
+        "type": "object",
+        "properties": {
+          "tier_id": {
+            "title": "Tier Id",
+            "type": "string"
+          },
+          "tier_name": {
+            "title": "Tier Name",
+            "type": "string"
+          },
+          "credits": {
+            "title": "Credits",
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Credits the shared pool granted, rollover included; null on a per-channel tier."
+          },
+          "channel_pools": {
+            "title": "Channel Pools",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResellerChannelPoolAllowance"
+            },
+            "description": "Allowances per channel; empty on a shared-pool tier."
+          }
+        }
+      },
+      "ResellerReceptionistUsage": {
+        "title": "ResellerReceptionistUsage",
+        "required": [
+          "channels",
+          "llm_tokens",
+          "agent_id"
+        ],
+        "type": "object",
+        "properties": {
+          "channels": {
+            "title": "Channels",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResellerChannelUsage"
+            }
+          },
+          "llm_tokens": {
+            "title": "Llm Tokens",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResellerLlmTokenUsage"
+            }
+          },
+          "agent_id": {
+            "title": "Agent Id",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The receptionist; null for usage recorded before receptionists were stored."
           }
         }
       },
@@ -97605,6 +98408,58 @@
           }
         }
       },
+      "ResellerWorkspaceUsage": {
+        "title": "ResellerWorkspaceUsage",
+        "required": [
+          "channels",
+          "llm_tokens",
+          "workspace_id",
+          "business_name",
+          "phone_numbers",
+          "receptionists"
+        ],
+        "type": "object",
+        "properties": {
+          "channels": {
+            "title": "Channels",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResellerChannelUsage"
+            }
+          },
+          "llm_tokens": {
+            "title": "Llm Tokens",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResellerLlmTokenUsage"
+            }
+          },
+          "workspace_id": {
+            "title": "Workspace Id",
+            "type": "string"
+          },
+          "business_name": {
+            "title": "Business Name",
+            "type": "string"
+          },
+          "phone_numbers": {
+            "title": "Phone Numbers",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Numbers assigned to the business\u0027s receptionists now."
+          },
+          "receptionists": {
+            "title": "Receptionists",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResellerReceptionistUsage"
+            },
+            "description": "The business\u0027s totals split by receptionist."
+          }
+        }
+      },
       "ResellerWorkspacesResponse": {
         "title": "ResellerWorkspacesResponse",
         "required": [
@@ -97624,6 +98479,44 @@
             "title": "Total",
             "type": "integer",
             "description": "Workspaces matching the search, across every page."
+          },
+          "next_cursor": {
+            "title": "Next Cursor",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "has_more": {
+            "title": "Has More",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "ResellerWorkspacesUsageResponse": {
+        "title": "ResellerWorkspacesUsageResponse",
+        "required": [
+          "start_unix",
+          "end_unix",
+          "workspaces"
+        ],
+        "type": "object",
+        "properties": {
+          "start_unix": {
+            "title": "Start Unix",
+            "type": "integer"
+          },
+          "end_unix": {
+            "title": "End Unix",
+            "type": "integer"
+          },
+          "workspaces": {
+            "title": "Workspaces",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResellerWorkspaceUsage"
+            }
           },
           "next_cursor": {
             "title": "Next Cursor",
@@ -101266,6 +102159,13 @@
               "null",
               "number"
             ]
+          },
+          "gain_db": {
+            "title": "Gain Db",
+            "maximum": 12.0,
+            "minimum": -12.0,
+            "type": "number",
+            "default": 0.0
           }
         }
       },
@@ -101329,6 +102229,18 @@
             "type": "integer"
           }
         }
+      },
+      "SyntheticVoiceGuardrail": {
+        "title": "SyntheticVoiceGuardrail",
+        "type": "object",
+        "properties": {
+          "is_enabled": {
+            "title": "Is Enabled",
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "description": "Flags caller audio as synthetic. There is no configurable trigger action."
       },
       "SystemDataCollectionId": {
         "title": "SystemDataCollectionId",
@@ -101453,6 +102365,16 @@
             "x-convai-client-override": true,
             "x-convai-language-override": true
           },
+          "gain_db": {
+            "title": "Gain Db",
+            "maximum": 12.0,
+            "minimum": -12.0,
+            "type": "number",
+            "description": "The gain in dB for generated speech",
+            "default": 0.0,
+            "x-convai-client-override": true,
+            "x-convai-language-override": true
+          },
           "text_normalisation_type": {
             "description": "Method for converting numbers to words before converting text to speech. If set to SYSTEM_PROMPT, the system prompt will be updated to include normalization instructions. If set to ELEVENLABS, the text will be normalized after generation, incurring slight additional latency.",
             "default": "system_prompt",
@@ -101572,6 +102494,16 @@
             "x-convai-client-override": true,
             "x-convai-language-override": true
           },
+          "gain_db": {
+            "title": "Gain Db",
+            "maximum": 12.0,
+            "minimum": -12.0,
+            "type": "number",
+            "description": "The gain in dB for generated speech",
+            "default": 0.0,
+            "x-convai-client-override": true,
+            "x-convai-language-override": true
+          },
           "text_normalisation_type": {
             "description": "Method for converting numbers to words before converting text to speech. If set to SYSTEM_PROMPT, the system prompt will be updated to include normalization instructions. If set to ELEVENLABS, the text will be normalized after generation, incurring slight additional latency.",
             "default": "system_prompt",
@@ -101651,6 +102583,12 @@
             "title": "Clone Strength",
             "type": "boolean",
             "description": "Whether to allow overriding the clone_strength field.",
+            "default": false
+          },
+          "gain_db": {
+            "title": "Gain Db",
+            "type": "boolean",
+            "description": "Whether to allow overriding the gain_db field.",
             "default": false
           },
           "pronunciation_dictionary_locators": {
@@ -115649,7 +116587,13 @@
             "title": "Dynamic Variable",
             "minLength": 1,
             "type": "string",
-            "description": "Name of a dynamic variable that must resolve to a JSON array of permitted values, e.g. [\u0022ws_alpha\u0022, \u0022ws_beta\u0022]. System variables work only if they resolve to a list."
+            "description": "Name of a dynamic variable that must resolve to a single permitted value, e.g. \u0022ws_alpha\u0022, or a JSON array of permitted values, e.g. [\u0022ws_alpha\u0022, \u0022ws_beta\u0022]. System variables work only if they resolve to a value or a list."
+          },
+          "skip_if_missing": {
+            "title": "Skip If Missing",
+            "type": "boolean",
+            "description": "If true, the guard applies only when the dynamic variable is set; when it is missing, the LLM-provided value is accepted. If false, a missing variable rejects the call.",
+            "default": false
           }
         },
         "description": "Server-side rejection guard for an LLM-provided value: the runtime rejects any value outside the permitted set this object names, and the set is not advertised to the LLM as an enum. Only supported when the value source is \u0060description\u0060; combining it with dynamic_variable, is_system_provided, constant_value, or is_omitted is rejected.",
@@ -121889,6 +122833,16 @@
             "x-convai-client-override": true,
             "x-convai-language-override": true
           },
+          "gain_db": {
+            "title": "Gain Db",
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "The gain in dB for generated speech",
+            "x-convai-client-override": true,
+            "x-convai-language-override": true
+          },
           "pronunciation_dictionary_locators": {
             "title": "Pronunciation Dictionary Locators",
             "type": [
@@ -123543,6 +124497,16 @@
             "x-convai-client-override": true,
             "x-convai-language-override": true
           },
+          "gain_db": {
+            "title": "Gain Db",
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "The gain in dB for generated speech",
+            "x-convai-client-override": true,
+            "x-convai-language-override": true
+          },
           "text_normalisation_type": {
             "$ref": "#/components/schemas/TtsConversationalConfigWorkflowOverrideInputTextNormalisationType"
           },
@@ -123905,6 +124869,16 @@
               "number"
             ],
             "description": "The clone strength for generated speech",
+            "x-convai-client-override": true,
+            "x-convai-language-override": true
+          },
+          "gain_db": {
+            "title": "Gain Db",
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "The gain in dB for generated speech",
             "x-convai-client-override": true,
             "x-convai-language-override": true
           },
@@ -124978,7 +125952,7 @@
           "allowed_values_dynamic_variable": {
             "title": "Allowed Values Dynamic Variable",
             "type": "string",
-            "description": "DEPRECATED: use \u0060allowed_values\u0060 instead. When set, the LLM provides the value but the runtime rejects any value not present in the list held by this dynamic variable (must be a JSON array such as [\u0022ws_alpha\u0022, \u0022ws_beta\u0022]). Use to let the LLM pick from a server-verified set (e.g. the IDs the current user is allowed to access). Requires description; mutually exclusive with dynamic_variable, is_system_provided, constant_value, and is_omitted.",
+            "description": "DEPRECATED: use \u0060allowed_values\u0060 instead. When set, the LLM provides the value but the runtime rejects any value not held by this dynamic variable (a single value, or a JSON array such as [\u0022ws_alpha\u0022, \u0022ws_beta\u0022]). Use to let the LLM pick from a server-verified set (e.g. the IDs the current user is allowed to access). Requires description; mutually exclusive with dynamic_variable, is_system_provided, constant_value, and is_omitted.",
             "default": "",
             "deprecated": true
           },
@@ -133485,6 +134459,17 @@
           "description": "Paid tier to subscribe to. Omitted leaves the workspace with no subscription."
         }
       },
+      "ReceptionResellerBillingPeriodBillingPeriod": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/BillingPeriod"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "An annual term has one period per monthly allowance."
+      },
       "ReceptionServiceUpdateResponseService": {
         "title": "ReceptionService",
         "required": [
@@ -139122,6 +140107,16 @@
             "minimum": 0.0,
             "type": "number",
             "description": "The clone strength for generated speech",
+            "default": 0.0,
+            "x-convai-client-override": true,
+            "x-convai-language-override": true
+          },
+          "gain_db": {
+            "title": "Gain Db",
+            "maximum": 12.0,
+            "minimum": -12.0,
+            "type": "number",
+            "description": "The gain in dB for generated speech",
             "default": 0.0,
             "x-convai-client-override": true,
             "x-convai-language-override": true
@@ -207774,7 +208769,13 @@
           "title": "Dynamic Variable",
           "minLength": 1,
           "type": "string",
-          "description": "Name of a dynamic variable that must resolve to a JSON array of permitted values, e.g. [\u0022ws_alpha\u0022, \u0022ws_beta\u0022]. System variables work only if they resolve to a list."
+          "description": "Name of a dynamic variable that must resolve to a single permitted value, e.g. \u0022ws_alpha\u0022, or a JSON array of permitted values, e.g. [\u0022ws_alpha\u0022, \u0022ws_beta\u0022]. System variables work only if they resolve to a value or a list."
+        },
+        "skip_if_missing": {
+          "title": "Skip If Missing",
+          "type": "boolean",
+          "description": "If true, the guard applies only when the dynamic variable is set; when it is missing, the LLM-provided value is accepted. If false, a missing variable rejects the call.",
+          "default": false
         }
       }
     },
@@ -223284,6 +224285,16 @@
           "x-convai-client-override": true,
           "x-convai-language-override": true
         },
+        "gain_db": {
+          "title": "Gain Db",
+          "type": [
+            "null",
+            "number"
+          ],
+          "description": "The gain in dB for generated speech",
+          "x-convai-client-override": true,
+          "x-convai-language-override": true
+        },
         "pronunciation_dictionary_locators": {
           "title": "Pronunciation Dictionary Locators",
           "type": [
@@ -223395,6 +224406,16 @@
             "number"
           ],
           "description": "The clone strength for generated speech",
+          "x-convai-client-override": true,
+          "x-convai-language-override": true
+        },
+        "gain_db": {
+          "title": "Gain Db",
+          "type": [
+            "null",
+            "number"
+          ],
+          "description": "The gain in dB for generated speech",
           "x-convai-client-override": true,
           "x-convai-language-override": true
         },
@@ -223525,6 +224546,16 @@
             "number"
           ],
           "description": "The clone strength for generated speech",
+          "x-convai-client-override": true,
+          "x-convai-language-override": true
+        },
+        "gain_db": {
+          "title": "Gain Db",
+          "type": [
+            "null",
+            "number"
+          ],
+          "description": "The gain in dB for generated speech",
           "x-convai-client-override": true,
           "x-convai-language-override": true
         },
@@ -234553,6 +235584,16 @@
           "x-convai-client-override": true,
           "x-convai-language-override": true
         },
+        "gain_db": {
+          "title": "Gain Db",
+          "type": [
+            "null",
+            "number"
+          ],
+          "description": "The gain in dB for generated speech",
+          "x-convai-client-override": true,
+          "x-convai-language-override": true
+        },
         "pronunciation_dictionary_locators": {
           "title": "Pronunciation Dictionary Locators",
           "type": [
@@ -235826,7 +236867,13 @@
           "title": "Dynamic Variable",
           "minLength": 1,
           "type": "string",
-          "description": "Name of a dynamic variable that must resolve to a JSON array of permitted values, e.g. [\u0022ws_alpha\u0022, \u0022ws_beta\u0022]. System variables work only if they resolve to a list."
+          "description": "Name of a dynamic variable that must resolve to a single permitted value, e.g. \u0022ws_alpha\u0022, or a JSON array of permitted values, e.g. [\u0022ws_alpha\u0022, \u0022ws_beta\u0022]. System variables work only if they resolve to a value or a list."
+        },
+        "skip_if_missing": {
+          "title": "Skip If Missing",
+          "type": "boolean",
+          "description": "If true, the guard applies only when the dynamic variable is set; when it is missing, the LLM-provided value is accepted. If false, a missing variable rejects the call.",
+          "default": false
         }
       },
       "description": "Server-side rejection guard for an LLM-provided value: the runtime rejects any value outside the permitted set this object names, and the set is not advertised to the LLM as an enum. Only supported when the value source is \u0060description\u0060; combining it with dynamic_variable, is_system_provided, constant_value, or is_omitted is rejected.",
@@ -237836,7 +238883,13 @@
           "title": "Dynamic Variable",
           "minLength": 1,
           "type": "string",
-          "description": "Name of a dynamic variable that must resolve to a JSON array of permitted values, e.g. [\u0022ws_alpha\u0022, \u0022ws_beta\u0022]. System variables work only if they resolve to a list."
+          "description": "Name of a dynamic variable that must resolve to a single permitted value, e.g. \u0022ws_alpha\u0022, or a JSON array of permitted values, e.g. [\u0022ws_alpha\u0022, \u0022ws_beta\u0022]. System variables work only if they resolve to a value or a list."
+        },
+        "skip_if_missing": {
+          "title": "Skip If Missing",
+          "type": "boolean",
+          "description": "If true, the guard applies only when the dynamic variable is set; when it is missing, the LLM-provided value is accepted. If false, a missing variable rejects the call.",
+          "default": false
         }
       },
       "description": "Server-side rejection guard for an LLM-provided value: the runtime rejects any value outside the permitted set this object names, and the set is not advertised to the LLM as an enum. Only supported when the value source is \u0060description\u0060; combining it with dynamic_variable, is_system_provided, constant_value, or is_omitted is rejected.",

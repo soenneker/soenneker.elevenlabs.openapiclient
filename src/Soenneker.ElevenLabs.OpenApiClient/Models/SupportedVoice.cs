@@ -21,6 +21,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("clone_strength") is { } nullNodeCloneStrength && nullNodeCloneStrength.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CloneStrength = null;
             if (parseNode.GetChildNode("description") is null) { _explicitNullValueDescription = default!; _explicitNullProperties?.Remove("description"); }
             else if (parseNode.GetChildNode("description") is { } nullNodeDescription && nullNodeDescription.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Description = null;
+            if (parseNode.GetChildNode("gain_db") is null) { _explicitNullValueGainDb = default!; _explicitNullProperties?.Remove("gain_db"); }
+            else if (parseNode.GetChildNode("gain_db") is { } nullNodeGainDb && nullNodeGainDb.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GainDb = null;
             if (parseNode.GetChildNode("label") is null) { _explicitNullValueLabel = default!; _explicitNullProperties?.Remove("label"); }
             else if (parseNode.GetChildNode("label") is { } nullNodeLabel && nullNodeLabel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Label = null;
             if (parseNode.GetChildNode("language") is null) { _explicitNullValueLanguage = default!; _explicitNullProperties?.Remove("language"); }
@@ -54,6 +56,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public string Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; AdditionalData?.Remove("description"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }
         private string _explicitNullValueDescription = default!;
 #endif
+        /// <summary>The gain_db property</summary>
+        public double? GainDb { get => _explicitNullValueGainDb; set { _explicitNullValueGainDb = value; AdditionalData?.Remove("gain_db"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gain_db"); else _explicitNullProperties?.Remove("gain_db"); } }
+        private double? _explicitNullValueGainDb = default!;
         /// <summary>The label property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -112,6 +117,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public SupportedVoice()
         {
             AdditionalData = new Dictionary<string, object>();
+            GainDb = 0.0;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -129,10 +135,11 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
                 { "clone_strength", n => { CloneStrength = n.GetDoubleValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
+                { "gain_db", n => { GainDb = n.GetDoubleValue(); } },
                 { "label", n => { Label = n.GetStringValue(); } },
                 { "language", n => { Language = n.GetStringValue(); } },
                 { "model_family", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.TtsModelFamily>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueModelFamily = default; _explicitNullProperties?.Remove("model_family"); AdditionalData["model_family"] = unknown; } else { ModelFamily = parsed; AdditionalData.Remove("model_family"); } } },
@@ -152,6 +159,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("clone_strength", CloneStrength);
             writer.WriteStringValue("description", Description);
+            writer.WriteDoubleValue("gain_db", GainDb);
             writer.WriteStringValue("label", Label);
             writer.WriteStringValue("language", Language);
             writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.TtsModelFamily>("model_family", ModelFamily);

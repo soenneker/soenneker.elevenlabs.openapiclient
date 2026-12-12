@@ -27,6 +27,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("enable_phoneme_tags") is { } nullNodeEnablePhonemeTags && nullNodeEnablePhonemeTags.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnablePhonemeTags = null;
             if (parseNode.GetChildNode("expressive_mode") is null) { _explicitNullValueExpressiveMode = default!; _explicitNullProperties?.Remove("expressive_mode"); }
             else if (parseNode.GetChildNode("expressive_mode") is { } nullNodeExpressiveMode && nullNodeExpressiveMode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExpressiveMode = null;
+            if (parseNode.GetChildNode("gain_db") is null) { _explicitNullValueGainDb = default!; _explicitNullProperties?.Remove("gain_db"); }
+            else if (parseNode.GetChildNode("gain_db") is { } nullNodeGainDb && nullNodeGainDb.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GainDb = null;
             if (parseNode.GetChildNode("model_id") is null) { _explicitNullValueModelId = default!; _explicitNullProperties?.Remove("model_id"); }
             else if (parseNode.GetChildNode("model_id") is { } nullNodeModelId && nullNodeModelId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ModelId = null;
             if (parseNode.GetChildNode("optimize_streaming_latency") is null) { _explicitNullValueOptimizeStreamingLatency = default!; _explicitNullProperties?.Remove("optimize_streaming_latency"); }
@@ -73,6 +75,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>When enabled, applies expressive audio tags prompt. Automatically disabled for non-v3 models.</summary>
         public bool? ExpressiveMode { get => _explicitNullValueExpressiveMode; set { _explicitNullValueExpressiveMode = value; AdditionalData?.Remove("expressive_mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expressive_mode"); else _explicitNullProperties?.Remove("expressive_mode"); } }
         private bool? _explicitNullValueExpressiveMode = default!;
+        /// <summary>The gain in dB for generated speech</summary>
+        public double? GainDb { get => _explicitNullValueGainDb; set { _explicitNullValueGainDb = value; AdditionalData?.Remove("gain_db"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gain_db"); else _explicitNullProperties?.Remove("gain_db"); } }
+        private double? _explicitNullValueGainDb = default!;
         /// <summary>The model_id property</summary>
         public global::Soenneker.ElevenLabs.OpenApiClient.Models.TtsConversationalModel? ModelId { get => _explicitNullValueModelId; set { _explicitNullValueModelId = value; AdditionalData?.Remove("model_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model_id"); else _explicitNullProperties?.Remove("model_id"); } }
         private global::Soenneker.ElevenLabs.OpenApiClient.Models.TtsConversationalModel? _explicitNullValueModelId = default!;
@@ -140,6 +145,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             CloneStrength = 0.0;
             EnablePhonemeTags = true;
             ExpressiveMode = false;
+            GainDb = 0.0;
             SimilarityBoost = 0.8;
             Speed = 1.0;
             Stability = 0.5;
@@ -164,13 +170,14 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(15)
+            return new Dictionary<string, Action<IParseNode>>(16)
             {
                 { "agent_output_audio_format", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.TtsOutputFormat>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAgentOutputAudioFormat = default; _explicitNullProperties?.Remove("agent_output_audio_format"); AdditionalData["agent_output_audio_format"] = unknown; } else { AgentOutputAudioFormat = parsed; AdditionalData.Remove("agent_output_audio_format"); } } },
                 { "audio_effects", n => { AudioEffects = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.TtsConversationalConfigInputAudioEffects>(global::Soenneker.ElevenLabs.OpenApiClient.Models.TtsConversationalConfigInputAudioEffects.CreateFromDiscriminatorValue); } },
                 { "clone_strength", n => { CloneStrength = n.GetDoubleValue(); } },
                 { "enable_phoneme_tags", n => { EnablePhonemeTags = n.GetBoolValue(); } },
                 { "expressive_mode", n => { ExpressiveMode = n.GetBoolValue(); } },
+                { "gain_db", n => { GainDb = n.GetDoubleValue(); } },
                 { "model_id", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.TtsConversationalModel>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueModelId = default; _explicitNullProperties?.Remove("model_id"); AdditionalData["model_id"] = unknown; } else { ModelId = parsed; AdditionalData.Remove("model_id"); } } },
                 { "optimize_streaming_latency", n => { OptimizeStreamingLatency = n.GetIntValue(); } },
                 { "pronunciation_dictionary_locators", n => { PronunciationDictionaryLocators = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.PydanticPronunciationDictionaryVersionLocator>(global::Soenneker.ElevenLabs.OpenApiClient.Models.PydanticPronunciationDictionaryVersionLocator.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -195,6 +202,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             writer.WriteDoubleValue("clone_strength", CloneStrength);
             writer.WriteBoolValue("enable_phoneme_tags", EnablePhonemeTags);
             writer.WriteBoolValue("expressive_mode", ExpressiveMode);
+            writer.WriteDoubleValue("gain_db", GainDb);
             writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.TtsConversationalModel>("model_id", ModelId);
             writer.WriteIntValue("optimize_streaming_latency", OptimizeStreamingLatency);
             writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.PydanticPronunciationDictionaryVersionLocator>("pronunciation_dictionary_locators", PronunciationDictionaryLocators);

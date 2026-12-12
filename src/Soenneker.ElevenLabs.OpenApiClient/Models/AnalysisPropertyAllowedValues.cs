@@ -20,11 +20,13 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("dynamic_variable") is null) { _explicitNullValueDynamicVariable = default!; _explicitNullProperties?.Remove("dynamic_variable"); }
             else if (parseNode.GetChildNode("dynamic_variable") is { } nullNodeDynamicVariable && nullNodeDynamicVariable.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DynamicVariable = null;
+            if (parseNode.GetChildNode("skip_if_missing") is null) { _explicitNullValueSkipIfMissing = default!; _explicitNullProperties?.Remove("skip_if_missing"); }
+            else if (parseNode.GetChildNode("skip_if_missing") is { } nullNodeSkipIfMissing && nullNodeSkipIfMissing.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SkipIfMissing = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Name of a dynamic variable that must resolve to a JSON array of permitted values, e.g. [&quot;ws_alpha&quot;, &quot;ws_beta&quot;]. System variables work only if they resolve to a list.</summary>
+        /// <summary>Name of a dynamic variable that must resolve to a single permitted value, e.g. &quot;ws_alpha&quot;, or a JSON array of permitted values, e.g. [&quot;ws_alpha&quot;, &quot;ws_beta&quot;]. System variables work only if they resolve to a value or a list.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DynamicVariable { get => _explicitNullValueDynamicVariable; set { _explicitNullValueDynamicVariable = value; AdditionalData?.Remove("dynamic_variable"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dynamic_variable"); else _explicitNullProperties?.Remove("dynamic_variable"); } }
@@ -34,12 +36,16 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public string DynamicVariable { get => _explicitNullValueDynamicVariable; set { _explicitNullValueDynamicVariable = value; AdditionalData?.Remove("dynamic_variable"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dynamic_variable"); else _explicitNullProperties?.Remove("dynamic_variable"); } }
         private string _explicitNullValueDynamicVariable = default!;
 #endif
+        /// <summary>If true, the guard applies only when the dynamic variable is set; when it is missing, the LLM-provided value is accepted. If false, a missing variable rejects the call.</summary>
+        public bool? SkipIfMissing { get => _explicitNullValueSkipIfMissing; set { _explicitNullValueSkipIfMissing = value; AdditionalData?.Remove("skip_if_missing"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skip_if_missing"); else _explicitNullProperties?.Remove("skip_if_missing"); } }
+        private bool? _explicitNullValueSkipIfMissing = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.AnalysisPropertyAllowedValues"/> and sets the default values.
         /// </summary>
         public AnalysisPropertyAllowedValues()
         {
             AdditionalData = new Dictionary<string, object>();
+            SkipIfMissing = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -62,6 +68,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "dynamic_variable", n => { DynamicVariable = n.GetStringValue(); } },
+                { "skip_if_missing", n => { SkipIfMissing = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -72,6 +79,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("dynamic_variable", DynamicVariable);
+            writer.WriteBoolValue("skip_if_missing", SkipIfMissing);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

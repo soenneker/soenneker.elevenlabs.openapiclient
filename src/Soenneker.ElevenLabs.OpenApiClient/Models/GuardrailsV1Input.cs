@@ -23,10 +23,14 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("custom") is { } nullNodeCustom && nullNodeCustom.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Custom = null;
             if (parseNode.GetChildNode("focus") is null) { _explicitNullValueFocus = default!; _explicitNullProperties?.Remove("focus"); }
             else if (parseNode.GetChildNode("focus") is { } nullNodeFocus && nullNodeFocus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Focus = null;
+            if (parseNode.GetChildNode("human_voice") is null) { _explicitNullValueHumanVoice = default!; _explicitNullProperties?.Remove("human_voice"); }
+            else if (parseNode.GetChildNode("human_voice") is { } nullNodeHumanVoice && nullNodeHumanVoice.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HumanVoice = null;
             if (parseNode.GetChildNode("moderation") is null) { _explicitNullValueModeration = default!; _explicitNullProperties?.Remove("moderation"); }
             else if (parseNode.GetChildNode("moderation") is { } nullNodeModeration && nullNodeModeration.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Moderation = null;
             if (parseNode.GetChildNode("prompt_injection") is null) { _explicitNullValuePromptInjection = default!; _explicitNullProperties?.Remove("prompt_injection"); }
             else if (parseNode.GetChildNode("prompt_injection") is { } nullNodePromptInjection && nullNodePromptInjection.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PromptInjection = null;
+            if (parseNode.GetChildNode("synthetic_voice") is null) { _explicitNullValueSyntheticVoice = default!; _explicitNullProperties?.Remove("synthetic_voice"); }
+            else if (parseNode.GetChildNode("synthetic_voice") is { } nullNodeSyntheticVoice && nullNodeSyntheticVoice.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SyntheticVoice = null;
             if (parseNode.GetChildNode("version") is null) { _explicitNullValueVersion = default!; _explicitNullProperties?.Remove("version"); }
             else if (parseNode.GetChildNode("version") is { } nullNodeVersion && nullNodeVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Version = null;
         }
@@ -63,6 +67,16 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public global::Soenneker.ElevenLabs.OpenApiClient.Models.FocusGuardrail Focus { get => _explicitNullValueFocus; set { _explicitNullValueFocus = value; AdditionalData?.Remove("focus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("focus"); else _explicitNullProperties?.Remove("focus"); } }
         private global::Soenneker.ElevenLabs.OpenApiClient.Models.FocusGuardrail _explicitNullValueFocus = default!;
 #endif
+        /// <summary>Flags caller audio as human. There is no configurable trigger action.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.HumanVoiceGuardrail? HumanVoice { get => _explicitNullValueHumanVoice; set { _explicitNullValueHumanVoice = value; AdditionalData?.Remove("human_voice"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("human_voice"); else _explicitNullProperties?.Remove("human_voice"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.HumanVoiceGuardrail? _explicitNullValueHumanVoice = default!;
+#nullable restore
+#else
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.HumanVoiceGuardrail HumanVoice { get => _explicitNullValueHumanVoice; set { _explicitNullValueHumanVoice = value; AdditionalData?.Remove("human_voice"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("human_voice"); else _explicitNullProperties?.Remove("human_voice"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.HumanVoiceGuardrail _explicitNullValueHumanVoice = default!;
+#endif
         /// <summary>The moderation property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -82,6 +96,16 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
 #else
         public global::Soenneker.ElevenLabs.OpenApiClient.Models.PromptInjectionGuardrail PromptInjection { get => _explicitNullValuePromptInjection; set { _explicitNullValuePromptInjection = value; AdditionalData?.Remove("prompt_injection"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prompt_injection"); else _explicitNullProperties?.Remove("prompt_injection"); } }
         private global::Soenneker.ElevenLabs.OpenApiClient.Models.PromptInjectionGuardrail _explicitNullValuePromptInjection = default!;
+#endif
+        /// <summary>Flags caller audio as synthetic. There is no configurable trigger action.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.SyntheticVoiceGuardrail? SyntheticVoice { get => _explicitNullValueSyntheticVoice; set { _explicitNullValueSyntheticVoice = value; AdditionalData?.Remove("synthetic_voice"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("synthetic_voice"); else _explicitNullProperties?.Remove("synthetic_voice"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.SyntheticVoiceGuardrail? _explicitNullValueSyntheticVoice = default!;
+#nullable restore
+#else
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.SyntheticVoiceGuardrail SyntheticVoice { get => _explicitNullValueSyntheticVoice; set { _explicitNullValueSyntheticVoice = value; AdditionalData?.Remove("synthetic_voice"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("synthetic_voice"); else _explicitNullProperties?.Remove("synthetic_voice"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.SyntheticVoiceGuardrail _explicitNullValueSyntheticVoice = default!;
 #endif
         /// <summary>The version property</summary>
         public global::Soenneker.ElevenLabs.OpenApiClient.Models.Value1Version? Version { get => _explicitNullValueVersion; set { _explicitNullValueVersion = value; AdditionalData?.Remove("version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("version"); else _explicitNullProperties?.Remove("version"); } }
@@ -109,13 +133,15 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "content", n => { Content = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ContentGuardrailInput>(global::Soenneker.ElevenLabs.OpenApiClient.Models.ContentGuardrailInput.CreateFromDiscriminatorValue); } },
                 { "custom", n => { Custom = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.CustomGuardrailInput>(global::Soenneker.ElevenLabs.OpenApiClient.Models.CustomGuardrailInput.CreateFromDiscriminatorValue); } },
                 { "focus", n => { Focus = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.FocusGuardrail>(global::Soenneker.ElevenLabs.OpenApiClient.Models.FocusGuardrail.CreateFromDiscriminatorValue); } },
+                { "human_voice", n => { HumanVoice = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.HumanVoiceGuardrail>(global::Soenneker.ElevenLabs.OpenApiClient.Models.HumanVoiceGuardrail.CreateFromDiscriminatorValue); } },
                 { "moderation", n => { Moderation = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.GuardrailsV1InputModeration>(global::Soenneker.ElevenLabs.OpenApiClient.Models.GuardrailsV1InputModeration.CreateFromDiscriminatorValue); } },
                 { "prompt_injection", n => { PromptInjection = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.PromptInjectionGuardrail>(global::Soenneker.ElevenLabs.OpenApiClient.Models.PromptInjectionGuardrail.CreateFromDiscriminatorValue); } },
+                { "synthetic_voice", n => { SyntheticVoice = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.SyntheticVoiceGuardrail>(global::Soenneker.ElevenLabs.OpenApiClient.Models.SyntheticVoiceGuardrail.CreateFromDiscriminatorValue); } },
                 { "version", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.Value1Version>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueVersion = default; _explicitNullProperties?.Remove("version"); AdditionalData["version"] = unknown; } else { Version = parsed; AdditionalData.Remove("version"); } } },
             };
         }
@@ -129,8 +155,10 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ContentGuardrailInput>("content", Content);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.CustomGuardrailInput>("custom", Custom);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.FocusGuardrail>("focus", Focus);
+            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.HumanVoiceGuardrail>("human_voice", HumanVoice);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.GuardrailsV1InputModeration>("moderation", Moderation);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.PromptInjectionGuardrail>("prompt_injection", PromptInjection);
+            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.SyntheticVoiceGuardrail>("synthetic_voice", SyntheticVoice);
             writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.Value1Version>("version", Version);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

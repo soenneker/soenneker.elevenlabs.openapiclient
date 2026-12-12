@@ -72,6 +72,14 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         #pragma warning disable CS1591
         MedicalAndLegal,
         #pragma warning restore CS1591
+        [EnumMember(Value = "synthetic_voice")]
+        #pragma warning disable CS1591
+        SyntheticVoice,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "human_voice")]
+        #pragma warning disable CS1591
+        HumanVoice,
+        #pragma warning restore CS1591
         [EnumMember(Value = "guardrail")]
         #pragma warning disable CS1591
         Guardrail,

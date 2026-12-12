@@ -4,9 +4,11 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.ElevenLabs.OpenApiClient.Models;
+using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Item.BillingPeriods;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Item.CompleteOnboarding;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Item.Subscription;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Item.Team;
+using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Item.Usage;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -20,6 +22,11 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.It
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithWorkspaceItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The billingPeriods property</summary>
+        public global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Item.BillingPeriods.BillingPeriodsRequestBuilder BillingPeriods
+        {
+            get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Item.BillingPeriods.BillingPeriodsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The completeOnboarding property</summary>
         public global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Item.CompleteOnboarding.CompleteOnboardingRequestBuilder CompleteOnboarding
         {
@@ -34,6 +41,11 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.It
         public global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Item.Team.TeamRequestBuilder Team
         {
             get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Item.Team.TeamRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The usage property</summary>
+        public global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Item.Usage.UsageRequestBuilder Usage
+        {
+            get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Item.Usage.UsageRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Reseller.Workspaces.Item.WithWorkspaceItemRequestBuilder"/> and sets the default values.
