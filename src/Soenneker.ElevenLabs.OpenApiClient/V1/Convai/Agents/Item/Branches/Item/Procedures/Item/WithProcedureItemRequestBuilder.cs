@@ -46,7 +46,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.Branches.Item
         {
         }
         /// <summary>
-        /// Remove a procedure from the agent&apos;s draft working set. Removing a folder cascades to its entire subtree, rejected if any procedure outside the subtree hands off into it.
+        /// Remove a procedure from the agent&apos;s draft working set. Removing a folder cascades to its entire subtree. Rejected if a procedure that stays on the branch still references a removed one.
         /// </summary>
         /// <returns>A <see cref="UntypedNode"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -96,7 +96,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.Branches.Item
             return await RequestAdapter.SendAsync<global::Soenneker.ElevenLabs.OpenApiClient.Models.ProcedureAtVersionResponseModel>(requestInfo, global::Soenneker.ElevenLabs.OpenApiClient.Models.ProcedureAtVersionResponseModel.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Remove a procedure from the agent&apos;s draft working set. Removing a folder cascades to its entire subtree, rejected if any procedure outside the subtree hands off into it.
+        /// Remove a procedure from the agent&apos;s draft working set. Removing a folder cascades to its entire subtree. Rejected if a procedure that stays on the branch still references a removed one.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
