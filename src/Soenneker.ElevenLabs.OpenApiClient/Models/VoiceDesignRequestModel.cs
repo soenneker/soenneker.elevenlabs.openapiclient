@@ -58,7 +58,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.</summary>
         public double? Loudness { get => _explicitNullValueLoudness; set { _explicitNullValueLoudness = value; AdditionalData?.Remove("loudness"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("loudness"); else _explicitNullProperties?.Remove("loudness"); } }
         private double? _explicitNullValueLoudness = default!;
-        /// <summary>Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3.</summary>
+        /// <summary>Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3, eleven_ttv_v4.</summary>
         public global::Soenneker.ElevenLabs.OpenApiClient.Models.VoiceDesignRequestModelModelId? ModelId { get => _explicitNullValueModelId; set { _explicitNullValueModelId = value; AdditionalData?.Remove("model_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model_id"); else _explicitNullProperties?.Remove("model_id"); } }
         private global::Soenneker.ElevenLabs.OpenApiClient.Models.VoiceDesignRequestModelModelId? _explicitNullValueModelId = default!;
         /// <summary>Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influence, 1 means almost no reference audio influence. Only supported when using the eleven_ttv_v3 model.</summary>

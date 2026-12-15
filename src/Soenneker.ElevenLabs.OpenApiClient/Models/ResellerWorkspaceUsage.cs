@@ -23,6 +23,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("channels") is { } nullNodeChannels && nullNodeChannels.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Channels = null;
             if (parseNode.GetChildNode("llm_tokens") is null) { _explicitNullValueLlmTokens = default!; _explicitNullProperties?.Remove("llm_tokens"); }
             else if (parseNode.GetChildNode("llm_tokens") is { } nullNodeLlmTokens && nullNodeLlmTokens.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LlmTokens = null;
+            if (parseNode.GetChildNode("metadata") is null) { _explicitNullValueMetadata = default!; _explicitNullProperties?.Remove("metadata"); }
+            else if (parseNode.GetChildNode("metadata") is { } nullNodeMetadata && nullNodeMetadata.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Metadata = null;
             if (parseNode.GetChildNode("phone_numbers") is null) { _explicitNullValuePhoneNumbers = default!; _explicitNullProperties?.Remove("phone_numbers"); }
             else if (parseNode.GetChildNode("phone_numbers") is { } nullNodePhoneNumbers && nullNodePhoneNumbers.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PhoneNumbers = null;
             if (parseNode.GetChildNode("receptionists") is null) { _explicitNullValueReceptionists = default!; _explicitNullProperties?.Remove("receptionists"); }
@@ -62,6 +64,16 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
 #else
         public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.ResellerLlmTokenUsage> LlmTokens { get => _explicitNullValueLlmTokens; set { _explicitNullValueLlmTokens = value; AdditionalData?.Remove("llm_tokens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("llm_tokens"); else _explicitNullProperties?.Remove("llm_tokens"); } }
         private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.ResellerLlmTokenUsage> _explicitNullValueLlmTokens = default!;
+#endif
+        /// <summary>Your own key-value pairs for the workspace.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.ResellerWorkspaceUsageMetadataProperty? Metadata { get => _explicitNullValueMetadata; set { _explicitNullValueMetadata = value; AdditionalData?.Remove("metadata"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("metadata"); else _explicitNullProperties?.Remove("metadata"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.ResellerWorkspaceUsageMetadataProperty? _explicitNullValueMetadata = default!;
+#nullable restore
+#else
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.ResellerWorkspaceUsageMetadataProperty Metadata { get => _explicitNullValueMetadata; set { _explicitNullValueMetadata = value; AdditionalData?.Remove("metadata"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("metadata"); else _explicitNullProperties?.Remove("metadata"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.ResellerWorkspaceUsageMetadataProperty _explicitNullValueMetadata = default!;
 #endif
         /// <summary>Numbers assigned to the business&apos;s receptionists now.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -116,11 +128,12 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "business_name", n => { BusinessName = n.GetStringValue(); } },
                 { "channels", n => { Channels = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.ResellerChannelUsage>(global::Soenneker.ElevenLabs.OpenApiClient.Models.ResellerChannelUsage.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "llm_tokens", n => { LlmTokens = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.ResellerLlmTokenUsage>(global::Soenneker.ElevenLabs.OpenApiClient.Models.ResellerLlmTokenUsage.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "metadata", n => { Metadata = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ResellerWorkspaceUsageMetadataProperty>(global::Soenneker.ElevenLabs.OpenApiClient.Models.ResellerWorkspaceUsageMetadataProperty.CreateFromDiscriminatorValue); } },
                 { "phone_numbers", n => { PhoneNumbers = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "receptionists", n => { Receptionists = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.ResellerReceptionistUsage>(global::Soenneker.ElevenLabs.OpenApiClient.Models.ResellerReceptionistUsage.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "workspace_id", n => { WorkspaceId = n.GetStringValue(); } },
@@ -136,6 +149,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             writer.WriteStringValue("business_name", BusinessName);
             writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.ResellerChannelUsage>("channels", Channels);
             writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.ResellerLlmTokenUsage>("llm_tokens", LlmTokens);
+            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ResellerWorkspaceUsageMetadataProperty>("metadata", Metadata);
             writer.WriteCollectionOfPrimitiveValues<string>("phone_numbers", PhoneNumbers);
             writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.ResellerReceptionistUsage>("receptionists", Receptionists);
             writer.WriteStringValue("workspace_id", WorkspaceId);

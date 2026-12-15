@@ -19,6 +19,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("charge_type") is null) { _explicitNullValueChargeType = default!; _explicitNullProperties?.Remove("charge_type"); }
             else if (parseNode.GetChildNode("charge_type") is { } nullNodeChargeType && nullNodeChargeType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ChargeType = null;
+            if (parseNode.GetChildNode("model") is null) { _explicitNullValueModel = default!; _explicitNullProperties?.Remove("model"); }
+            else if (parseNode.GetChildNode("model") is { } nullNodeModel && nullNodeModel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Model = null;
             if (parseNode.GetChildNode("quantity") is null) { _explicitNullValueQuantity = default!; _explicitNullProperties?.Remove("quantity"); }
             else if (parseNode.GetChildNode("quantity") is { } nullNodeQuantity && nullNodeQuantity.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Quantity = null;
         }
@@ -28,7 +30,10 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>The charge_type property</summary>
         public global::Soenneker.ElevenLabs.OpenApiClient.Models.LlmChargeType? ChargeType { get => _explicitNullValueChargeType; set { _explicitNullValueChargeType = value; AdditionalData?.Remove("charge_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("charge_type"); else _explicitNullProperties?.Remove("charge_type"); } }
         private global::Soenneker.ElevenLabs.OpenApiClient.Models.LlmChargeType? _explicitNullValueChargeType = default!;
-        /// <summary>Tokens, summed across models.</summary>
+        /// <summary>The LLM, as on your usage invoice; null for resellers not billed per model.</summary>
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.Llm? Model { get => _explicitNullValueModel; set { _explicitNullValueModel = value; AdditionalData?.Remove("model"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model"); else _explicitNullProperties?.Remove("model"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.Llm? _explicitNullValueModel = default!;
+        /// <summary>Tokens.</summary>
         public double? Quantity { get => _explicitNullValueQuantity; set { _explicitNullValueQuantity = value; AdditionalData?.Remove("quantity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("quantity"); else _explicitNullProperties?.Remove("quantity"); } }
         private double? _explicitNullValueQuantity = default!;
         /// <summary>
@@ -57,6 +62,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "charge_type", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.LlmChargeType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueChargeType = default; _explicitNullProperties?.Remove("charge_type"); AdditionalData["charge_type"] = unknown; } else { ChargeType = parsed; AdditionalData.Remove("charge_type"); } } },
+                { "model", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.Llm>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueModel = default; _explicitNullProperties?.Remove("model"); AdditionalData["model"] = unknown; } else { Model = parsed; AdditionalData.Remove("model"); } } },
                 { "quantity", n => { Quantity = n.GetDoubleValue(); } },
             };
         }
@@ -68,6 +74,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.LlmChargeType>("charge_type", ChargeType);
+            writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.Llm>("model", Model);
             writer.WriteDoubleValue("quantity", Quantity);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

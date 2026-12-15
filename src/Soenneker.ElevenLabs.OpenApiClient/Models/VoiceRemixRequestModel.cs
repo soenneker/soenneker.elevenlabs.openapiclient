@@ -23,6 +23,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("guidance_scale") is { } nullNodeGuidanceScale && nullNodeGuidanceScale.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GuidanceScale = null;
             if (parseNode.GetChildNode("loudness") is null) { _explicitNullValueLoudness = default!; _explicitNullProperties?.Remove("loudness"); }
             else if (parseNode.GetChildNode("loudness") is { } nullNodeLoudness && nullNodeLoudness.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Loudness = null;
+            if (parseNode.GetChildNode("model_id") is null) { _explicitNullValueModelId = default!; _explicitNullProperties?.Remove("model_id"); }
+            else if (parseNode.GetChildNode("model_id") is { } nullNodeModelId && nullNodeModelId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ModelId = null;
             if (parseNode.GetChildNode("prompt_strength") is null) { _explicitNullValuePromptStrength = default!; _explicitNullProperties?.Remove("prompt_strength"); }
             else if (parseNode.GetChildNode("prompt_strength") is { } nullNodePromptStrength && nullNodePromptStrength.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PromptStrength = null;
             if (parseNode.GetChildNode("remixing_session_id") is null) { _explicitNullValueRemixingSessionId = default!; _explicitNullProperties?.Remove("remixing_session_id"); }
@@ -50,6 +52,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.</summary>
         public double? Loudness { get => _explicitNullValueLoudness; set { _explicitNullValueLoudness = value; AdditionalData?.Remove("loudness"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("loudness"); else _explicitNullProperties?.Remove("loudness"); } }
         private double? _explicitNullValueLoudness = default!;
+        /// <summary>Model to use for the remix. Possible values: eleven_ttv_v3, eleven_ttv_v4.</summary>
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.VoiceRemixRequestModelModelId? ModelId { get => _explicitNullValueModelId; set { _explicitNullValueModelId = value; AdditionalData?.Remove("model_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model_id"); else _explicitNullProperties?.Remove("model_id"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.VoiceRemixRequestModelModelId? _explicitNullValueModelId = default!;
         /// <summary>Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influence, 1 means almost no reference audio influence. Only supported when using the eleven_ttv_v3 model.</summary>
         public double? PromptStrength { get => _explicitNullValuePromptStrength; set { _explicitNullValuePromptStrength = value; AdditionalData?.Remove("prompt_strength"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prompt_strength"); else _explicitNullProperties?.Remove("prompt_strength"); } }
         private double? _explicitNullValuePromptStrength = default!;
@@ -126,11 +131,12 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
                 { "auto_generate_text", n => { AutoGenerateText = n.GetBoolValue(); } },
                 { "guidance_scale", n => { GuidanceScale = n.GetDoubleValue(); } },
                 { "loudness", n => { Loudness = n.GetDoubleValue(); } },
+                { "model_id", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.VoiceRemixRequestModelModelId>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueModelId = default; _explicitNullProperties?.Remove("model_id"); AdditionalData["model_id"] = unknown; } else { ModelId = parsed; AdditionalData.Remove("model_id"); } } },
                 { "prompt_strength", n => { PromptStrength = n.GetDoubleValue(); } },
                 { "remixing_session_id", n => { RemixingSessionId = n.GetStringValue(); } },
                 { "remixing_session_iteration_id", n => { RemixingSessionIterationId = n.GetStringValue(); } },
@@ -150,6 +156,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             writer.WriteBoolValue("auto_generate_text", AutoGenerateText);
             writer.WriteDoubleValue("guidance_scale", GuidanceScale);
             writer.WriteDoubleValue("loudness", Loudness);
+            writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.VoiceRemixRequestModelModelId>("model_id", ModelId);
             writer.WriteDoubleValue("prompt_strength", PromptStrength);
             writer.WriteStringValue("remixing_session_id", RemixingSessionId);
             writer.WriteStringValue("remixing_session_iteration_id", RemixingSessionIterationId);

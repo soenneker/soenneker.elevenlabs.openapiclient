@@ -619,7 +619,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public string MuteMicrophone { get => _explicitNullValueMuteMicrophone; set { _explicitNullValueMuteMicrophone = value; AdditionalData?.Remove("mute_microphone"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mute_microphone"); else _explicitNullProperties?.Remove("mute_microphone"); } }
         private string _explicitNullValueMuteMicrophone = default!;
 #endif
-        /// <summary>Text and ARIA label for the new call button. Displayed when the caller already finished at least one call in order ot start the next one.</summary>
+        /// <summary>Text and ARIA label for the new call button. Displayed when the caller already finished at least one call in order to start the next one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? NewCall { get => _explicitNullValueNewCall; set { _explicitNullValueNewCall = value; AdditionalData?.Remove("new_call"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("new_call"); else _explicitNullProperties?.Remove("new_call"); } }

@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.ElevenLabs.OpenApiClient.Models
 {
-    /// <summary>Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3.</summary>
+    /// <summary>Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3, eleven_ttv_v4.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum VoiceDesignRequestModelModelId
     {
@@ -14,6 +14,10 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         [EnumMember(Value = "eleven_ttv_v3")]
         #pragma warning disable CS1591
         ElevenTtvV3,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "eleven_ttv_v4")]
+        #pragma warning disable CS1591
+        ElevenTtvV4,
         #pragma warning restore CS1591
     }
 }

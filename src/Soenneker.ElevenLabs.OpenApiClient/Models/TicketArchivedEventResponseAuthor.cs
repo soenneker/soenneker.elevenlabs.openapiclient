@@ -54,6 +54,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
                 "ai_agent" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthorTicketEventAiAgentAuthorResponse(),
                 "human_agent" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthorTicketEventHumanAgentAuthorResponse(),
                 "requester" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthorTicketEventRequesterAuthorResponse(),
+                "third_party" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthorTicketEventThirdPartyAuthorResponse(),
                 _ => new global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketArchivedEventResponseAuthor(),
             };
         }

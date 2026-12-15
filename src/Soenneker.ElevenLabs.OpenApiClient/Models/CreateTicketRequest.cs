@@ -80,12 +80,12 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>The requester property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.ElevenLabs.OpenApiClient.Models.CreateTicketRequestRequester? Requester { get => _explicitNullValueRequester; set { _explicitNullValueRequester = value; AdditionalData?.Remove("requester"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requester"); else _explicitNullProperties?.Remove("requester"); } }
-        private global::Soenneker.ElevenLabs.OpenApiClient.Models.CreateTicketRequestRequester? _explicitNullValueRequester = default!;
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.CreateTicketRequestRequesterAnyOf1? Requester { get => _explicitNullValueRequester; set { _explicitNullValueRequester = value; AdditionalData?.Remove("requester"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requester"); else _explicitNullProperties?.Remove("requester"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.CreateTicketRequestRequesterAnyOf1? _explicitNullValueRequester = default!;
 #nullable restore
 #else
-        public global::Soenneker.ElevenLabs.OpenApiClient.Models.CreateTicketRequestRequester Requester { get => _explicitNullValueRequester; set { _explicitNullValueRequester = value; AdditionalData?.Remove("requester"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requester"); else _explicitNullProperties?.Remove("requester"); } }
-        private global::Soenneker.ElevenLabs.OpenApiClient.Models.CreateTicketRequestRequester _explicitNullValueRequester = default!;
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.CreateTicketRequestRequesterAnyOf1 Requester { get => _explicitNullValueRequester; set { _explicitNullValueRequester = value; AdditionalData?.Remove("requester"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requester"); else _explicitNullProperties?.Remove("requester"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.CreateTicketRequestRequesterAnyOf1 _explicitNullValueRequester = default!;
 #endif
         /// <summary>The secondary_assignee property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -157,7 +157,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
                 { "deadline_at_unix_secs", n => { DeadlineAtUnixSecs = n.GetIntValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "priority", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketPriority>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePriority = default; _explicitNullProperties?.Remove("priority"); AdditionalData["priority"] = unknown; } else { Priority = parsed; AdditionalData.Remove("priority"); } } },
-                { "requester", n => { Requester = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.CreateTicketRequestRequester>(global::Soenneker.ElevenLabs.OpenApiClient.Models.CreateTicketRequestRequester.CreateFromDiscriminatorValue); } },
+                { "requester", n => { Requester = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.CreateTicketRequestRequesterAnyOf1>(global::Soenneker.ElevenLabs.OpenApiClient.Models.CreateTicketRequestRequesterAnyOf1.CreateFromDiscriminatorValue); } },
                 { "secondary_assignee", n => { SecondaryAssignee = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.CreateTicketRequestSecondaryAssigneeAnyOf1>(global::Soenneker.ElevenLabs.OpenApiClient.Models.CreateTicketRequestSecondaryAssigneeAnyOf1.CreateFromDiscriminatorValue); } },
                 { "subject", n => { Subject = n.GetStringValue(); } },
                 { "subscribers", n => { Subscribers = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketSubscriberRequest>(global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketSubscriberRequest.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -176,7 +176,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             writer.WriteIntValue("deadline_at_unix_secs", DeadlineAtUnixSecs);
             writer.WriteStringValue("description", Description);
             writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketPriority>("priority", Priority);
-            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.CreateTicketRequestRequester>("requester", Requester);
+            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.CreateTicketRequestRequesterAnyOf1>("requester", Requester);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.CreateTicketRequestSecondaryAssigneeAnyOf1>("secondary_assignee", SecondaryAssignee);
             writer.WriteStringValue("subject", Subject);
             writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.TicketSubscriberRequest>("subscribers", Subscribers);

@@ -108,7 +108,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputUpdateState UpdateState { get => _explicitNullValueUpdateState; set { _explicitNullValueUpdateState = value; AdditionalData?.Remove("update_state"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("update_state"); else _explicitNullProperties?.Remove("update_state"); } }
         private global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputUpdateState _explicitNullValueUpdateState = default!;
 #endif
-        /// <summary>The voicemail detection tool</summary>
+        /// <summary>The voicemail detection tool ends the call when voicemail is detected. It can leave a spoken message before hanging up, run a saved tool after the call ends, or do both.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.ElevenLabs.OpenApiClient.Models.BuiltInToolsInputVoicemailDetection? VoicemailDetection { get => _explicitNullValueVoicemailDetection; set { _explicitNullValueVoicemailDetection = value; AdditionalData?.Remove("voicemail_detection"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("voicemail_detection"); else _explicitNullProperties?.Remove("voicemail_detection"); } }

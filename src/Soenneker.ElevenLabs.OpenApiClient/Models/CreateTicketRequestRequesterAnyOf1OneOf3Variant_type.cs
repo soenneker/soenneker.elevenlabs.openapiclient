@@ -5,7 +5,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public enum CreateTicketRequestRequesterOneOf3Variant_type
+    public enum CreateTicketRequestRequesterAnyOf1OneOf3Variant_type
     #pragma warning restore CS1591
     {
         [EnumMember(Value = "slack")]

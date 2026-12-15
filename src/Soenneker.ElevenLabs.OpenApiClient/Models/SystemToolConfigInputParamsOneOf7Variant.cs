@@ -18,10 +18,22 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public override void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
             base.CaptureExplicitNulls(parseNode);
+            if (parseNode.GetChildNode("follow_up_tool_id") is null) { _explicitNullValueFollowUpToolId = default!; _explicitNullProperties?.Remove("follow_up_tool_id"); }
+            else if (parseNode.GetChildNode("follow_up_tool_id") is { } nullNodeFollowUpToolId && nullNodeFollowUpToolId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FollowUpToolId = null;
             if (parseNode.GetChildNode("voicemail_message") is null) { _explicitNullValueVoicemailMessage = default!; _explicitNullProperties?.Remove("voicemail_message"); }
             else if (parseNode.GetChildNode("voicemail_message") is { } nullNodeVoicemailMessage && nullNodeVoicemailMessage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VoicemailMessage = null;
         }
 
+        /// <summary>ID of an existing workspace webhook, integration webhook, or code tool. Set this on the agent, not a workflow node. When voicemail is detected, the agent collects the tool&apos;s inputs and runs it after the call ends, even if no voicemail_message is set. For example, select a tool that sends the recipient a WhatsApp message. Set to null for no follow-up. The tool does not run in simulations or in workspaces that require PCI compliance.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? FollowUpToolId { get => _explicitNullValueFollowUpToolId; set { _explicitNullValueFollowUpToolId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("follow_up_tool_id"); else _explicitNullProperties?.Remove("follow_up_tool_id"); } }
+        private string? _explicitNullValueFollowUpToolId = default!;
+#nullable restore
+#else
+        public string FollowUpToolId { get => _explicitNullValueFollowUpToolId; set { _explicitNullValueFollowUpToolId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("follow_up_tool_id"); else _explicitNullProperties?.Remove("follow_up_tool_id"); } }
+        private string _explicitNullValueFollowUpToolId = default!;
+#endif
         /// <summary>Optional message to leave on voicemail when detected. If not provided, the call will end immediately when voicemail is detected. Supports dynamic variables (e.g., {{system__time}}, {{system__call_duration_secs}}, {{custom_variable}}).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -50,6 +62,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
+                { "follow_up_tool_id", n => { FollowUpToolId = n.GetStringValue(); } },
                 { "voicemail_message", n => { VoicemailMessage = n.GetStringValue(); } },
             };
         }
@@ -61,6 +74,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
+            writer.WriteStringValue("follow_up_tool_id", FollowUpToolId);
             writer.WriteStringValue("voicemail_message", VoicemailMessage);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }

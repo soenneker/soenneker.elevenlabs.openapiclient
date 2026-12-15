@@ -5198,6 +5198,87 @@
         "x-fern-sdk-method-name": "convert"
       }
     },
+    "/v1/studio/projects/{projectId}/chapters/{chapterId}/convert": {
+      "post": {
+        "tags": [
+          "studio"
+        ],
+        "summary": "Convert Chapter",
+        "description": "Starts conversion of a specific chapter.",
+        "operationId": "ConvertChapterEndpoint",
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "description": "The ID of the Studio project.",
+            "required": true,
+            "schema": {
+              "examples": [
+                "21m00Tcm4TlvDq8ikWAM"
+              ],
+              "title": "Project Id",
+              "type": "string",
+              "description": "The ID of the Studio project."
+            }
+          },
+          {
+            "name": "chapterId",
+            "in": "path",
+            "description": "The ID of the chapter.",
+            "required": true,
+            "schema": {
+              "examples": [
+                "21m00Tcm4TlvDq8ikWAM"
+              ],
+              "title": "Chapter Id",
+              "type": "string",
+              "description": "The ID of the chapter."
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
+            "schema": {
+              "title": "Xi-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConvertChapterResponseModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "studio",
+          "projects",
+          "chapters"
+        ],
+        "x-fern-sdk-method-name": "convert"
+      }
+    },
     "/v1/studio/projects/{projectId}/snapshots": {
       "get": {
         "tags": [
@@ -5509,6 +5590,290 @@
           "snapshots"
         ],
         "x-fern-sdk-method-name": "stream_archive"
+      }
+    },
+    "/v1/studio/projects/{projectId}/chapters/{chapterId}/snapshots": {
+      "get": {
+        "tags": [
+          "studio"
+        ],
+        "summary": "List Chapter Snapshots",
+        "description": "Gets information about all the snapshots of a chapter. Each snapshot can be downloaded as audio. Whenever a chapter is converted a snapshot will automatically be created.",
+        "operationId": "GetChapterSnapshots",
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "description": "The ID of the Studio project.",
+            "required": true,
+            "schema": {
+              "examples": [
+                "21m00Tcm4TlvDq8ikWAM"
+              ],
+              "title": "Project Id",
+              "type": "string",
+              "description": "The ID of the Studio project."
+            }
+          },
+          {
+            "name": "chapterId",
+            "in": "path",
+            "description": "The ID of the chapter.",
+            "required": true,
+            "schema": {
+              "examples": [
+                "21m00Tcm4TlvDq8ikWAM"
+              ],
+              "title": "Chapter Id",
+              "type": "string",
+              "description": "The ID of the chapter."
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
+            "schema": {
+              "title": "Xi-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChapterSnapshotsResponseModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "studio",
+          "projects",
+          "chapters",
+          "snapshots"
+        ],
+        "x-fern-sdk-method-name": "list"
+      }
+    },
+    "/v1/studio/projects/{projectId}/chapters/{chapterId}/snapshots/{chapterSnapshotId}": {
+      "get": {
+        "tags": [
+          "studio"
+        ],
+        "summary": "Get Chapter Snapshot",
+        "description": "Returns the chapter snapshot.",
+        "operationId": "GetChapterSnapshotEndpoint",
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "description": "The ID of the Studio project.",
+            "required": true,
+            "schema": {
+              "examples": [
+                "21m00Tcm4TlvDq8ikWAM"
+              ],
+              "title": "Project Id",
+              "type": "string",
+              "description": "The ID of the Studio project."
+            }
+          },
+          {
+            "name": "chapterId",
+            "in": "path",
+            "description": "The ID of the chapter.",
+            "required": true,
+            "schema": {
+              "examples": [
+                "21m00Tcm4TlvDq8ikWAM"
+              ],
+              "title": "Chapter Id",
+              "type": "string",
+              "description": "The ID of the chapter."
+            }
+          },
+          {
+            "name": "chapterSnapshotId",
+            "in": "path",
+            "description": "The ID of the chapter snapshot.",
+            "required": true,
+            "schema": {
+              "examples": [
+                "21m00Tcm4TlvDq8ikWAM"
+              ],
+              "title": "Chapter Snapshot Id",
+              "type": "string",
+              "description": "The ID of the chapter snapshot."
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
+            "schema": {
+              "title": "Xi-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChapterSnapshotExtendedResponseModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "studio",
+          "projects",
+          "chapters",
+          "snapshots"
+        ],
+        "x-fern-sdk-method-name": "get"
+      }
+    },
+    "/v1/studio/projects/{projectId}/chapters/{chapterId}/snapshots/{chapterSnapshotId}/stream": {
+      "post": {
+        "tags": [
+          "studio"
+        ],
+        "summary": "Stream Chapter Audio",
+        "description": "Stream the audio from a chapter snapshot. Use \u0060GET /v1/studio/projects/{project_id}/chapters/{chapter_id}/snapshots\u0060 to return the snapshots of a chapter.",
+        "operationId": "StreamChapterSnapshotAudio",
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "description": "The ID of the Studio project.",
+            "required": true,
+            "schema": {
+              "examples": [
+                "21m00Tcm4TlvDq8ikWAM"
+              ],
+              "title": "Project Id",
+              "type": "string",
+              "description": "The ID of the Studio project."
+            }
+          },
+          {
+            "name": "chapterId",
+            "in": "path",
+            "description": "The ID of the chapter.",
+            "required": true,
+            "schema": {
+              "examples": [
+                "21m00Tcm4TlvDq8ikWAM"
+              ],
+              "title": "Chapter Id",
+              "type": "string",
+              "description": "The ID of the chapter."
+            }
+          },
+          {
+            "name": "chapterSnapshotId",
+            "in": "path",
+            "description": "The ID of the chapter snapshot.",
+            "required": true,
+            "schema": {
+              "examples": [
+                "21m00Tcm4TlvDq8ikWAM"
+              ],
+              "title": "Chapter Snapshot Id",
+              "type": "string",
+              "description": "The ID of the chapter snapshot."
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
+            "schema": {
+              "title": "Xi-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BodyStreamChapterAudioV1StudioProjectsProjectIdChaptersChapterIdSnapshotsChapterSnapshotIdStreamPost"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Streaming audio data",
+            "content": {
+              "audio/mpeg": {
+                "schema": {
+                  "$ref": "#/components/schemas/StreamChapterSnapshotAudio200MpegResponseSchema"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "studio",
+          "projects",
+          "chapters",
+          "snapshots"
+        ],
+        "x-fern-sdk-method-name": "stream",
+        "x-fern-streaming": true
       }
     },
     "/v1/studio/projects/{projectId}/chapters": {
@@ -5899,371 +6264,6 @@
           "chapters"
         ],
         "x-fern-sdk-method-name": "delete"
-      }
-    },
-    "/v1/studio/projects/{projectId}/chapters/{chapterId}/convert": {
-      "post": {
-        "tags": [
-          "studio"
-        ],
-        "summary": "Convert Chapter",
-        "description": "Starts conversion of a specific chapter.",
-        "operationId": "ConvertChapterEndpoint",
-        "parameters": [
-          {
-            "name": "projectId",
-            "in": "path",
-            "description": "The ID of the Studio project.",
-            "required": true,
-            "schema": {
-              "examples": [
-                "21m00Tcm4TlvDq8ikWAM"
-              ],
-              "title": "Project Id",
-              "type": "string",
-              "description": "The ID of the Studio project."
-            }
-          },
-          {
-            "name": "chapterId",
-            "in": "path",
-            "description": "The ID of the chapter.",
-            "required": true,
-            "schema": {
-              "examples": [
-                "21m00Tcm4TlvDq8ikWAM"
-              ],
-              "title": "Chapter Id",
-              "type": "string",
-              "description": "The ID of the chapter."
-            }
-          },
-          {
-            "name": "xi-api-key",
-            "in": "header",
-            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
-            "schema": {
-              "title": "Xi-Api-Key",
-              "type": [
-                "null",
-                "string"
-              ],
-              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ConvertChapterResponseModel"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HttpValidationError"
-                }
-              }
-            }
-          }
-        },
-        "x-fern-sdk-group-name": [
-          "studio",
-          "projects",
-          "chapters"
-        ],
-        "x-fern-sdk-method-name": "convert"
-      }
-    },
-    "/v1/studio/projects/{projectId}/chapters/{chapterId}/snapshots": {
-      "get": {
-        "tags": [
-          "studio"
-        ],
-        "summary": "List Chapter Snapshots",
-        "description": "Gets information about all the snapshots of a chapter. Each snapshot can be downloaded as audio. Whenever a chapter is converted a snapshot will automatically be created.",
-        "operationId": "GetChapterSnapshots",
-        "parameters": [
-          {
-            "name": "projectId",
-            "in": "path",
-            "description": "The ID of the Studio project.",
-            "required": true,
-            "schema": {
-              "examples": [
-                "21m00Tcm4TlvDq8ikWAM"
-              ],
-              "title": "Project Id",
-              "type": "string",
-              "description": "The ID of the Studio project."
-            }
-          },
-          {
-            "name": "chapterId",
-            "in": "path",
-            "description": "The ID of the chapter.",
-            "required": true,
-            "schema": {
-              "examples": [
-                "21m00Tcm4TlvDq8ikWAM"
-              ],
-              "title": "Chapter Id",
-              "type": "string",
-              "description": "The ID of the chapter."
-            }
-          },
-          {
-            "name": "xi-api-key",
-            "in": "header",
-            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
-            "schema": {
-              "title": "Xi-Api-Key",
-              "type": [
-                "null",
-                "string"
-              ],
-              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ChapterSnapshotsResponseModel"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HttpValidationError"
-                }
-              }
-            }
-          }
-        },
-        "x-fern-sdk-group-name": [
-          "studio",
-          "projects",
-          "chapters",
-          "snapshots"
-        ],
-        "x-fern-sdk-method-name": "list"
-      }
-    },
-    "/v1/studio/projects/{projectId}/chapters/{chapterId}/snapshots/{chapterSnapshotId}": {
-      "get": {
-        "tags": [
-          "studio"
-        ],
-        "summary": "Get Chapter Snapshot",
-        "description": "Returns the chapter snapshot.",
-        "operationId": "GetChapterSnapshotEndpoint",
-        "parameters": [
-          {
-            "name": "projectId",
-            "in": "path",
-            "description": "The ID of the Studio project.",
-            "required": true,
-            "schema": {
-              "examples": [
-                "21m00Tcm4TlvDq8ikWAM"
-              ],
-              "title": "Project Id",
-              "type": "string",
-              "description": "The ID of the Studio project."
-            }
-          },
-          {
-            "name": "chapterId",
-            "in": "path",
-            "description": "The ID of the chapter.",
-            "required": true,
-            "schema": {
-              "examples": [
-                "21m00Tcm4TlvDq8ikWAM"
-              ],
-              "title": "Chapter Id",
-              "type": "string",
-              "description": "The ID of the chapter."
-            }
-          },
-          {
-            "name": "chapterSnapshotId",
-            "in": "path",
-            "description": "The ID of the chapter snapshot.",
-            "required": true,
-            "schema": {
-              "examples": [
-                "21m00Tcm4TlvDq8ikWAM"
-              ],
-              "title": "Chapter Snapshot Id",
-              "type": "string",
-              "description": "The ID of the chapter snapshot."
-            }
-          },
-          {
-            "name": "xi-api-key",
-            "in": "header",
-            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
-            "schema": {
-              "title": "Xi-Api-Key",
-              "type": [
-                "null",
-                "string"
-              ],
-              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ChapterSnapshotExtendedResponseModel"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HttpValidationError"
-                }
-              }
-            }
-          }
-        },
-        "x-fern-sdk-group-name": [
-          "studio",
-          "projects",
-          "chapters",
-          "snapshots"
-        ],
-        "x-fern-sdk-method-name": "get"
-      }
-    },
-    "/v1/studio/projects/{projectId}/chapters/{chapterId}/snapshots/{chapterSnapshotId}/stream": {
-      "post": {
-        "tags": [
-          "studio"
-        ],
-        "summary": "Stream Chapter Audio",
-        "description": "Stream the audio from a chapter snapshot. Use \u0060GET /v1/studio/projects/{project_id}/chapters/{chapter_id}/snapshots\u0060 to return the snapshots of a chapter.",
-        "operationId": "StreamChapterSnapshotAudio",
-        "parameters": [
-          {
-            "name": "projectId",
-            "in": "path",
-            "description": "The ID of the Studio project.",
-            "required": true,
-            "schema": {
-              "examples": [
-                "21m00Tcm4TlvDq8ikWAM"
-              ],
-              "title": "Project Id",
-              "type": "string",
-              "description": "The ID of the Studio project."
-            }
-          },
-          {
-            "name": "chapterId",
-            "in": "path",
-            "description": "The ID of the chapter.",
-            "required": true,
-            "schema": {
-              "examples": [
-                "21m00Tcm4TlvDq8ikWAM"
-              ],
-              "title": "Chapter Id",
-              "type": "string",
-              "description": "The ID of the chapter."
-            }
-          },
-          {
-            "name": "chapterSnapshotId",
-            "in": "path",
-            "description": "The ID of the chapter snapshot.",
-            "required": true,
-            "schema": {
-              "examples": [
-                "21m00Tcm4TlvDq8ikWAM"
-              ],
-              "title": "Chapter Snapshot Id",
-              "type": "string",
-              "description": "The ID of the chapter snapshot."
-            }
-          },
-          {
-            "name": "xi-api-key",
-            "in": "header",
-            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
-            "schema": {
-              "title": "Xi-Api-Key",
-              "type": [
-                "null",
-                "string"
-              ],
-              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/BodyStreamChapterAudioV1StudioProjectsProjectIdChaptersChapterIdSnapshotsChapterSnapshotIdStreamPost"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Streaming audio data",
-            "content": {
-              "audio/mpeg": {
-                "schema": {
-                  "$ref": "#/components/schemas/StreamChapterSnapshotAudio200MpegResponseSchema"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HttpValidationError"
-                }
-              }
-            }
-          }
-        },
-        "x-fern-sdk-group-name": [
-          "studio",
-          "projects",
-          "chapters",
-          "snapshots"
-        ],
-        "x-fern-sdk-method-name": "stream",
-        "x-fern-streaming": true
       }
     },
     "/v1/studio/projects/{projectId}/muted-tracks": {
@@ -63630,6 +63630,23 @@
             "description": "When true, analyze the video\u0027s audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.",
             "default": false
           },
+          "finetune_id": {
+            "title": "Finetune Id",
+            "maxLength": 100,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The ID of the finetune to use for the generation"
+          },
+          "finetune_strength": {
+            "title": "Finetune Strength",
+            "maximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "type": "number",
+            "description": "How strongly the finetune influences the generation, where 1 is the strongest..",
+            "default": 1.0
+          },
           "sign_with_c2pa": {
             "title": "Sign With C2Pa",
             "type": "boolean",
@@ -79948,7 +79965,7 @@
             "$ref": "#/components/schemas/CreateTicketRequestPriority"
           },
           "requester": {
-            "$ref": "#/components/schemas/TicketRequesterResponse"
+            "$ref": "#/components/schemas/GetTicketResponseRequester"
           },
           "tag_ids": {
             "title": "Tag Ids",
@@ -92140,6 +92157,9 @@
             "title": "Business Name",
             "type": "string"
           },
+          "metadata": {
+            "$ref": "#/components/schemas/ProvisionResellerWorkspaceResponseMetadataProperty"
+          },
           "billing_tier": {
             "title": "Billing Tier",
             "type": [
@@ -92195,9 +92215,6 @@
               "integer"
             ],
             "description": "When onboarding finished. Until then the onboarding wizard may replace or remove the workspace\u0027s business data."
-          },
-          "metadata": {
-            "$ref": "#/components/schemas/ProvisionResellerWorkspaceResponseMetadataProperty"
           },
           "member_results": {
             "title": "Member Results",
@@ -95306,6 +95323,9 @@
             "title": "Business Name",
             "type": "string"
           },
+          "metadata": {
+            "$ref": "#/components/schemas/ReceptionResellerWorkspaceBillingPeriodsMetadataProperty"
+          },
           "periods": {
             "title": "Periods",
             "type": "array",
@@ -97725,6 +97745,7 @@
         "title": "ResellerLLMTokenUsage",
         "required": [
           "charge_type",
+          "model",
           "quantity"
         ],
         "type": "object",
@@ -97732,10 +97753,13 @@
           "charge_type": {
             "$ref": "#/components/schemas/LlmChargeType"
           },
+          "model": {
+            "$ref": "#/components/schemas/ResellerLlmTokenUsageModel"
+          },
           "quantity": {
             "title": "Quantity",
             "type": "number",
-            "description": "Tokens, summed across models."
+            "description": "Tokens."
           }
         }
       },
@@ -98347,6 +98371,9 @@
             "title": "Business Name",
             "type": "string"
           },
+          "metadata": {
+            "$ref": "#/components/schemas/ResellerWorkspaceSummaryMetadataProperty"
+          },
           "billing_tier": {
             "title": "Billing Tier",
             "type": [
@@ -98402,9 +98429,6 @@
               "integer"
             ],
             "description": "When onboarding finished. Until then the onboarding wizard may replace or remove the workspace\u0027s business data."
-          },
-          "metadata": {
-            "$ref": "#/components/schemas/ResellerWorkspaceSummaryMetadataProperty"
           }
         }
       },
@@ -98441,6 +98465,9 @@
           "business_name": {
             "title": "Business Name",
             "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/ResellerWorkspaceUsageMetadataProperty"
           },
           "phone_numbers": {
             "title": "Phone Numbers",
@@ -101168,7 +101195,7 @@
           "status": {
             "title": "Status",
             "type": "string",
-            "description": "The status of the start speaker seperation request. If the request was successful, the status will be \u0027ok\u0027. Otherwise an error message with status 500 will be returned."
+            "description": "The status of the start speaker separation request. If the request was successful, the status will be \u0027ok\u0027. Otherwise an error message with status 500 will be returned."
           }
         },
         "example": {
@@ -104112,7 +104139,7 @@
             "$ref": "#/components/schemas/CreateTicketRequestPriority"
           },
           "requester": {
-            "$ref": "#/components/schemas/TicketRequesterResponse"
+            "$ref": "#/components/schemas/GetTicketResponseRequester"
           },
           "assignee": {
             "$ref": "#/components/schemas/TicketListItemResponseAssignee"
@@ -108880,6 +108907,9 @@
               "number"
             ],
             "description": "Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influence, 1 means almost no reference audio influence. Only supported when using the eleven_ttv_v3 model."
+          },
+          "model_id": {
+            "$ref": "#/components/schemas/VoiceRemixRequestModelModelId"
           }
         }
       },
@@ -112037,7 +112067,7 @@
               "null",
               "string"
             ],
-            "description": "Text and ARIA label for the new call button. Displayed when the caller already finished at least one call in order ot start the next one."
+            "description": "Text and ARIA label for the new call button. Displayed when the caller already finished at least one call in order to start the next one."
           },
           "resume_call": {
             "title": "Resume Call",
@@ -120251,7 +120281,7 @@
             "$ref": "#/components/schemas/SystemToolConfigInputParams"
           }
         },
-        "description": "The voicemail detection tool",
+        "description": "The voicemail detection tool ends the call when voicemail is detected. It can leave a spoken message before hanging up, run a saved tool after the call ends, or do both.",
         "x-client-original-nullable-union": {
           "anyOf": [
             {
@@ -120261,7 +120291,7 @@
               "type": "null"
             }
           ],
-          "description": "The voicemail detection tool"
+          "description": "The voicemail detection tool ends the call when voicemail is detected. It can leave a spoken message before hanging up, run a saved tool after the call ends, or do both."
         }
       },
       "BuiltInToolsOutputTransferToAgent": {
@@ -121163,7 +121193,7 @@
             "$ref": "#/components/schemas/SystemToolConfigOutputParams"
           }
         },
-        "description": "The voicemail detection tool",
+        "description": "The voicemail detection tool ends the call when voicemail is detected. It can leave a spoken message before hanging up, run a saved tool after the call ends, or do both.",
         "x-client-original-nullable-union": {
           "anyOf": [
             {
@@ -121173,7 +121203,7 @@
               "type": "null"
             }
           ],
-          "description": "The voicemail detection tool"
+          "description": "The voicemail detection tool ends the call when voicemail is detected. It can leave a spoken message before hanging up, run a saved tool after the call ends, or do both."
         }
       },
       "BulkOperationResponseError": {
@@ -125570,60 +125600,13 @@
       },
       "CreateTicketRequestRequester": {
         "title": "Requester",
-        "x-client-original-discriminator": {
-          "propertyName": "type",
-          "mapping": {
-            "email": "#/components/schemas/TicketRequesterByEmailRequest",
-            "slack": "#/components/schemas/TicketRequesterBySlackRequest",
-            "user_id": "#/components/schemas/TicketRequesterByUserIdRequest"
-          }
-        },
-        "discriminator": {
-          "propertyName": "type",
-          "mapping": {
-            "user_id": "#/components/schemas/CreateTicketRequestRequesterOneOf1Variant",
-            "email": "#/components/schemas/CreateTicketRequestRequesterOneOf2Variant",
-            "slack": "#/components/schemas/CreateTicketRequestRequesterOneOf3Variant"
-          }
-        },
-        "x-client-original-tagged-union": {
-          "title": "Requester",
-          "oneOf": [
-            {
-              "$ref": "#/components/schemas/CreateTicketRequestRequesterOneOf1"
-            },
-            {
-              "$ref": "#/components/schemas/CreateTicketRequestRequesterOneOf2"
-            },
-            {
-              "$ref": "#/components/schemas/CreateTicketRequestRequesterOneOf3"
-            }
-          ],
-          "x-client-original-discriminator": {
-            "propertyName": "type",
-            "mapping": {
-              "email": "#/components/schemas/TicketRequesterByEmailRequest",
-              "slack": "#/components/schemas/TicketRequesterBySlackRequest",
-              "user_id": "#/components/schemas/TicketRequesterByUserIdRequest"
-            }
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/CreateTicketRequestRequesterAnyOf1"
           },
-          "discriminator": {
-            "propertyName": "type",
-            "mapping": {
-              "user_id": "#/components/schemas/CreateTicketRequestRequesterOneOf1",
-              "email": "#/components/schemas/CreateTicketRequestRequesterOneOf2",
-              "slack": "#/components/schemas/CreateTicketRequestRequesterOneOf3"
-            }
+          {
+            "type": "null"
           }
-        },
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "type"
         ]
       },
       "CreateTicketRequestAuthor": {
@@ -129252,6 +129235,64 @@
           }
         ],
         "description": "None when repeat_count==1 (no bucketing). Otherwise tracks bucketing lifecycle."
+      },
+      "GetTicketResponseRequester": {
+        "title": "TicketRequesterResponse",
+        "required": [
+          "id",
+          "first_name",
+          "last_name",
+          "full_name",
+          "email"
+        ],
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "first_name": {
+            "title": "First Name",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "last_name": {
+            "title": "Last Name",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "full_name": {
+            "title": "Full Name",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "email": {
+            "title": "Email",
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/TicketRequesterResponse"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
       },
       "GetTicketResponseAssignee": {
         "title": "Assignee",
@@ -135007,6 +135048,17 @@
           }
         ]
       },
+      "ResellerLlmTokenUsageModel": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/Llm"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "The LLM, as on your usage invoice; null for resellers not billed per model."
+      },
       "ResellerWelcomeCopySubjectItem": {
         "x-client-original-discriminator": {
           "propertyName": "type",
@@ -138332,13 +138384,15 @@
           "mapping": {
             "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
             "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse",
-            "requester": "#/components/schemas/TicketEventRequesterAuthorResponse"
+            "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+            "third_party": "#/components/schemas/TicketEventThirdPartyAuthorResponse"
           }
         },
         "discriminator": {
           "propertyName": "type",
           "mapping": {
             "requester": "#/components/schemas/TicketArchivedEventResponseAuthorTicketEventRequesterAuthorResponse",
+            "third_party": "#/components/schemas/TicketArchivedEventResponseAuthorTicketEventThirdPartyAuthorResponse",
             "ai_agent": "#/components/schemas/TicketArchivedEventResponseAuthorTicketEventAiAgentAuthorResponse",
             "human_agent": "#/components/schemas/TicketArchivedEventResponseAuthorTicketEventHumanAgentAuthorResponse"
           }
@@ -138348,6 +138402,9 @@
           "oneOf": [
             {
               "$ref": "#/components/schemas/TicketEventRequesterAuthorResponse"
+            },
+            {
+              "$ref": "#/components/schemas/TicketEventThirdPartyAuthorResponse"
             },
             {
               "$ref": "#/components/schemas/TicketEventAiAgentAuthorResponse"
@@ -138361,13 +138418,15 @@
             "mapping": {
               "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
               "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse",
-              "requester": "#/components/schemas/TicketEventRequesterAuthorResponse"
+              "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+              "third_party": "#/components/schemas/TicketEventThirdPartyAuthorResponse"
             }
           },
           "discriminator": {
             "propertyName": "type",
             "mapping": {
               "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+              "third_party": "#/components/schemas/TicketEventThirdPartyAuthorResponse",
               "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
               "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse"
             }
@@ -142447,7 +142506,7 @@
               "null",
               "string"
             ],
-            "description": "Text and ARIA label for the new call button. Displayed when the caller already finished at least one call in order ot start the next one."
+            "description": "Text and ARIA label for the new call button. Displayed when the caller already finished at least one call in order to start the next one."
           },
           "resume_call": {
             "title": "Resume Call",
@@ -147150,6 +147209,14 @@
         },
         "description": "Your own key-value pairs for the workspace, such as your customer or contract id. Up to 20 keys of up to 40 characters, without \u0060.\u0060 or \u0060$\u0060, and values of up to 500 characters. Not shown to the workspace\u0027s members."
       },
+      "ReceptionResellerWorkspaceBillingPeriodsMetadataProperty": {
+        "title": "Metadata",
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Your own key-value pairs for the workspace."
+      },
       "RefreshTokenAuthResponseExtraParamsProperty": {
         "title": "Extra Params",
         "type": "object",
@@ -147158,6 +147225,14 @@
         }
       },
       "ResellerWorkspaceSummaryMetadataProperty": {
+        "title": "Metadata",
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Your own key-value pairs for the workspace."
+      },
+      "ResellerWorkspaceUsageMetadataProperty": {
         "title": "Metadata",
         "type": "object",
         "additionalProperties": {
@@ -161577,6 +161652,24 @@
           ]
         }
       },
+      "ThirdPartyType": {
+        "title": "Type",
+        "enum": [
+          "third_party"
+        ],
+        "type": "string",
+        "x-client-original-const": "third_party",
+        "x-ms-enum": {
+          "name": "ThirdPartyType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "third_party",
+              "name": "ThirdParty"
+            }
+          ]
+        }
+      },
       "TicketHumanAgentAssigneeResponseType": {
         "title": "Type",
         "enum": [
@@ -162947,10 +163040,11 @@
         "title": "Model Id",
         "enum": [
           "eleven_multilingual_ttv_v2",
-          "eleven_ttv_v3"
+          "eleven_ttv_v3",
+          "eleven_ttv_v4"
         ],
         "type": "string",
-        "description": "Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3.",
+        "description": "Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3, eleven_ttv_v4.",
         "x-ms-enum": {
           "name": "VoiceDesignRequestModelModelId",
           "modelAsString": false,
@@ -162962,6 +163056,10 @@
             {
               "value": "eleven_ttv_v3",
               "name": "ElevenTtvV3"
+            },
+            {
+              "value": "eleven_ttv_v4",
+              "name": "ElevenTtvV4"
             }
           ]
         }
@@ -162998,6 +163096,32 @@
             {
               "value": "voice",
               "name": "Voice"
+            }
+          ]
+        }
+      },
+      "VoiceRemixRequestModelModelId": {
+        "examples": [
+          "eleven_ttv_v3"
+        ],
+        "title": "Model Id",
+        "enum": [
+          "eleven_ttv_v3",
+          "eleven_ttv_v4"
+        ],
+        "type": "string",
+        "description": "Model to use for the remix. Possible values: eleven_ttv_v3, eleven_ttv_v4.",
+        "x-ms-enum": {
+          "name": "VoiceRemixRequestModelModelId",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "eleven_ttv_v3",
+              "name": "ElevenTtvV3"
+            },
+            {
+              "value": "eleven_ttv_v4",
+              "name": "ElevenTtvV4"
             }
           ]
         }
@@ -168810,6 +168934,62 @@
               "client": "#/components/schemas/ConversationHistoryTranscriptToolCallCommonModelOutputToolDetailsAnyOf1OneOf2",
               "mcp": "#/components/schemas/ConversationHistoryTranscriptToolCallCommonModelOutputToolDetailsAnyOf1OneOf3",
               "api_integration_webhook": "#/components/schemas/ConversationHistoryTranscriptToolCallApiIntegrationWebhookDetailsOutput"
+            }
+          }
+        },
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "CreateTicketRequestRequesterAnyOf1": {
+        "x-client-original-discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "email": "#/components/schemas/TicketRequesterByEmailRequest",
+            "slack": "#/components/schemas/TicketRequesterBySlackRequest",
+            "user_id": "#/components/schemas/TicketRequesterByUserIdRequest"
+          }
+        },
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "user_id": "#/components/schemas/CreateTicketRequestRequesterAnyOf1OneOf1Variant",
+            "email": "#/components/schemas/CreateTicketRequestRequesterAnyOf1OneOf2Variant",
+            "slack": "#/components/schemas/CreateTicketRequestRequesterAnyOf1OneOf3Variant"
+          }
+        },
+        "x-client-original-tagged-union": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/CreateTicketRequestRequesterAnyOf1OneOf1"
+            },
+            {
+              "$ref": "#/components/schemas/CreateTicketRequestRequesterAnyOf1OneOf2"
+            },
+            {
+              "$ref": "#/components/schemas/CreateTicketRequestRequesterAnyOf1OneOf3"
+            }
+          ],
+          "x-client-original-discriminator": {
+            "propertyName": "type",
+            "mapping": {
+              "email": "#/components/schemas/TicketRequesterByEmailRequest",
+              "slack": "#/components/schemas/TicketRequesterBySlackRequest",
+              "user_id": "#/components/schemas/TicketRequesterByUserIdRequest"
+            }
+          },
+          "discriminator": {
+            "propertyName": "type",
+            "mapping": {
+              "user_id": "#/components/schemas/CreateTicketRequestRequesterAnyOf1OneOf1",
+              "email": "#/components/schemas/CreateTicketRequestRequesterAnyOf1OneOf2",
+              "slack": "#/components/schemas/CreateTicketRequestRequesterAnyOf1OneOf3"
             }
           }
         },
@@ -179192,145 +179372,6 @@
               }
             },
             "required": [
-              "type"
-            ]
-          }
-        ]
-      },
-      "CreateTicketRequestRequesterOneOf1Variant": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/CreateTicketRequestRequester"
-          },
-          {
-            "type": "object",
-            "properties": {
-              "type": {
-                "title": "Type",
-                "enum": [
-                  "user_id"
-                ],
-                "type": "string",
-                "x-client-original-const": "user_id",
-                "x-ms-enum": {
-                  "name": "Type",
-                  "modelAsString": false,
-                  "values": [
-                    {
-                      "value": "user_id",
-                      "name": "UserId"
-                    }
-                  ]
-                }
-              },
-              "value": {
-                "title": "Value",
-                "minLength": 1,
-                "type": "string"
-              }
-            },
-            "required": [
-              "value",
-              "type"
-            ]
-          }
-        ]
-      },
-      "CreateTicketRequestRequesterOneOf2Variant": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/CreateTicketRequestRequester"
-          },
-          {
-            "type": "object",
-            "properties": {
-              "type": {
-                "title": "Type",
-                "enum": [
-                  "email"
-                ],
-                "type": "string",
-                "x-client-original-const": "email",
-                "x-ms-enum": {
-                  "name": "Type",
-                  "modelAsString": false,
-                  "values": [
-                    {
-                      "value": "email",
-                      "name": "Email"
-                    }
-                  ]
-                }
-              },
-              "value": {
-                "title": "Value",
-                "minLength": 1,
-                "type": "string"
-              },
-              "full_name": {
-                "title": "Full Name",
-                "minLength": 1,
-                "type": [
-                  "null",
-                  "string"
-                ]
-              }
-            },
-            "required": [
-              "value",
-              "type"
-            ]
-          }
-        ]
-      },
-      "CreateTicketRequestRequesterOneOf3Variant": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/CreateTicketRequestRequester"
-          },
-          {
-            "type": "object",
-            "properties": {
-              "type": {
-                "title": "Type",
-                "enum": [
-                  "slack"
-                ],
-                "type": "string",
-                "x-client-original-const": "slack",
-                "x-ms-enum": {
-                  "name": "Type",
-                  "modelAsString": false,
-                  "values": [
-                    {
-                      "value": "slack",
-                      "name": "Slack"
-                    }
-                  ]
-                }
-              },
-              "team_id": {
-                "title": "Team Id",
-                "minLength": 1,
-                "type": "string"
-              },
-              "user_id": {
-                "title": "User Id",
-                "minLength": 1,
-                "type": "string"
-              },
-              "full_name": {
-                "title": "Full Name",
-                "minLength": 1,
-                "type": [
-                  "null",
-                  "string"
-                ]
-              }
-            },
-            "required": [
-              "team_id",
-              "user_id",
               "type"
             ]
           }
@@ -193868,6 +193909,14 @@
                   "string"
                 ],
                 "description": "Optional message to leave on voicemail when detected. If not provided, the call will end immediately when voicemail is detected. Supports dynamic variables (e.g., {{system__time}}, {{system__call_duration_secs}}, {{custom_variable}})."
+              },
+              "follow_up_tool_id": {
+                "title": "Follow Up Tool Id",
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "ID of an existing workspace webhook, integration webhook, or code tool. Set this on the agent, not a workflow node. When voicemail is detected, the agent collects the tool\u0027s inputs and runs it after the call ends, even if no voicemail_message is set. For example, select a tool that sends the recipient a WhatsApp message. Set to null for no follow-up. The tool does not run in simulations or in workspaces that require PCI compliance."
               }
             },
             "required": [
@@ -194349,6 +194398,14 @@
                   "string"
                 ],
                 "description": "Optional message to leave on voicemail when detected. If not provided, the call will end immediately when voicemail is detected. Supports dynamic variables (e.g., {{system__time}}, {{system__call_duration_secs}}, {{custom_variable}})."
+              },
+              "follow_up_tool_id": {
+                "title": "Follow Up Tool Id",
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "ID of an existing workspace webhook, integration webhook, or code tool. Set this on the agent, not a workflow node. When voicemail is detected, the agent collects the tool\u0027s inputs and runs it after the call ends, even if no voicemail_message is set. For example, select a tool that sends the recipient a WhatsApp message. Set to null for no follow-up. The tool does not run in simulations or in workspaces that require PCI compliance."
               }
             },
             "required": [
@@ -194551,7 +194608,10 @@
             "properties": {
               "id": {
                 "title": "Id",
-                "type": "string"
+                "type": [
+                  "null",
+                  "string"
+                ]
               },
               "first_name": {
                 "title": "First Name",
@@ -194583,6 +194643,62 @@
               },
               "type": {
                 "$ref": "#/components/schemas/RequesterType"
+              }
+            }
+          }
+        ]
+      },
+      "TicketArchivedEventResponseAuthorTicketEventThirdPartyAuthorResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/TicketArchivedEventResponseAuthor"
+          },
+          {
+            "title": "TicketEventThirdPartyAuthorResponse",
+            "required": [
+              "id",
+              "first_name",
+              "last_name",
+              "full_name",
+              "email",
+              "type"
+            ],
+            "type": "object",
+            "properties": {
+              "id": {
+                "title": "Id",
+                "type": "string"
+              },
+              "first_name": {
+                "title": "First Name",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "last_name": {
+                "title": "Last Name",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "full_name": {
+                "title": "Full Name",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "email": {
+                "title": "Email",
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "type": {
+                "$ref": "#/components/schemas/ThirdPartyType"
               }
             }
           }
@@ -205124,6 +205240,145 @@
                 "$ref": "#/components/schemas/ConversationHistoryTranscriptToolCallApiIntegrationWebhookDetailsInputFunctionDetails"
               }
             }
+          }
+        ]
+      },
+      "CreateTicketRequestRequesterAnyOf1OneOf1Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CreateTicketRequestRequesterAnyOf1"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "title": "Type",
+                "enum": [
+                  "user_id"
+                ],
+                "type": "string",
+                "x-client-original-const": "user_id",
+                "x-ms-enum": {
+                  "name": "Type",
+                  "modelAsString": false,
+                  "values": [
+                    {
+                      "value": "user_id",
+                      "name": "UserId"
+                    }
+                  ]
+                }
+              },
+              "value": {
+                "title": "Value",
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "value",
+              "type"
+            ]
+          }
+        ]
+      },
+      "CreateTicketRequestRequesterAnyOf1OneOf2Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CreateTicketRequestRequesterAnyOf1"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "title": "Type",
+                "enum": [
+                  "email"
+                ],
+                "type": "string",
+                "x-client-original-const": "email",
+                "x-ms-enum": {
+                  "name": "Type",
+                  "modelAsString": false,
+                  "values": [
+                    {
+                      "value": "email",
+                      "name": "Email"
+                    }
+                  ]
+                }
+              },
+              "value": {
+                "title": "Value",
+                "minLength": 1,
+                "type": "string"
+              },
+              "full_name": {
+                "title": "Full Name",
+                "minLength": 1,
+                "type": [
+                  "null",
+                  "string"
+                ]
+              }
+            },
+            "required": [
+              "value",
+              "type"
+            ]
+          }
+        ]
+      },
+      "CreateTicketRequestRequesterAnyOf1OneOf3Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CreateTicketRequestRequesterAnyOf1"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "title": "Type",
+                "enum": [
+                  "slack"
+                ],
+                "type": "string",
+                "x-client-original-const": "slack",
+                "x-ms-enum": {
+                  "name": "Type",
+                  "modelAsString": false,
+                  "values": [
+                    {
+                      "value": "slack",
+                      "name": "Slack"
+                    }
+                  ]
+                }
+              },
+              "team_id": {
+                "title": "Team Id",
+                "minLength": 1,
+                "type": "string"
+              },
+              "user_id": {
+                "title": "User Id",
+                "minLength": 1,
+                "type": "string"
+              },
+              "full_name": {
+                "title": "Full Name",
+                "minLength": 1,
+                "type": [
+                  "null",
+                  "string"
+                ]
+              }
+            },
+            "required": [
+              "team_id",
+              "user_id",
+              "type"
+            ]
           }
         ]
       },
@@ -225610,7 +225865,10 @@
       "properties": {
         "id": {
           "title": "Id",
-          "type": "string"
+          "type": [
+            "null",
+            "string"
+          ]
         },
         "first_name": {
           "title": "First Name",
@@ -225642,6 +225900,55 @@
         },
         "type": {
           "$ref": "#/components/schemas/RequesterType"
+        }
+      }
+    },
+    "TicketEventThirdPartyAuthorResponse": {
+      "title": "TicketEventThirdPartyAuthorResponse",
+      "required": [
+        "id",
+        "first_name",
+        "last_name",
+        "full_name",
+        "email",
+        "type"
+      ],
+      "type": "object",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "first_name": {
+          "title": "First Name",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "last_name": {
+          "title": "Last Name",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "full_name": {
+          "title": "Full Name",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "email": {
+          "title": "Email",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "type": {
+          "$ref": "#/components/schemas/ThirdPartyType"
         }
       }
     },
@@ -228624,9 +228931,17 @@
             "string"
           ],
           "description": "Optional message to leave on voicemail when detected. If not provided, the call will end immediately when voicemail is detected. Supports dynamic variables (e.g., {{system__time}}, {{system__call_duration_secs}}, {{custom_variable}})."
+        },
+        "follow_up_tool_id": {
+          "title": "Follow Up Tool Id",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "ID of an existing workspace webhook, integration webhook, or code tool. Set this on the agent, not a workflow node. When voicemail is detected, the agent collects the tool\u0027s inputs and runs it after the call ends, even if no voicemail_message is set. For example, select a tool that sends the recipient a WhatsApp message. Set to null for no follow-up. The tool does not run in simulations or in workspaces that require PCI compliance."
         }
       },
-      "description": "Allows the agent to detect when a voicemail system is encountered.\n\nThis tool should be invoked by the LLM when it detects that the call has been\nanswered by a voicemail system rather than a human. If a voicemail message\nis configured, it will be played; otherwise the call will end immediately."
+      "description": "End the call when the agent detects a voicemail greeting instead of a human.\n\nThe agent can leave a spoken message before hanging up, run a saved tool\nafter the call ends, do both, or do neither."
     },
     "WatermarkDetails": {
       "title": "WatermarkDetails",
@@ -234149,7 +234464,7 @@
           "$ref": "#/components/schemas/SystemToolConfigInputParams"
         }
       },
-      "description": "The voicemail detection tool",
+      "description": "The voicemail detection tool ends the call when voicemail is detected. It can leave a spoken message before hanging up, run a saved tool after the call ends, or do both.",
       "x-client-original-nullable-union": {
         "anyOf": [
           {
@@ -234159,7 +234474,7 @@
             "type": "null"
           }
         ],
-        "description": "The voicemail detection tool"
+        "description": "The voicemail detection tool ends the call when voicemail is detected. It can leave a spoken message before hanging up, run a saved tool after the call ends, or do both."
       }
     },
     "BuiltInToolsWorkflowOverrideOutputTransferToAgent": {
@@ -235061,7 +235376,7 @@
           "$ref": "#/components/schemas/SystemToolConfigOutputParams"
         }
       },
-      "description": "The voicemail detection tool",
+      "description": "The voicemail detection tool ends the call when voicemail is detected. It can leave a spoken message before hanging up, run a saved tool after the call ends, or do both.",
       "x-client-original-nullable-union": {
         "anyOf": [
           {
@@ -235071,7 +235386,7 @@
             "type": "null"
           }
         ],
-        "description": "The voicemail detection tool"
+        "description": "The voicemail detection tool ends the call when voicemail is detected. It can leave a spoken message before hanging up, run a saved tool after the call ends, or do both."
       }
     },
     "BulkOperationSummaryError": {
@@ -242250,6 +242565,9 @@
           "$ref": "#/components/schemas/TicketEventRequesterAuthorResponse"
         },
         {
+          "$ref": "#/components/schemas/TicketEventThirdPartyAuthorResponse"
+        },
+        {
           "$ref": "#/components/schemas/TicketEventAiAgentAuthorResponse"
         },
         {
@@ -242261,13 +242579,15 @@
         "mapping": {
           "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
           "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse",
-          "requester": "#/components/schemas/TicketEventRequesterAuthorResponse"
+          "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+          "third_party": "#/components/schemas/TicketEventThirdPartyAuthorResponse"
         }
       },
       "discriminator": {
         "propertyName": "type",
         "mapping": {
           "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+          "third_party": "#/components/schemas/TicketEventThirdPartyAuthorResponse",
           "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
           "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse"
         }
@@ -242280,6 +242600,9 @@
           "$ref": "#/components/schemas/TicketEventRequesterAuthorResponse"
         },
         {
+          "$ref": "#/components/schemas/TicketEventThirdPartyAuthorResponse"
+        },
+        {
           "$ref": "#/components/schemas/TicketEventAiAgentAuthorResponse"
         },
         {
@@ -242291,13 +242614,15 @@
         "mapping": {
           "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
           "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse",
-          "requester": "#/components/schemas/TicketEventRequesterAuthorResponse"
+          "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+          "third_party": "#/components/schemas/TicketEventThirdPartyAuthorResponse"
         }
       },
       "discriminator": {
         "propertyName": "type",
         "mapping": {
           "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+          "third_party": "#/components/schemas/TicketEventThirdPartyAuthorResponse",
           "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
           "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse"
         }
@@ -242320,6 +242645,9 @@
           "$ref": "#/components/schemas/TicketEventRequesterAuthorResponse"
         },
         {
+          "$ref": "#/components/schemas/TicketEventThirdPartyAuthorResponse"
+        },
+        {
           "$ref": "#/components/schemas/TicketEventAiAgentAuthorResponse"
         },
         {
@@ -242331,13 +242659,15 @@
         "mapping": {
           "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
           "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse",
-          "requester": "#/components/schemas/TicketEventRequesterAuthorResponse"
+          "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+          "third_party": "#/components/schemas/TicketEventThirdPartyAuthorResponse"
         }
       },
       "discriminator": {
         "propertyName": "type",
         "mapping": {
           "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+          "third_party": "#/components/schemas/TicketEventThirdPartyAuthorResponse",
           "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
           "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse"
         }
@@ -242350,6 +242680,9 @@
           "$ref": "#/components/schemas/TicketEventRequesterAuthorResponse"
         },
         {
+          "$ref": "#/components/schemas/TicketEventThirdPartyAuthorResponse"
+        },
+        {
           "$ref": "#/components/schemas/TicketEventAiAgentAuthorResponse"
         },
         {
@@ -242361,13 +242694,15 @@
         "mapping": {
           "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
           "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse",
-          "requester": "#/components/schemas/TicketEventRequesterAuthorResponse"
+          "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+          "third_party": "#/components/schemas/TicketEventThirdPartyAuthorResponse"
         }
       },
       "discriminator": {
         "propertyName": "type",
         "mapping": {
           "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+          "third_party": "#/components/schemas/TicketEventThirdPartyAuthorResponse",
           "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
           "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse"
         }
@@ -242382,6 +242717,64 @@
           "type": "null"
         }
       ]
+    },
+    "TicketListItemResponseRequester": {
+      "title": "TicketRequesterResponse",
+      "required": [
+        "id",
+        "first_name",
+        "last_name",
+        "full_name",
+        "email"
+      ],
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "first_name": {
+          "title": "First Name",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "last_name": {
+          "title": "Last Name",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "full_name": {
+          "title": "Full Name",
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "email": {
+          "title": "Email",
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/TicketRequesterResponse"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
     },
     "TicketListItemResponseSla": {
       "title": "TicketSLASummaryResponse",
@@ -242430,6 +242823,9 @@
           "$ref": "#/components/schemas/TicketEventRequesterAuthorResponse"
         },
         {
+          "$ref": "#/components/schemas/TicketEventThirdPartyAuthorResponse"
+        },
+        {
           "$ref": "#/components/schemas/TicketEventAiAgentAuthorResponse"
         },
         {
@@ -242441,13 +242837,15 @@
         "mapping": {
           "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
           "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse",
-          "requester": "#/components/schemas/TicketEventRequesterAuthorResponse"
+          "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+          "third_party": "#/components/schemas/TicketEventThirdPartyAuthorResponse"
         }
       },
       "discriminator": {
         "propertyName": "type",
         "mapping": {
           "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+          "third_party": "#/components/schemas/TicketEventThirdPartyAuthorResponse",
           "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
           "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse"
         }
@@ -242460,6 +242858,9 @@
           "$ref": "#/components/schemas/TicketEventRequesterAuthorResponse"
         },
         {
+          "$ref": "#/components/schemas/TicketEventThirdPartyAuthorResponse"
+        },
+        {
           "$ref": "#/components/schemas/TicketEventAiAgentAuthorResponse"
         },
         {
@@ -242471,13 +242872,15 @@
         "mapping": {
           "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
           "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse",
-          "requester": "#/components/schemas/TicketEventRequesterAuthorResponse"
+          "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+          "third_party": "#/components/schemas/TicketEventThirdPartyAuthorResponse"
         }
       },
       "discriminator": {
         "propertyName": "type",
         "mapping": {
           "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+          "third_party": "#/components/schemas/TicketEventThirdPartyAuthorResponse",
           "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
           "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse"
         }
@@ -242530,6 +242933,9 @@
           "$ref": "#/components/schemas/TicketEventRequesterAuthorResponse"
         },
         {
+          "$ref": "#/components/schemas/TicketEventThirdPartyAuthorResponse"
+        },
+        {
           "$ref": "#/components/schemas/TicketEventAiAgentAuthorResponse"
         },
         {
@@ -242541,13 +242947,15 @@
         "mapping": {
           "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
           "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse",
-          "requester": "#/components/schemas/TicketEventRequesterAuthorResponse"
+          "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+          "third_party": "#/components/schemas/TicketEventThirdPartyAuthorResponse"
         }
       },
       "discriminator": {
         "propertyName": "type",
         "mapping": {
           "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+          "third_party": "#/components/schemas/TicketEventThirdPartyAuthorResponse",
           "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
           "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse"
         }
@@ -242560,6 +242968,9 @@
           "$ref": "#/components/schemas/TicketEventRequesterAuthorResponse"
         },
         {
+          "$ref": "#/components/schemas/TicketEventThirdPartyAuthorResponse"
+        },
+        {
           "$ref": "#/components/schemas/TicketEventAiAgentAuthorResponse"
         },
         {
@@ -242571,13 +242982,15 @@
         "mapping": {
           "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
           "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse",
-          "requester": "#/components/schemas/TicketEventRequesterAuthorResponse"
+          "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+          "third_party": "#/components/schemas/TicketEventThirdPartyAuthorResponse"
         }
       },
       "discriminator": {
         "propertyName": "type",
         "mapping": {
           "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+          "third_party": "#/components/schemas/TicketEventThirdPartyAuthorResponse",
           "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
           "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse"
         }
@@ -242590,6 +243003,9 @@
           "$ref": "#/components/schemas/TicketEventRequesterAuthorResponse"
         },
         {
+          "$ref": "#/components/schemas/TicketEventThirdPartyAuthorResponse"
+        },
+        {
           "$ref": "#/components/schemas/TicketEventAiAgentAuthorResponse"
         },
         {
@@ -242601,13 +243017,15 @@
         "mapping": {
           "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
           "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse",
-          "requester": "#/components/schemas/TicketEventRequesterAuthorResponse"
+          "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+          "third_party": "#/components/schemas/TicketEventThirdPartyAuthorResponse"
         }
       },
       "discriminator": {
         "propertyName": "type",
         "mapping": {
           "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+          "third_party": "#/components/schemas/TicketEventThirdPartyAuthorResponse",
           "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
           "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse"
         }
@@ -242620,6 +243038,9 @@
           "$ref": "#/components/schemas/TicketEventRequesterAuthorResponse"
         },
         {
+          "$ref": "#/components/schemas/TicketEventThirdPartyAuthorResponse"
+        },
+        {
           "$ref": "#/components/schemas/TicketEventAiAgentAuthorResponse"
         },
         {
@@ -242631,13 +243052,15 @@
         "mapping": {
           "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
           "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse",
-          "requester": "#/components/schemas/TicketEventRequesterAuthorResponse"
+          "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+          "third_party": "#/components/schemas/TicketEventThirdPartyAuthorResponse"
         }
       },
       "discriminator": {
         "propertyName": "type",
         "mapping": {
           "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+          "third_party": "#/components/schemas/TicketEventThirdPartyAuthorResponse",
           "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
           "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse"
         }
@@ -242650,6 +243073,9 @@
           "$ref": "#/components/schemas/TicketEventRequesterAuthorResponse"
         },
         {
+          "$ref": "#/components/schemas/TicketEventThirdPartyAuthorResponse"
+        },
+        {
           "$ref": "#/components/schemas/TicketEventAiAgentAuthorResponse"
         },
         {
@@ -242661,13 +243087,15 @@
         "mapping": {
           "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
           "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse",
-          "requester": "#/components/schemas/TicketEventRequesterAuthorResponse"
+          "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+          "third_party": "#/components/schemas/TicketEventThirdPartyAuthorResponse"
         }
       },
       "discriminator": {
         "propertyName": "type",
         "mapping": {
           "requester": "#/components/schemas/TicketEventRequesterAuthorResponse",
+          "third_party": "#/components/schemas/TicketEventThirdPartyAuthorResponse",
           "ai_agent": "#/components/schemas/TicketEventAiAgentAuthorResponse",
           "human_agent": "#/components/schemas/TicketEventHumanAgentAuthorResponse"
         }
@@ -243790,7 +244218,7 @@
             "null",
             "string"
           ],
-          "description": "Text and ARIA label for the new call button. Displayed when the caller already finished at least one call in order ot start the next one."
+          "description": "Text and ARIA label for the new call button. Displayed when the caller already finished at least one call in order to start the next one."
         },
         "resume_call": {
           "title": "Resume Call",
@@ -245843,6 +246271,14 @@
       },
       "description": "Your own key-value pairs for the workspace, such as your customer or contract id. Up to 20 keys of up to 40 characters, without \u0060.\u0060 or \u0060$\u0060, and values of up to 500 characters. Not shown to the workspace\u0027s members."
     },
+    "ReceptionResellerWorkspaceBillingPeriodsMetadata": {
+      "title": "Metadata",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Your own key-value pairs for the workspace."
+    },
     "RefreshTokenAuthResponseExtraParams": {
       "title": "Extra Params",
       "type": "object",
@@ -245851,6 +246287,14 @@
       }
     },
     "ResellerWorkspaceSummaryMetadata": {
+      "title": "Metadata",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Your own key-value pairs for the workspace."
+    },
+    "ResellerWorkspaceUsageMetadata": {
       "title": "Metadata",
       "type": "object",
       "additionalProperties": {
@@ -255568,124 +256012,6 @@
         }
       },
       "required": [
-        "type"
-      ]
-    },
-    "CreateTicketRequestRequesterOneOf1": {
-      "type": "object",
-      "properties": {
-        "type": {
-          "title": "Type",
-          "enum": [
-            "user_id"
-          ],
-          "type": "string",
-          "x-client-original-const": "user_id",
-          "x-ms-enum": {
-            "name": "Type",
-            "modelAsString": false,
-            "values": [
-              {
-                "value": "user_id",
-                "name": "UserId"
-              }
-            ]
-          }
-        },
-        "value": {
-          "title": "Value",
-          "minLength": 1,
-          "type": "string"
-        }
-      },
-      "required": [
-        "value",
-        "type"
-      ]
-    },
-    "CreateTicketRequestRequesterOneOf2": {
-      "type": "object",
-      "properties": {
-        "type": {
-          "title": "Type",
-          "enum": [
-            "email"
-          ],
-          "type": "string",
-          "x-client-original-const": "email",
-          "x-ms-enum": {
-            "name": "Type",
-            "modelAsString": false,
-            "values": [
-              {
-                "value": "email",
-                "name": "Email"
-              }
-            ]
-          }
-        },
-        "value": {
-          "title": "Value",
-          "minLength": 1,
-          "type": "string"
-        },
-        "full_name": {
-          "title": "Full Name",
-          "minLength": 1,
-          "type": [
-            "null",
-            "string"
-          ]
-        }
-      },
-      "required": [
-        "value",
-        "type"
-      ]
-    },
-    "CreateTicketRequestRequesterOneOf3": {
-      "type": "object",
-      "properties": {
-        "type": {
-          "title": "Type",
-          "enum": [
-            "slack"
-          ],
-          "type": "string",
-          "x-client-original-const": "slack",
-          "x-ms-enum": {
-            "name": "Type",
-            "modelAsString": false,
-            "values": [
-              {
-                "value": "slack",
-                "name": "Slack"
-              }
-            ]
-          }
-        },
-        "team_id": {
-          "title": "Team Id",
-          "minLength": 1,
-          "type": "string"
-        },
-        "user_id": {
-          "title": "User Id",
-          "minLength": 1,
-          "type": "string"
-        },
-        "full_name": {
-          "title": "Full Name",
-          "minLength": 1,
-          "type": [
-            "null",
-            "string"
-          ]
-        }
-      },
-      "required": [
-        "team_id",
-        "user_id",
         "type"
       ]
     },
@@ -266573,6 +266899,14 @@
             "string"
           ],
           "description": "Optional message to leave on voicemail when detected. If not provided, the call will end immediately when voicemail is detected. Supports dynamic variables (e.g., {{system__time}}, {{system__call_duration_secs}}, {{custom_variable}})."
+        },
+        "follow_up_tool_id": {
+          "title": "Follow Up Tool Id",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "ID of an existing workspace webhook, integration webhook, or code tool. Set this on the agent, not a workflow node. When voicemail is detected, the agent collects the tool\u0027s inputs and runs it after the call ends, even if no voicemail_message is set. For example, select a tool that sends the recipient a WhatsApp message. Set to null for no follow-up. The tool does not run in simulations or in workspaces that require PCI compliance."
         }
       },
       "required": [
@@ -266970,6 +267304,14 @@
             "string"
           ],
           "description": "Optional message to leave on voicemail when detected. If not provided, the call will end immediately when voicemail is detected. Supports dynamic variables (e.g., {{system__time}}, {{system__call_duration_secs}}, {{custom_variable}})."
+        },
+        "follow_up_tool_id": {
+          "title": "Follow Up Tool Id",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "ID of an existing workspace webhook, integration webhook, or code tool. Set this on the agent, not a workflow node. When voicemail is detected, the agent collects the tool\u0027s inputs and runs it after the call ends, even if no voicemail_message is set. For example, select a tool that sends the recipient a WhatsApp message. Set to null for no follow-up. The tool does not run in simulations or in workspaces that require PCI compliance."
         }
       },
       "required": [
@@ -275888,6 +276230,124 @@
         "mcp_server_name",
         "integration_type",
         "approval_policy",
+        "type"
+      ]
+    },
+    "CreateTicketRequestRequesterAnyOf1OneOf1": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "title": "Type",
+          "enum": [
+            "user_id"
+          ],
+          "type": "string",
+          "x-client-original-const": "user_id",
+          "x-ms-enum": {
+            "name": "Type",
+            "modelAsString": false,
+            "values": [
+              {
+                "value": "user_id",
+                "name": "UserId"
+              }
+            ]
+          }
+        },
+        "value": {
+          "title": "Value",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "type"
+      ]
+    },
+    "CreateTicketRequestRequesterAnyOf1OneOf2": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "title": "Type",
+          "enum": [
+            "email"
+          ],
+          "type": "string",
+          "x-client-original-const": "email",
+          "x-ms-enum": {
+            "name": "Type",
+            "modelAsString": false,
+            "values": [
+              {
+                "value": "email",
+                "name": "Email"
+              }
+            ]
+          }
+        },
+        "value": {
+          "title": "Value",
+          "minLength": 1,
+          "type": "string"
+        },
+        "full_name": {
+          "title": "Full Name",
+          "minLength": 1,
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "type"
+      ]
+    },
+    "CreateTicketRequestRequesterAnyOf1OneOf3": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "title": "Type",
+          "enum": [
+            "slack"
+          ],
+          "type": "string",
+          "x-client-original-const": "slack",
+          "x-ms-enum": {
+            "name": "Type",
+            "modelAsString": false,
+            "values": [
+              {
+                "value": "slack",
+                "name": "Slack"
+              }
+            ]
+          }
+        },
+        "team_id": {
+          "title": "Team Id",
+          "minLength": 1,
+          "type": "string"
+        },
+        "user_id": {
+          "title": "User Id",
+          "minLength": 1,
+          "type": "string"
+        },
+        "full_name": {
+          "title": "Full Name",
+          "minLength": 1,
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "required": [
+        "team_id",
+        "user_id",
         "type"
       ]
     },
