@@ -18,10 +18,15 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public override void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
             base.CaptureExplicitNulls(parseNode);
+            if (parseNode.GetChildNode("completion_behavior") is null) { _explicitNullValueCompletionBehavior = default!; _explicitNullProperties?.Remove("completion_behavior"); }
+            else if (parseNode.GetChildNode("completion_behavior") is { } nullNodeCompletionBehavior && nullNodeCompletionBehavior.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CompletionBehavior = null;
             if (parseNode.GetChildNode("procedures") is null) { _explicitNullValueProcedures = default!; _explicitNullProperties?.Remove("procedures"); }
             else if (parseNode.GetChildNode("procedures") is { } nullNodeProcedures && nullNodeProcedures.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Procedures = null;
         }
 
+        /// <summary>The completion_behavior property</summary>
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.EndProcedureCompletionBehavior? CompletionBehavior { get => _explicitNullValueCompletionBehavior; set { _explicitNullValueCompletionBehavior = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("completion_behavior"); else _explicitNullProperties?.Remove("completion_behavior"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.EndProcedureCompletionBehavior? _explicitNullValueCompletionBehavior = default!;
         /// <summary>The procedures property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -32,6 +37,13 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public global::Soenneker.ElevenLabs.OpenApiClient.Models.EndProcedureToolConfigProceduresProperty Procedures { get => _explicitNullValueProcedures; set { _explicitNullValueProcedures = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("procedures"); else _explicitNullProperties?.Remove("procedures"); } }
         private global::Soenneker.ElevenLabs.OpenApiClient.Models.EndProcedureToolConfigProceduresProperty _explicitNullValueProcedures = default!;
 #endif
+        /// <summary>
+        /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.SystemToolConfigInputParamsOneOf12Variant"/> and sets the default values.
+        /// </summary>
+        public SystemToolConfigInputParamsOneOf12Variant() : base()
+        {
+            CompletionBehavior = global::Soenneker.ElevenLabs.OpenApiClient.Models.EndProcedureCompletionBehavior.ContinueValue;
+        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -50,6 +62,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
+                { "completion_behavior", n => { CompletionBehavior = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.EndProcedureCompletionBehavior>(); } },
                 { "procedures", n => { Procedures = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.EndProcedureToolConfigProceduresProperty>(global::Soenneker.ElevenLabs.OpenApiClient.Models.EndProcedureToolConfigProceduresProperty.CreateFromDiscriminatorValue); } },
             };
         }
@@ -61,6 +74,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
+            writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.EndProcedureCompletionBehavior>("completion_behavior", CompletionBehavior);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.EndProcedureToolConfigProceduresProperty>("procedures", Procedures);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }

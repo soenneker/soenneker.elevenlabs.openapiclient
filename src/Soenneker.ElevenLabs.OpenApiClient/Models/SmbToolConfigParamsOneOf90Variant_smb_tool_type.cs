@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum SmbToolConfigParamsOneOf90Variant_smb_tool_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "create_product_quote_request")]
+        [EnumMember(Value = "report_knowledge_gap")]
         #pragma warning disable CS1591
-        CreateProductQuoteRequest,
+        ReportKnowledgeGap,
         #pragma warning restore CS1591
     }
 }

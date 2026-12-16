@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum SmbToolConfigParamsOneOf33Variant_smb_tool_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "list_group_sessions")]
+        [EnumMember(Value = "schedule_group_session")]
         #pragma warning disable CS1591
-        ListGroupSessions,
+        ScheduleGroupSession,
         #pragma warning restore CS1591
     }
 }

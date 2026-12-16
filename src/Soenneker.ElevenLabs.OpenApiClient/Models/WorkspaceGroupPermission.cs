@@ -148,6 +148,10 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         #pragma warning disable CS1591
         WorkspaceMembersRemove,
         #pragma warning restore CS1591
+        [EnumMember(Value = "workspace_members_update")]
+        #pragma warning disable CS1591
+        WorkspaceMembersUpdate,
+        #pragma warning restore CS1591
         [EnumMember(Value = "terms_of_service_accept")]
         #pragma warning disable CS1591
         TermsOfServiceAccept,

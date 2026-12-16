@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum SmbToolConfigParamsOneOf77Variant_smb_tool_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "update_booking_page_appearance")]
+        [EnumMember(Value = "get_booking_slug_status")]
         #pragma warning disable CS1591
-        UpdateBookingPageAppearance,
+        GetBookingSlugStatus,
         #pragma warning restore CS1591
     }
 }

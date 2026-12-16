@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum SmbToolConfigParamsOneOf64Variant_smb_tool_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "list_new_activity")]
+        [EnumMember(Value = "mark_activity_read")]
         #pragma warning disable CS1591
-        ListNewActivity,
+        MarkActivityRead,
         #pragma warning restore CS1591
     }
 }

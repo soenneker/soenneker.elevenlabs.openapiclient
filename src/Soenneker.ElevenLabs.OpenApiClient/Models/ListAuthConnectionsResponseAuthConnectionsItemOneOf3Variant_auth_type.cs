@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum ListAuthConnectionsResponseAuthConnectionsItemOneOf3Variant_auth_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "basic_auth")]
+        [EnumMember(Value = "oauth2_password_grant")]
         #pragma warning disable CS1591
-        BasicAuth,
+        OAuth2PasswordGrant,
         #pragma warning restore CS1591
     }
 }

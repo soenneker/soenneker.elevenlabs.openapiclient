@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum ListAuthConnectionsResponseAuthConnectionsItemOneOf12Variant_auth_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "slack_bot_auth")]
+        [EnumMember(Value = "whatsapp_auth")]
         #pragma warning disable CS1591
-        SlackBotAuth,
+        WhatsappAuth,
         #pragma warning restore CS1591
     }
 }

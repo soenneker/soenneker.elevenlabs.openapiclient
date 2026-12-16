@@ -300,6 +300,14 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         #pragma warning disable CS1591
         DeepseekV41Flash,
         #pragma warning restore CS1591
+        [EnumMember(Value = "deepseek-v41-flash-1214")]
+        #pragma warning disable CS1591
+        DeepseekV41Flash1214,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "qwen4-35b-a3b")]
+        #pragma warning disable CS1591
+        Qwen435BA3B,
+        #pragma warning restore CS1591
         [EnumMember(Value = "nemotron-35-super-vl-nvfp4")]
         #pragma warning disable CS1591
         Nemotron35SuperVlNvfp4,

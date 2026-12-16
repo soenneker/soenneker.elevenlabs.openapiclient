@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf4Variant_auth_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "bearer_auth")]
+        [EnumMember(Value = "basic_auth")]
         #pragma warning disable CS1591
-        BearerAuth,
+        BasicAuth,
         #pragma warning restore CS1591
     }
 }

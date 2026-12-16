@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum ListAuthConnectionsResponseAuthConnectionsItemOneOf6Variant_auth_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "private_key_jwt")]
+        [EnumMember(Value = "oauth2_jwt")]
         #pragma warning disable CS1591
-        PrivateKeyJwt,
+        OAuth2Jwt,
         #pragma warning restore CS1591
     }
 }

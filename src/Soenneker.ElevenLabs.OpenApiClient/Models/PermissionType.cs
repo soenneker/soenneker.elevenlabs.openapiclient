@@ -72,6 +72,14 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         #pragma warning disable CS1591
         DubbingWrite,
         #pragma warning restore CS1591
+        [EnumMember(Value = "lipsync_read")]
+        #pragma warning disable CS1591
+        LipsyncRead,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "lipsync_write")]
+        #pragma warning disable CS1591
+        LipsyncWrite,
+        #pragma warning restore CS1591
         [EnumMember(Value = "pronunciation_dictionaries_read")]
         #pragma warning disable CS1591
         PronunciationDictionariesRead,
@@ -195,6 +203,10 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         [EnumMember(Value = "workspace_members_invite")]
         #pragma warning disable CS1591
         WorkspaceMembersInvite,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "workspace_members_update")]
+        #pragma warning disable CS1591
+        WorkspaceMembersUpdate,
         #pragma warning restore CS1591
         [EnumMember(Value = "workspace_members_remove")]
         #pragma warning disable CS1591

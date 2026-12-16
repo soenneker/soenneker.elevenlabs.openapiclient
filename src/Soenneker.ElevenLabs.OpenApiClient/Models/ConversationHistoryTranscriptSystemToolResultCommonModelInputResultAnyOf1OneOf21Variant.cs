@@ -18,6 +18,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public override void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
             base.CaptureExplicitNulls(parseNode);
+            if (parseNode.GetChildNode("completion_behavior") is null) { _explicitNullValueCompletionBehavior = default!; _explicitNullProperties?.Remove("completion_behavior"); }
+            else if (parseNode.GetChildNode("completion_behavior") is { } nullNodeCompletionBehavior && nullNodeCompletionBehavior.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CompletionBehavior = null;
             if (parseNode.GetChildNode("message") is null) { _explicitNullValueMessage = default!; _explicitNullProperties?.Remove("message"); }
             else if (parseNode.GetChildNode("message") is { } nullNodeMessage && nullNodeMessage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Message = null;
             if (parseNode.GetChildNode("procedure_id") is null) { _explicitNullValueProcedureId = default!; _explicitNullProperties?.Remove("procedure_id"); }
@@ -28,6 +30,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
         }
 
+        /// <summary>The completion_behavior property</summary>
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.EndProcedureCompletionBehavior? CompletionBehavior { get => _explicitNullValueCompletionBehavior; set { _explicitNullValueCompletionBehavior = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("completion_behavior"); else _explicitNullProperties?.Remove("completion_behavior"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.EndProcedureCompletionBehavior? _explicitNullValueCompletionBehavior = default!;
         /// <summary>The message property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -62,6 +67,13 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public global::Soenneker.ElevenLabs.OpenApiClient.Models.EndProcedureToolResultSuccessModelStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private global::Soenneker.ElevenLabs.OpenApiClient.Models.EndProcedureToolResultSuccessModelStatus? _explicitNullValueStatus = default!;
         /// <summary>
+        /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf21Variant"/> and sets the default values.
+        /// </summary>
+        public ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf21Variant() : base()
+        {
+            CompletionBehavior = global::Soenneker.ElevenLabs.OpenApiClient.Models.EndProcedureCompletionBehavior.ContinueValue;
+        }
+        /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryTranscriptSystemToolResultCommonModelInputResultAnyOf1OneOf21Variant"/></returns>
@@ -79,6 +91,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
+                { "completion_behavior", n => { CompletionBehavior = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.EndProcedureCompletionBehavior>(); } },
                 { "message", n => { Message = n.GetStringValue(); } },
                 { "procedure_id", n => { ProcedureId = n.GetStringValue(); } },
                 { "procedure_name", n => { ProcedureName = n.GetStringValue(); } },
@@ -93,6 +106,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
+            writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.EndProcedureCompletionBehavior>("completion_behavior", CompletionBehavior);
             writer.WriteStringValue("message", Message);
             writer.WriteStringValue("procedure_id", ProcedureId);
             writer.WriteStringValue("procedure_name", ProcedureName);

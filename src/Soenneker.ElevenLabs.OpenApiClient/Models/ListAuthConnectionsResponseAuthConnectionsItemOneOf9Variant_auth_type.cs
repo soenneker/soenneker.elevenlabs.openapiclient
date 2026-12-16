@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum ListAuthConnectionsResponseAuthConnectionsItemOneOf9Variant_auth_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "api_integration_oauth2_auth_code")]
+        [EnumMember(Value = "custom_header_auth")]
         #pragma warning disable CS1591
-        ApiIntegrationOAuth2AuthCode,
+        CustomHeaderAuth,
         #pragma warning restore CS1591
     }
 }

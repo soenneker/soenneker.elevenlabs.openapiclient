@@ -12,6 +12,7 @@ using Soenneker.ElevenLabs.OpenApiClient.V1.Dubbing;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Flows;
 using Soenneker.ElevenLabs.OpenApiClient.V1.ForcedAlignment;
 using Soenneker.ElevenLabs.OpenApiClient.V1.History;
+using Soenneker.ElevenLabs.OpenApiClient.V1.Lipsync;
 using Soenneker.ElevenLabs.OpenApiClient.V1.ModelsRequests;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Music;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Productions;
@@ -97,6 +98,11 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1
         public global::Soenneker.ElevenLabs.OpenApiClient.V1.History.HistoryRequestBuilder History
         {
             get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.History.HistoryRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The lipsync property</summary>
+        public global::Soenneker.ElevenLabs.OpenApiClient.V1.Lipsync.LipsyncRequestBuilder Lipsync
+        {
+            get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Lipsync.LipsyncRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The models property</summary>
         public global::Soenneker.ElevenLabs.OpenApiClient.V1.ModelsRequests.ModelsRequestBuilder Models

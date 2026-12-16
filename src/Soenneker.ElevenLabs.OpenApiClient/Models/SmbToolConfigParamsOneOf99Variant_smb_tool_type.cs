@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum SmbToolConfigParamsOneOf99Variant_smb_tool_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "owner_list_services")]
+        [EnumMember(Value = "owner_list_products")]
         #pragma warning disable CS1591
-        OwnerListServices,
+        OwnerListProducts,
         #pragma warning restore CS1591
     }
 }

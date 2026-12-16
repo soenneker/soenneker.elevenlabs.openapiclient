@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum SmbToolConfigParamsOneOf93Variant_smb_tool_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "opt_out_sms_reminder")]
+        [EnumMember(Value = "trigger_user_verification")]
         #pragma warning disable CS1591
-        OptOutSmsReminder,
+        TriggerUserVerification,
         #pragma warning restore CS1591
     }
 }

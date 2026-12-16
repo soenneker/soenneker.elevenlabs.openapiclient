@@ -33,7 +33,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>Whether to enable bursting. If true, exceeding workspace concurrency limit will be allowed up to 3 times the limit. Calls will be charged at double rate when exceeding the limit.</summary>
         public bool? BurstingEnabled { get => _explicitNullValueBurstingEnabled; set { _explicitNullValueBurstingEnabled = value; AdditionalData?.Remove("bursting_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bursting_enabled"); else _explicitNullProperties?.Remove("bursting_enabled"); } }
         private bool? _explicitNullValueBurstingEnabled = default!;
-        /// <summary>The maximum number of conversations per day</summary>
+        /// <summary>The maximum number of conversations per day. -1 indicates that there is no maximum</summary>
         public int? DailyLimit { get => _explicitNullValueDailyLimit; set { _explicitNullValueDailyLimit = value; AdditionalData?.Remove("daily_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("daily_limit"); else _explicitNullProperties?.Remove("daily_limit"); } }
         private int? _explicitNullValueDailyLimit = default!;
         /// <summary>

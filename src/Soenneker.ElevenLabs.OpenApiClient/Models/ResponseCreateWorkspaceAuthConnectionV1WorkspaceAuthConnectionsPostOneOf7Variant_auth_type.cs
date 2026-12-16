@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf7Variant_auth_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "mtls")]
+        [EnumMember(Value = "private_key_jwt")]
         #pragma warning disable CS1591
-        Mtls,
+        PrivateKeyJwt,
         #pragma warning restore CS1591
     }
 }

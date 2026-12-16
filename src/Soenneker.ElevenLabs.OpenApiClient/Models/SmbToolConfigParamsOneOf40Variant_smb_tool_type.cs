@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum SmbToolConfigParamsOneOf40Variant_smb_tool_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "list_calendar_events")]
+        [EnumMember(Value = "update_calendar_event")]
         #pragma warning disable CS1591
-        ListCalendarEvents,
+        UpdateCalendarEvent,
         #pragma warning restore CS1591
     }
 }

@@ -203,5 +203,53 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         #pragma warning disable CS1591
         Gel,
         #pragma warning restore CS1591
+        [EnumMember(Value = "UYU")]
+        #pragma warning disable CS1591
+        Uyu,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "CRC")]
+        #pragma warning disable CS1591
+        Crc,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "GTQ")]
+        #pragma warning disable CS1591
+        Gtq,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "BOB")]
+        #pragma warning disable CS1591
+        Bob,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "PYG")]
+        #pragma warning disable CS1591
+        Pyg,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "MAD")]
+        #pragma warning disable CS1591
+        Mad,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "JOD")]
+        #pragma warning disable CS1591
+        Jod,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "BHD")]
+        #pragma warning disable CS1591
+        Bhd,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "OMR")]
+        #pragma warning disable CS1591
+        Omr,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "ZMW")]
+        #pragma warning disable CS1591
+        Zmw,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "MKD")]
+        #pragma warning disable CS1591
+        Mkd,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "NPR")]
+        #pragma warning disable CS1591
+        Npr,
+        #pragma warning restore CS1591
     }
 }

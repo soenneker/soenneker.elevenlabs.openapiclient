@@ -52,19 +52,20 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             var mappingValue = parseNode.GetChildNode("auth_type")?.GetStringValue();
             return mappingValue switch
             {
-                "api_integration_oauth2_auth_code" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf9Variant(),
-                "api_integration_oauth2_custom_app" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf10Variant(),
-                "basic_auth" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf3Variant(),
-                "bearer_auth" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf4Variant(),
-                "custom_header_auth" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf8Variant(),
-                "mtls" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf7Variant(),
+                "api_integration_oauth2_auth_code" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf10Variant(),
+                "api_integration_oauth2_custom_app" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf11Variant(),
+                "basic_auth" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf4Variant(),
+                "bearer_auth" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf5Variant(),
+                "custom_header_auth" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf9Variant(),
+                "mtls" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf8Variant(),
                 "oauth2_client_credentials" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf1Variant(),
-                "oauth2_jwt" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf5Variant(),
-                "private_key_jwt" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf6Variant(),
+                "oauth2_jwt" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf6Variant(),
+                "oauth2_password_grant" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf3Variant(),
+                "private_key_jwt" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf7Variant(),
                 "refresh_token_auth" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf2Variant(),
-                "slack_bot_auth" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf12Variant(),
-                "url_secret" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf13Variant(),
-                "whatsapp_auth" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf11Variant(),
+                "slack_bot_auth" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf13Variant(),
+                "url_secret" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf14Variant(),
+                "whatsapp_auth" => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPostOneOf12Variant(),
                 _ => new global::Soenneker.ElevenLabs.OpenApiClient.Models.ResponseCreateWorkspaceAuthConnectionV1WorkspaceAuthConnectionsPost(),
             };
         }

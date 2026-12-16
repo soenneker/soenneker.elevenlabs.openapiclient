@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum SmbToolConfigParamsOneOf47Variant_smb_tool_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "list_agent_rules")]
+        [EnumMember(Value = "create_agent_rule")]
         #pragma warning disable CS1591
-        ListAgentRules,
+        CreateAgentRule,
         #pragma warning restore CS1591
     }
 }

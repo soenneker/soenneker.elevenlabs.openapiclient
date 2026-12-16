@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum SmbToolConfigParamsOneOf54Variant_smb_tool_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "delete_transfer_rule")]
+        [EnumMember(Value = "list_agent_procedures")]
         #pragma warning disable CS1591
-        DeleteTransferRule,
+        ListAgentProcedures,
         #pragma warning restore CS1591
     }
 }

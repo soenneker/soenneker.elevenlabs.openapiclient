@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum SmbToolConfigParamsOneOf67Variant_smb_tool_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "update_holiday")]
+        [EnumMember(Value = "delete_holiday")]
         #pragma warning disable CS1591
-        UpdateHoliday,
+        DeleteHoliday,
         #pragma warning restore CS1591
     }
 }

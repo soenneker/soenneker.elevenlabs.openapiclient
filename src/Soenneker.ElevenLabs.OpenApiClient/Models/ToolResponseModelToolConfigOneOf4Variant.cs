@@ -36,6 +36,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("integration_type") is { } nullNodeIntegrationType && nullNodeIntegrationType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IntegrationType = null;
             if (parseNode.GetChildNode("interruption_mode") is null) { _explicitNullValueInterruptionMode = default!; _explicitNullProperties?.Remove("interruption_mode"); }
             else if (parseNode.GetChildNode("interruption_mode") is { } nullNodeInterruptionMode && nullNodeInterruptionMode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InterruptionMode = null;
+            if (parseNode.GetChildNode("large_result_handling") is null) { _explicitNullValueLargeResultHandling = default!; _explicitNullProperties?.Remove("large_result_handling"); }
+            else if (parseNode.GetChildNode("large_result_handling") is { } nullNodeLargeResultHandling && nullNodeLargeResultHandling.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LargeResultHandling = null;
             if (parseNode.GetChildNode("mcp_input_schema") is null) { _explicitNullValueMcpInputSchema = default!; _explicitNullProperties?.Remove("mcp_input_schema"); }
             else if (parseNode.GetChildNode("mcp_input_schema") is { } nullNodeMcpInputSchema && nullNodeMcpInputSchema.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) McpInputSchema = null;
             if (parseNode.GetChildNode("mcp_server_id") is null) { _explicitNullValueMcpServerId = default!; _explicitNullProperties?.Remove("mcp_server_id"); }
@@ -112,6 +114,16 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>Controls whether the user can interrupt the agent around this tool call. &apos;allow&apos; (default) lets the user interrupt at any time, &apos;disable_during_tool&apos; suppresses interruptions only while the tool is running, &apos;disable_during_tool_and_turn&apos; suppresses interruptions while the tool runs and for the agent response that follows it.</summary>
         public global::Soenneker.ElevenLabs.OpenApiClient.Models.ToolInterruptionMode? InterruptionMode { get => _explicitNullValueInterruptionMode; set { _explicitNullValueInterruptionMode = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("interruption_mode"); else _explicitNullProperties?.Remove("interruption_mode"); } }
         private global::Soenneker.ElevenLabs.OpenApiClient.Models.ToolInterruptionMode? _explicitNullValueInterruptionMode = default!;
+        /// <summary>How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.ApiIntegrationWebhookToolConfigInputLargeResultHandling? LargeResultHandling { get => _explicitNullValueLargeResultHandling; set { _explicitNullValueLargeResultHandling = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("large_result_handling"); else _explicitNullProperties?.Remove("large_result_handling"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.ApiIntegrationWebhookToolConfigInputLargeResultHandling? _explicitNullValueLargeResultHandling = default!;
+#nullable restore
+#else
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.ApiIntegrationWebhookToolConfigInputLargeResultHandling LargeResultHandling { get => _explicitNullValueLargeResultHandling; set { _explicitNullValueLargeResultHandling = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("large_result_handling"); else _explicitNullProperties?.Remove("large_result_handling"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.ApiIntegrationWebhookToolConfigInputLargeResultHandling _explicitNullValueLargeResultHandling = default!;
+#endif
         /// <summary>Original inputSchema dict for consistent hashing</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -238,6 +250,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
                 { "input_overrides", n => { InputOverrides = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.McpToolConfigOutputInputOverridesProperty>(global::Soenneker.ElevenLabs.OpenApiClient.Models.McpToolConfigOutputInputOverridesProperty.CreateFromDiscriminatorValue); } },
                 { "integration_type", n => { IntegrationType = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.IntegrationType>(); } },
                 { "interruption_mode", n => { InterruptionMode = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ToolInterruptionMode>(); } },
+                { "large_result_handling", n => { LargeResultHandling = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ApiIntegrationWebhookToolConfigInputLargeResultHandling>(global::Soenneker.ElevenLabs.OpenApiClient.Models.ApiIntegrationWebhookToolConfigInputLargeResultHandling.CreateFromDiscriminatorValue); } },
                 { "mcp_input_schema", n => { McpInputSchema = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.McpToolConfigOutputMcpInputSchemaProperty>(global::Soenneker.ElevenLabs.OpenApiClient.Models.McpToolConfigOutputMcpInputSchemaProperty.CreateFromDiscriminatorValue); } },
                 { "mcp_server_id", n => { McpServerId = n.GetStringValue(); } },
                 { "mcp_server_name", n => { McpServerName = n.GetStringValue(); } },
@@ -269,6 +282,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.McpToolConfigOutputInputOverridesProperty>("input_overrides", InputOverrides);
             writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.IntegrationType>("integration_type", IntegrationType);
             writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ToolInterruptionMode>("interruption_mode", InterruptionMode);
+            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ApiIntegrationWebhookToolConfigInputLargeResultHandling>("large_result_handling", LargeResultHandling);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.McpToolConfigOutputMcpInputSchemaProperty>("mcp_input_schema", McpInputSchema);
             writer.WriteStringValue("mcp_server_id", McpServerId);
             writer.WriteStringValue("mcp_server_name", McpServerName);

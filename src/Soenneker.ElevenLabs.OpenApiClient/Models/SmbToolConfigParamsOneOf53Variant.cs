@@ -18,20 +18,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public override void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
             base.CaptureExplicitNulls(parseNode);
-            if (parseNode.GetChildNode("post_dial_digits_enabled") is null) { _explicitNullValuePostDialDigitsEnabled = default!; _explicitNullProperties?.Remove("post_dial_digits_enabled"); }
-            else if (parseNode.GetChildNode("post_dial_digits_enabled") is { } nullNodePostDialDigitsEnabled && nullNodePostDialDigitsEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PostDialDigitsEnabled = null;
         }
 
-        /// <summary>Whether to offer the post_dial_digits parameter, set from the receptionists&apos; enable_play_keypad_touch_tone_tool config. Digits saved while that is off are dropped when the receptionist is built, so the parameter is hidden rather than accepted and ignored.</summary>
-        public bool? PostDialDigitsEnabled { get => _explicitNullValuePostDialDigitsEnabled; set { _explicitNullValuePostDialDigitsEnabled = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("post_dial_digits_enabled"); else _explicitNullProperties?.Remove("post_dial_digits_enabled"); } }
-        private bool? _explicitNullValuePostDialDigitsEnabled = default!;
-        /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.SmbToolConfigParamsOneOf53Variant"/> and sets the default values.
-        /// </summary>
-        public SmbToolConfigParamsOneOf53Variant() : base()
-        {
-            PostDialDigitsEnabled = false;
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -50,7 +38,6 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "post_dial_digits_enabled", n => { PostDialDigitsEnabled = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -60,8 +47,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public override void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            base.Serialize(writer);
-            writer.WriteBoolValue("post_dial_digits_enabled", PostDialDigitsEnabled);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            base.Serialize(writer);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

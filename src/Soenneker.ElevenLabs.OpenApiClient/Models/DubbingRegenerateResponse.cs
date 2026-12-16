@@ -39,7 +39,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>Seconds of audio this re-dub covers — the edited regions only, never the whole target. `charged_seconds` is the part of it that was billed.</summary>
         public double? RegeneratedSeconds { get => _explicitNullValueRegeneratedSeconds; set { _explicitNullValueRegeneratedSeconds = value; AdditionalData?.Remove("regenerated_seconds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("regenerated_seconds"); else _explicitNullProperties?.Remove("regenerated_seconds"); } }
         private double? _explicitNullValueRegeneratedSeconds = default!;
-        /// <summary>The segments this re-dub re-synthesizes: those with edits to apply.</summary>
+        /// <summary>The segments this re-dub re-synthesizes: those with edits to apply and those named in `segment_ids`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? RegeneratedSegmentIds { get => _explicitNullValueRegeneratedSegmentIds; set { _explicitNullValueRegeneratedSegmentIds = value; AdditionalData?.Remove("regenerated_segment_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("regenerated_segment_ids"); else _explicitNullProperties?.Remove("regenerated_segment_ids"); } }

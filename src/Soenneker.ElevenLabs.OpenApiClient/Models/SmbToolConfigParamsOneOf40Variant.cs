@@ -18,20 +18,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public override void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
             base.CaptureExplicitNulls(parseNode);
-            if (parseNode.GetChildNode("include_cancelled") is null) { _explicitNullValueIncludeCancelled = default!; _explicitNullProperties?.Remove("include_cancelled"); }
-            else if (parseNode.GetChildNode("include_cancelled") is { } nullNodeIncludeCancelled && nullNodeIncludeCancelled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeCancelled = null;
         }
 
-        /// <summary>The include_cancelled property</summary>
-        public bool? IncludeCancelled { get => _explicitNullValueIncludeCancelled; set { _explicitNullValueIncludeCancelled = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_cancelled"); else _explicitNullProperties?.Remove("include_cancelled"); } }
-        private bool? _explicitNullValueIncludeCancelled = default!;
-        /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.SmbToolConfigParamsOneOf40Variant"/> and sets the default values.
-        /// </summary>
-        public SmbToolConfigParamsOneOf40Variant() : base()
-        {
-            IncludeCancelled = false;
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -50,7 +38,6 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "include_cancelled", n => { IncludeCancelled = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -60,8 +47,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public override void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            base.Serialize(writer);
-            writer.WriteBoolValue("include_cancelled", IncludeCancelled);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            base.Serialize(writer);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

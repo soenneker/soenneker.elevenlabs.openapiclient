@@ -46,16 +46,16 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>Whether to automatically generate a text suitable for the voice description.</summary>
         public bool? AutoGenerateText { get => _explicitNullValueAutoGenerateText; set { _explicitNullValueAutoGenerateText = value; AdditionalData?.Remove("auto_generate_text"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_generate_text"); else _explicitNullProperties?.Remove("auto_generate_text"); } }
         private bool? _explicitNullValueAutoGenerateText = default!;
-        /// <summary>Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale.</summary>
+        /// <summary>Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale. With eleven_ttv_v4, values are limited to 2.5 to 7.5, and remixes don&apos;t use it.</summary>
         public double? GuidanceScale { get => _explicitNullValueGuidanceScale; set { _explicitNullValueGuidanceScale = value; AdditionalData?.Remove("guidance_scale"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("guidance_scale"); else _explicitNullProperties?.Remove("guidance_scale"); } }
         private double? _explicitNullValueGuidanceScale = default!;
-        /// <summary>Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.</summary>
+        /// <summary>Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. Not supported with eleven_ttv_v4; describe the loudness in the voice description instead, such as &apos;a soft, whispery voice&apos;.</summary>
         public double? Loudness { get => _explicitNullValueLoudness; set { _explicitNullValueLoudness = value; AdditionalData?.Remove("loudness"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("loudness"); else _explicitNullProperties?.Remove("loudness"); } }
         private double? _explicitNullValueLoudness = default!;
         /// <summary>Model to use for the remix. Possible values: eleven_ttv_v3, eleven_ttv_v4.</summary>
         public global::Soenneker.ElevenLabs.OpenApiClient.Models.VoiceRemixRequestModelModelId? ModelId { get => _explicitNullValueModelId; set { _explicitNullValueModelId = value; AdditionalData?.Remove("model_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model_id"); else _explicitNullProperties?.Remove("model_id"); } }
         private global::Soenneker.ElevenLabs.OpenApiClient.Models.VoiceRemixRequestModelModelId? _explicitNullValueModelId = default!;
-        /// <summary>Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influence, 1 means almost no reference audio influence. Only supported when using the eleven_ttv_v3 model.</summary>
+        /// <summary>How strongly the prompt edits the voice, from 0 (subtle) to 1 (full edit). Higher values follow the prompt more closely but can sound less like the original voice. Defaults to 0.6 with eleven_ttv_v4.</summary>
         public double? PromptStrength { get => _explicitNullValuePromptStrength; set { _explicitNullValuePromptStrength = value; AdditionalData?.Remove("prompt_strength"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prompt_strength"); else _explicitNullProperties?.Remove("prompt_strength"); } }
         private double? _explicitNullValuePromptStrength = default!;
         /// <summary>The remixing session id.</summary>
@@ -94,7 +94,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public string Text { get => _explicitNullValueText; set { _explicitNullValueText = value; AdditionalData?.Remove("text"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("text"); else _explicitNullProperties?.Remove("text"); } }
         private string _explicitNullValueText = default!;
 #endif
-        /// <summary>Description of the changes to make to the voice.</summary>
+        /// <summary>The change to make to the voice, such as &apos;Make this sound older.&apos;</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? VoiceDescription { get => _explicitNullValueVoiceDescription; set { _explicitNullValueVoiceDescription = value; AdditionalData?.Remove("voice_description"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("voice_description"); else _explicitNullProperties?.Remove("voice_description"); } }

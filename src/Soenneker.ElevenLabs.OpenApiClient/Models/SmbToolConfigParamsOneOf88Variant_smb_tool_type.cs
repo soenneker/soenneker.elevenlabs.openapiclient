@@ -8,9 +8,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     public enum SmbToolConfigParamsOneOf88Variant_smb_tool_type
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "leave_message")]
+        [EnumMember(Value = "create_service_quote_request")]
         #pragma warning disable CS1591
-        LeaveMessage,
+        CreateServiceQuoteRequest,
         #pragma warning restore CS1591
     }
 }
