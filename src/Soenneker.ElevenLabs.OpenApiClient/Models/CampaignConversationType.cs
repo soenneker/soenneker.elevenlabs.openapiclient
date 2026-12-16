@@ -24,5 +24,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         #pragma warning disable CS1591
         Redirect,
         #pragma warning restore CS1591
+        [EnumMember(Value = "inbound")]
+        #pragma warning disable CS1591
+        Inbound,
+        #pragma warning restore CS1591
     }
 }

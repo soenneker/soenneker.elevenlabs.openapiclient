@@ -22,7 +22,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Tools.Item.DependentAgent
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public DependentAgentsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/convai/tools/{toolId}/dependent-agents{?cursor*,page_size*}", pathParameters)
+        public DependentAgentsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/convai/tools/{toolId}/dependent-agents{?cursor*,include_branches*,page_size*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Tools.Item.DependentAgent
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public DependentAgentsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/convai/tools/{toolId}/dependent-agents{?cursor*,page_size*}", rawUrl)
+        public DependentAgentsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/convai/tools/{toolId}/dependent-agents{?cursor*,include_branches*,page_size*}", rawUrl)
         {
         }
         /// <summary>
@@ -102,6 +102,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Tools.Item.DependentAgent
             [QueryParameter("cursor")]
             public string Cursor { get; set; }
 #endif
+            /// <summary>Whether to also return the branches that reference this tool. Set this to false for a faster response if you only need the agents.</summary>
+            [QueryParameter("include_branches")]
+            public bool? IncludeBranches { get; set; }
             /// <summary>How many documents to return at maximum. Can not exceed 100, defaults to 30.</summary>
             [QueryParameter("page_size")]
             public int? PageSize { get; set; }

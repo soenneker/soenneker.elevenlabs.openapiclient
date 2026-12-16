@@ -26914,6 +26914,17 @@
             }
           },
           {
+            "name": "include_branches",
+            "in": "query",
+            "description": "Whether to also return the branches that reference this tool. Set this to false for a faster response if you only need the agents.",
+            "schema": {
+              "title": "Include Branches",
+              "type": "boolean",
+              "description": "Whether to also return the branches that reference this tool. Set this to false for a faster response if you only need the agents.",
+              "default": true
+            }
+          },
+          {
             "name": "xi-api-key",
             "in": "header",
             "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
@@ -59528,9 +59539,7 @@
           },
           "callback_url": {
             "examples": [
-              [
-                "https://www.test.com/my-api/projects-status"
-              ]
+              "https://www.test.com/my-api/projects-status"
             ],
             "title": "Callback Url",
             "type": [
@@ -60233,9 +60242,7 @@
           },
           "callback_url": {
             "examples": [
-              [
-                "https://www.test.com/my-api/projects-status"
-              ]
+              "https://www.test.com/my-api/projects-status"
             ],
             "title": "Callback Url",
             "type": [
@@ -65738,7 +65745,8 @@
           "initial",
           "retry",
           "callback",
-          "redirect"
+          "redirect",
+          "inbound"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -65760,6 +65768,10 @@
             {
               "value": "redirect",
               "name": "Redirect"
+            },
+            {
+              "value": "inbound",
+              "name": "Inbound"
             }
           ]
         }
@@ -69111,6 +69123,9 @@
           },
           "batch_call": {
             "$ref": "#/components/schemas/ConversationHistoryMetadataCommonModelBatchCall"
+          },
+          "campaign": {
+            "$ref": "#/components/schemas/ConversationHistoryBatchCallModelCampaign"
           },
           "termination_reason": {
             "title": "Termination Reason",
@@ -117679,7 +117694,7 @@
             "type": "null"
           }
         ],
-        "description": "Dubbing model (\u0060dubbing_v1\u0060 or \u0060dubbing_v2\u0060) every language target of this project is dubbed with. Defaults to \u0060dubbing_v2\u0060. Fixed at create time \u2014 the source is prepared for this model, so neither the project nor an individual target can change it later."
+        "description": "Dubbing model (\u0060dubbing_v1\u0060, \u0060dubbing_v2\u0060 or \u0060dubbing_v2.5\u0060) every language target of this project is dubbed with. Defaults to \u0060dubbing_v2.5\u0060. Fixed at create time \u2014 the source is prepared for this model, so neither the project nor an individual target can change it later."
       },
       "BodyCreateANewBranchV1ConvaiAgentsAgentIdBranchesPostWorkflow": {
         "title": "AgentWorkflowRequestModel",
@@ -236157,6 +236172,47 @@
         "description": "Configuration for background sound during conversations."
       }
     },
+    "ConversationHistoryMetadataCommonModelCampaign": {
+      "title": "BatchCallingCampaignInformation",
+      "required": [
+        "campaign_id",
+        "campaign_lead_id"
+      ],
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "campaign_id": {
+          "title": "Campaign Id",
+          "type": "string"
+        },
+        "campaign_lead_id": {
+          "title": "Campaign Lead Id",
+          "type": "string"
+        },
+        "cold_attempt": {
+          "title": "Cold Attempt",
+          "type": [
+            "null",
+            "integer"
+          ]
+        },
+        "conversation_type": {
+          "$ref": "#/components/schemas/BatchCallingCampaignInformationConversationType"
+        }
+      },
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/BatchCallingCampaignInformation"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
     "ConversationHistorySipTrunkingPhoneCallModelCallResult": {
       "anyOf": [
         {
@@ -253084,7 +253140,8 @@
     "BodyCreateDubbingProjectV1DubbingProjectPostModelIdAnyOf1": {
       "enum": [
         "dubbing_v1",
-        "dubbing_v2"
+        "dubbing_v2",
+        "dubbing_v2.5"
       ],
       "type": "string",
       "x-ms-enum": {
@@ -253098,6 +253155,10 @@
           {
             "value": "dubbing_v2",
             "name": "DubbingV2"
+          },
+          {
+            "value": "dubbing_v2.5",
+            "name": "DubbingV25"
           }
         ]
       }

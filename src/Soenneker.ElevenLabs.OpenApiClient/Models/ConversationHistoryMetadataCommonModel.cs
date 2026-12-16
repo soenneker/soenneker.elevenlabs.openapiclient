@@ -31,6 +31,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             else if (parseNode.GetChildNode("batch_call") is { } nullNodeBatchCall && nullNodeBatchCall.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BatchCall = null;
             if (parseNode.GetChildNode("call_duration_secs") is null) { _explicitNullValueCallDurationSecs = default!; _explicitNullProperties?.Remove("call_duration_secs"); }
             else if (parseNode.GetChildNode("call_duration_secs") is { } nullNodeCallDurationSecs && nullNodeCallDurationSecs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CallDurationSecs = null;
+            if (parseNode.GetChildNode("campaign") is null) { _explicitNullValueCampaign = default!; _explicitNullProperties?.Remove("campaign"); }
+            else if (parseNode.GetChildNode("campaign") is { } nullNodeCampaign && nullNodeCampaign.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Campaign = null;
             if (parseNode.GetChildNode("charging") is null) { _explicitNullValueCharging = default!; _explicitNullProperties?.Remove("charging"); }
             else if (parseNode.GetChildNode("charging") is { } nullNodeCharging && nullNodeCharging.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Charging = null;
             if (parseNode.GetChildNode("conversation_initiation_source") is null) { _explicitNullValueConversationInitiationSource = default!; _explicitNullProperties?.Remove("conversation_initiation_source"); }
@@ -116,6 +118,16 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>The call_duration_secs property</summary>
         public int? CallDurationSecs { get => _explicitNullValueCallDurationSecs; set { _explicitNullValueCallDurationSecs = value; AdditionalData?.Remove("call_duration_secs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("call_duration_secs"); else _explicitNullProperties?.Remove("call_duration_secs"); } }
         private int? _explicitNullValueCallDurationSecs = default!;
+        /// <summary>The campaign property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryBatchCallModelCampaign? Campaign { get => _explicitNullValueCampaign; set { _explicitNullValueCampaign = value; AdditionalData?.Remove("campaign"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("campaign"); else _explicitNullProperties?.Remove("campaign"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryBatchCallModelCampaign? _explicitNullValueCampaign = default!;
+#nullable restore
+#else
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryBatchCallModelCampaign Campaign { get => _explicitNullValueCampaign; set { _explicitNullValueCampaign = value; AdditionalData?.Remove("campaign"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("campaign"); else _explicitNullProperties?.Remove("campaign"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryBatchCallModelCampaign _explicitNullValueCampaign = default!;
+#endif
         /// <summary>The charging property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -341,7 +353,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(31)
+            return new Dictionary<string, Action<IParseNode>>(32)
             {
                 { "accepted_time_unix_secs", n => { AcceptedTimeUnixSecs = n.GetIntValue(); } },
                 { "agent_created_from", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentDefinitionSource>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAgentCreatedFrom = default; _explicitNullProperties?.Remove("agent_created_from"); AdditionalData["agent_created_from"] = unknown; } else { AgentCreatedFrom = parsed; AdditionalData.Remove("agent_created_from"); } } },
@@ -350,6 +362,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
                 { "authorization_method", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AuthorizationMethod>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAuthorizationMethod = default; _explicitNullProperties?.Remove("authorization_method"); AdditionalData["authorization_method"] = unknown; } else { AuthorizationMethod = parsed; AdditionalData.Remove("authorization_method"); } } },
                 { "batch_call", n => { BatchCall = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryMetadataCommonModelBatchCall>(global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryMetadataCommonModelBatchCall.CreateFromDiscriminatorValue); } },
                 { "call_duration_secs", n => { CallDurationSecs = n.GetIntValue(); } },
+                { "campaign", n => { Campaign = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryBatchCallModelCampaign>(global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryBatchCallModelCampaign.CreateFromDiscriminatorValue); } },
                 { "charging", n => { Charging = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationChargingCommonModel>(global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationChargingCommonModel.CreateFromDiscriminatorValue); } },
                 { "conversation_initiation_source", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationInitiationSource>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueConversationInitiationSource = default; _explicitNullProperties?.Remove("conversation_initiation_source"); AdditionalData["conversation_initiation_source"] = unknown; } else { ConversationInitiationSource = parsed; AdditionalData.Remove("conversation_initiation_source"); } } },
                 { "conversation_initiation_source_version", n => { ConversationInitiationSourceVersion = n.GetStringValue(); } },
@@ -390,6 +403,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AuthorizationMethod>("authorization_method", AuthorizationMethod);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryMetadataCommonModelBatchCall>("batch_call", BatchCall);
             writer.WriteIntValue("call_duration_secs", CallDurationSecs);
+            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationHistoryBatchCallModelCampaign>("campaign", Campaign);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationChargingCommonModel>("charging", Charging);
             writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationInitiationSource>("conversation_initiation_source", ConversationInitiationSource);
             writer.WriteStringValue("conversation_initiation_source_version", ConversationInitiationSourceVersion);
