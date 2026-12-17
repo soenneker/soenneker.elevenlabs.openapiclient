@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.ElevenLabs.OpenApiClient.Models
 {
-    /// <summary>`processing` while the media is being prepared and lipsynced, `completed` once the lipsynced video is ready, or `failed`.</summary>
+    /// <summary>`processing` while the media is being prepared and lipsynced, `completed` once the lipsynced video is ready, `rejected` when the source can&apos;t be lipsynced (too long, no audio, unreadable), or `failed`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum LipsyncResponseStatus
     {
@@ -26,6 +26,10 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         [EnumMember(Value = "failed")]
         #pragma warning disable CS1591
         Failed,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "rejected")]
+        #pragma warning disable CS1591
+        Rejected,
         #pragma warning restore CS1591
     }
 }

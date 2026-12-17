@@ -32,7 +32,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public VadConfig()
         {
             AdditionalData = new Dictionary<string, object>();
-            BackgroundVoiceDetection = false;
+            BackgroundVoiceDetection = true;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value

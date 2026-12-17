@@ -110,12 +110,12 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>The type property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.ElevenLabs.OpenApiClient.Models.LiteralJsonSchemaPropertyType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
-        private global::Soenneker.ElevenLabs.OpenApiClient.Models.LiteralJsonSchemaPropertyType? _explicitNullValueType = default!;
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.DataCollectionJsonSchemaPropertyType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.DataCollectionJsonSchemaPropertyType? _explicitNullValueType = default!;
 #nullable restore
 #else
-        public global::Soenneker.ElevenLabs.OpenApiClient.Models.LiteralJsonSchemaPropertyType Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
-        private global::Soenneker.ElevenLabs.OpenApiClient.Models.LiteralJsonSchemaPropertyType _explicitNullValueType = default!;
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.DataCollectionJsonSchemaPropertyType Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.DataCollectionJsonSchemaPropertyType _explicitNullValueType = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.DataCollectionResultCommonModelJsonSchema"/> and sets the default values.
@@ -154,7 +154,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
                 { "enum", n => { Enum = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "is_omitted", n => { IsOmitted = n.GetBoolValue(); } },
                 { "is_system_provided", n => { IsSystemProvided = n.GetBoolValue(); } },
-                { "type", n => { Type = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.LiteralJsonSchemaPropertyType>(global::Soenneker.ElevenLabs.OpenApiClient.Models.LiteralJsonSchemaPropertyType.CreateFromDiscriminatorValue); } },
+                { "type", n => { Type = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.DataCollectionJsonSchemaPropertyType>(global::Soenneker.ElevenLabs.OpenApiClient.Models.DataCollectionJsonSchemaPropertyType.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -172,7 +172,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             writer.WriteCollectionOfPrimitiveValues<string>("enum", Enum);
             writer.WriteBoolValue("is_omitted", IsOmitted);
             writer.WriteBoolValue("is_system_provided", IsSystemProvided);
-            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.LiteralJsonSchemaPropertyType>("type", Type);
+            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.DataCollectionJsonSchemaPropertyType>("type", Type);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

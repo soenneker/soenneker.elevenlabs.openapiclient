@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.ElevenLabs.OpenApiClient.Models
 {
     /// <summary>
-    /// Voice settings applied to every speaker in this language, or null if the defaults apply.
+    /// Voice settings applied to every speaker in this language. Null on V1 models when none were set, where the strength is chosen per language pair.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class DubbingLanguageResponseVoiceSettings : IAdditionalDataHolder, IParsable

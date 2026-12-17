@@ -58,7 +58,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Lipsync.Item
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get a lipsync job&apos;s status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed`, `error` says why.
+        /// Get a lipsync job&apos;s status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed` or was `rejected`, `error` says why.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.LipsyncResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -102,7 +102,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Lipsync.Item
             return requestInfo;
         }
         /// <summary>
-        /// Get a lipsync job&apos;s status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed`, `error` says why.
+        /// Get a lipsync job&apos;s status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed` or was `rejected`, `error` says why.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

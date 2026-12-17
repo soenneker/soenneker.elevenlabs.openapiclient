@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "38169089952DE7A6425C2A947E0AF8EE749319B22C26C934E456B9FC6AB44493B6105500241B6CCCF06E94433FDE58AD596E96B21A539BA433BCCEBA9B4B5AF4",
+  "descriptionHash": "3E9FC998619C4D66105286CC6088C1FE6527EF1D52A578EF4D91DD1C0EF80F006832EA2E9281D7E735E2F4D01D2B68C0FD114D372F9F110A1C1FD74D3C4DB7B1",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "ElevenLabsOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.ElevenLabs.OpenApiClient",

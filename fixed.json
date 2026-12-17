@@ -8369,10 +8369,10 @@
     "/v1/lipsync": {
       "post": {
         "tags": [
-          "Lipsync"
+          "lipsync"
         ],
         "summary": "Create Lipsync Job",
-        "description": "Create a lipsync job, which re-renders the speakers\u0027 lip movements in a video to match an audio track: the video\u0027s own audio, or separately supplied audio (\u0060audio_file\u0060 or \u0060audio_url\u0060) that replaces it.\n\nReturns as soon as the job exists, before the media has been fetched. The job starts \u0060processing\u0060; fetch it until it is \u0060completed\u0060, when \u0060outputs.synced_video\u0060 holds the lipsynced video, or \u0060failed\u0060.\n\nThe video can be at most 60 minutes long. The lipsynced video keeps the source\u0027s resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.",
+        "description": "Create a lipsync job, which re-renders the speakers\u0027 lip movements in a video to match an audio track: the video\u0027s own audio, or separately supplied audio (\u0060audio_file\u0060 or \u0060audio_url\u0060) that replaces it.\n\nReturns as soon as the job exists, before the media has been fetched. The job starts \u0060processing\u0060; fetch it until it is \u0060completed\u0060, when \u0060outputs.synced_video\u0060 holds the lipsynced video, \u0060rejected\u0060 if the source can\u0027t be lipsynced, or \u0060failed\u0060.\n\nThe video can be at most 60 minutes long. The lipsynced video keeps the source\u0027s resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.",
         "operationId": "DubbingLipsyncCreate",
         "parameters": [
           {
@@ -8440,10 +8440,10 @@
     "/v1/lipsync/{lipsyncId}": {
       "get": {
         "tags": [
-          "Lipsync"
+          "lipsync"
         ],
         "summary": "Get Lipsync Job",
-        "description": "Get a lipsync job\u0027s status. Once it is \u0060completed\u0060, \u0060outputs.synced_video\u0060 holds a signed download URL for the lipsynced video; if it \u0060failed\u0060, \u0060error\u0060 says why.",
+        "description": "Get a lipsync job\u0027s status. Once it is \u0060completed\u0060, \u0060outputs.synced_video\u0060 holds a signed download URL for the lipsynced video; if it \u0060failed\u0060 or was \u0060rejected\u0060, \u0060error\u0060 says why.",
         "operationId": "DubbingLipsyncGet",
         "parameters": [
           {
@@ -8500,7 +8500,7 @@
       },
       "delete": {
         "tags": [
-          "Lipsync"
+          "lipsync"
         ],
         "summary": "Delete Lipsync Job",
         "description": "Delete a lipsync job and all of its media, including the lipsynced video. The job can no longer be fetched.",
@@ -31344,6 +31344,98 @@
           "branches"
         ],
         "x-fern-sdk-method-name": "rebase"
+      }
+    },
+    "/v1/convai/agents/{agentId}/branches/{branchId}/revert": {
+      "post": {
+        "tags": [
+          "Agents Platform"
+        ],
+        "summary": "Revert A Branch To A Version",
+        "description": "Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer \u0060expected_tip_version_id\u0060.",
+        "operationId": "RevertBranchRoute",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "description": "The id of an agent. This is returned on agent creation.",
+            "required": true,
+            "schema": {
+              "examples": [
+                "agent_3701k3ttaq12ewp8b7qv5rfyszkz"
+              ],
+              "title": "Agent Id",
+              "type": "string",
+              "description": "The id of an agent. This is returned on agent creation.",
+              "embed": true
+            }
+          },
+          {
+            "name": "branchId",
+            "in": "path",
+            "description": "Unique identifier for the branch.",
+            "required": true,
+            "schema": {
+              "examples": [
+                "agtbrch_8901k4t9z5defmb8vh3e9361y7nj"
+              ],
+              "title": "Branch Id",
+              "type": "string",
+              "description": "Unique identifier for the branch."
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
+            "schema": {
+              "title": "Xi-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevertBranchRoute200ResponseSchema"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "conversational_ai",
+          "agents",
+          "branches"
+        ],
+        "x-fern-sdk-method-name": "revert"
       }
     },
     "/v1/convai/agents/{agentId}/deployments": {
@@ -61906,6 +61998,32 @@
           }
         }
       },
+      "BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost": {
+        "title": "Body_Revert_a_branch_to_a_version_v1_convai_agents__agent_id__branches__branch_id__revert_post",
+        "required": [
+          "version_id",
+          "expected_tip_version_id"
+        ],
+        "type": "object",
+        "properties": {
+          "version_id": {
+            "examples": [
+              "agtvrsn_0901k4aafjxxfxt93gd841r7tv5t"
+            ],
+            "title": "Version Id",
+            "type": "string",
+            "description": "Version of the agent whose content the branch goes back to."
+          },
+          "expected_tip_version_id": {
+            "examples": [
+              "agtvrsn_0901k4aafjxxfxt93gd841r7tv5t"
+            ],
+            "title": "Expected Tip Version Id",
+            "type": "string",
+            "description": "Tip version of the branch the caller last saw. If the branch has a different tip when the revert runs, nothing changes and the request fails with 409 \u0060branch_tip_changed\u0060: load the branch again and retry."
+          }
+        }
+      },
       "BodyReviewAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsMergeProposalIdReviewsPost": {
         "title": "Body_Review_a_merge_proposal_v1_convai_agents__agent_id__merge_proposals__merge_proposal_id__reviews_post",
         "required": [
@@ -71771,7 +71889,7 @@
             "turn_timeout": 7.0
           },
           "vad": {
-            "background_voice_detection": false
+            "background_voice_detection": true
           }
         }
       },
@@ -71867,7 +71985,7 @@
             "turn_timeout": 7.0
           },
           "vad": {
-            "background_voice_detection": false
+            "background_voice_detection": true
           }
         }
       },
@@ -84246,6 +84364,15 @@
               "string"
             ],
             "description": "When the job completed or failed; null while it is in progress.",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "title": "Expires At",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "When the job and its output are scheduled for deletion; null while it is in progress.",
             "format": "date-time"
           }
         }
@@ -101033,7 +101160,7 @@
             "turn_timeout": 7.0
           },
           "vad": {
-            "background_voice_detection": false
+            "background_voice_detection": true
           }
         }
       },
@@ -105419,7 +105546,8 @@
             "description": "If true, the mock result is surfaced to the LLM as a tool error rather than a successful result.",
             "default": false
           }
-        }
+        },
+        "description": "For the escalate system tool in a simulation, \u0060is_error\u0060 picks the outcome\n(false: handed over, true: failed) and \u0060mock_result\u0060 is ignored. An exact\ncondition on \u0060escalation_rule\u0060 limits the mock to that rule."
       },
       "ToolResponseMockConfigOutput": {
         "title": "ToolResponseMockConfig",
@@ -105447,7 +105575,8 @@
             "description": "If true, the mock result is surfaced to the LLM as a tool error rather than a successful result.",
             "default": false
           }
-        }
+        },
+        "description": "For the escalate system tool in a simulation, \u0060is_error\u0060 picks the outcome\n(false: handed over, true: failed) and \u0060mock_result\u0060 is ignored. An exact\ncondition on \u0060escalation_rule\u0060 limits the mock to that rule."
       },
       "ToolResponseModel": {
         "title": "ToolResponseModel",
@@ -106728,6 +106857,50 @@
         "properties": {
           "values": {
             "$ref": "#/components/schemas/UpdateEnvironmentVariableRequestValuesProperty"
+          }
+        }
+      },
+      "UpdateMtlsAuthRequest": {
+        "title": "UpdateMTLSAuthRequest",
+        "type": "object",
+        "properties": {
+          "auth_type": {
+            "$ref": "#/components/schemas/UpdateMtlsAuthRequestAuthType"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "client_certificate": {
+            "title": "Client Certificate",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "client_key": {
+            "title": "Client Key",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "ca_certificate": {
+            "title": "Ca Certificate",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "key_passphrase": {
+            "title": "Key Passphrase",
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -108351,12 +108524,12 @@
             "title": "Background Voice Detection",
             "type": "boolean",
             "description": "Whether to use background voice filtering",
-            "default": false,
+            "default": true,
             "x-fern-ignore": true
           }
         },
         "example": {
-          "background_voice_detection": false
+          "background_voice_detection": true
         }
       },
       "VoiceCategory": {
@@ -125239,7 +125412,7 @@
           }
         },
         "example": {
-          "background_voice_detection": false
+          "background_voice_detection": true
         },
         "description": "Configuration for voice activity detection",
         "x-client-original-nullable-union": {
@@ -126428,8 +126601,24 @@
           }
         ]
       },
+      "DataCollectionJsonSchemaPropertyType": {
+        "title": "Type",
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/DataCollectionJsonSchemaPropertyTypeAnyOf1"
+          },
+          {
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      },
       "DataCollectionResultCommonModelJsonSchema": {
-        "title": "LiteralJsonSchemaProperty",
+        "title": "DataCollectionJsonSchemaProperty",
         "required": [
           "type"
         ],
@@ -126439,7 +126628,7 @@
         ],
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/LiteralJsonSchemaPropertyType"
+            "$ref": "#/components/schemas/DataCollectionJsonSchemaPropertyType"
           },
           "description": {
             "title": "Description",
@@ -126498,7 +126687,7 @@
         "x-client-original-nullable-union": {
           "anyOf": [
             {
-              "$ref": "#/components/schemas/LiteralJsonSchemaProperty"
+              "$ref": "#/components/schemas/DataCollectionJsonSchemaProperty"
             },
             {
               "type": "null"
@@ -126822,7 +127011,7 @@
             "default": 7
           }
         },
-        "description": "Voice settings applied to every speaker in this language, or null if the defaults apply.",
+        "description": "Voice settings applied to every speaker in this language. Null on V1 models when none were set, where the strength is chosen per language pair.",
         "x-client-original-nullable-union": {
           "anyOf": [
             {
@@ -126832,7 +127021,7 @@
               "type": "null"
             }
           ],
-          "description": "Voice settings applied to every speaker in this language, or null if the defaults apply."
+          "description": "Voice settings applied to every speaker in this language. Null on V1 models when none were set, where the strength is chosen per language pair."
         }
       },
       "DubbingLanguageResponseOutputs": {
@@ -130850,7 +131039,7 @@
             "description": "Whether resubmitting the same input could succeed. A value of false means the failure describes the input or the account, so an identical retry will fail the same way."
           }
         },
-        "description": "Why the job failed; null unless \u0060status\u0060 is \u0060failed\u0060.",
+        "description": "Why the job failed; null unless \u0060status\u0060 is \u0060failed\u0060 or \u0060rejected\u0060.",
         "x-client-original-nullable-union": {
           "anyOf": [
             {
@@ -130860,7 +131049,7 @@
               "type": "null"
             }
           ],
-          "description": "Why the job failed; null unless \u0060status\u0060 is \u0060failed\u0060."
+          "description": "Why the job failed; null unless \u0060status\u0060 is \u0060failed\u0060 or \u0060rejected\u0060."
         }
       },
       "ListAuthConnectionsResponseAuthConnectionsItem": {
@@ -141107,12 +141296,12 @@
             "title": "Background Voice Detection",
             "type": "boolean",
             "description": "Whether to use background voice filtering",
-            "default": false,
+            "default": true,
             "x-fern-ignore": true
           }
         },
         "example": {
-          "background_voice_detection": false
+          "background_voice_detection": true
         },
         "x-client-original-nullable-union": {
           "anyOf": [
@@ -145171,6 +145360,9 @@
           },
           {
             "$ref": "#/components/schemas/UpdateOAuth2JwtRequest"
+          },
+          {
+            "$ref": "#/components/schemas/UpdateMtlsAuthRequest"
           }
         ],
         "description": "Updated auth connection fields"
@@ -146230,6 +146422,7 @@
       "DeleteWhatsappAccount200ResponseSchema": {},
       "MergeBranchIntoTarget200ResponseSchema": {},
       "RebaseBranchRoute200ResponseSchema": {},
+      "RevertBranchRoute200ResponseSchema": {},
       "CreateAgentDraftRoute200ResponseSchema": {},
       "DeleteAgentDraftRoute200ResponseSchema": {},
       "ExportCampaign200CsvResponseSchema": {
@@ -147276,7 +147469,7 @@
             "$ref": "#/components/schemas/ToolResponseMockConfigInput"
           }
         },
-        "description": "Test-specific response mocks, keyed by tool ID. Applied ahead of the tool\u0027s shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config)."
+        "description": "Test-specific response mocks, keyed by tool ID. Applied ahead of the tool\u0027s shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config). For the escalate tool (\u0027__system_escalate\u0027), a mock\u0027s is_error picks the outcome (false: the conversation is handed over and ends, true: the escalation fails and the rule\u0027s on_failure applies), its mock_result is ignored, and an escalation no mock matches fails. Mocking escalate requires conversation_initiation_source."
       },
       "CreateStringEnvironmentVariableRequestValuesProperty": {
         "title": "Values",
@@ -147483,7 +147676,7 @@
             "$ref": "#/components/schemas/ToolResponseMockConfigOutput"
           }
         },
-        "description": "Test-specific response mocks, keyed by tool ID. Applied ahead of the tool\u0027s shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config)."
+        "description": "Test-specific response mocks, keyed by tool ID. Applied ahead of the tool\u0027s shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config). For the escalate tool (\u0027__system_escalate\u0027), a mock\u0027s is_error picks the outcome (false: the conversation is handed over and ends, true: the escalation fails and the rule\u0027s on_failure applies), its mock_result is ignored, and an escalation no mock matches fails. Mocking escalate requires conversation_initiation_source."
       },
       "GetTestsSummariesByIdsResponseModelTestsProperty": {
         "title": "Tests",
@@ -148095,7 +148288,7 @@
             "$ref": "#/components/schemas/ToolResponseMockConfigOutput"
           }
         },
-        "description": "Test-specific response mocks, keyed by tool ID. Applied ahead of the tool\u0027s shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config)."
+        "description": "Test-specific response mocks, keyed by tool ID. Applied ahead of the tool\u0027s shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config). For the escalate tool (\u0027__system_escalate\u0027), a mock\u0027s is_error picks the outcome (false: the conversation is handed over and ends, true: the escalation fails and the rule\u0027s on_failure applies), its mock_result is ignored, and an escalation no mock matches fails. Mocking escalate requires conversation_initiation_source."
       },
       "SongSourceContextGenerationSettingsProperty": {
         "title": "Generation Settings",
@@ -148287,7 +148480,7 @@
             "$ref": "#/components/schemas/ToolResponseMockConfigInput"
           }
         },
-        "description": "Test-specific response mocks, keyed by tool ID. Applied ahead of the tool\u0027s shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config)."
+        "description": "Test-specific response mocks, keyed by tool ID. Applied ahead of the tool\u0027s shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config). For the escalate tool (\u0027__system_escalate\u0027), a mock\u0027s is_error picks the outcome (false: the conversation is handed over and ends, true: the escalation fails and the rule\u0027s on_failure applies), its mock_result is ignored, and an escalation no mock matches fails. Mocking escalate requires conversation_initiation_source."
       },
       "UpdateStateToolSuccessModelInputUpdatesProperty": {
         "title": "Updates",
@@ -157296,10 +157489,11 @@
           "queued",
           "processing",
           "completed",
-          "failed"
+          "failed",
+          "rejected"
         ],
         "type": "string",
-        "description": "\u0060processing\u0060 while the media is being prepared and lipsynced, \u0060completed\u0060 once the lipsynced video is ready, or \u0060failed\u0060.",
+        "description": "\u0060processing\u0060 while the media is being prepared and lipsynced, \u0060completed\u0060 once the lipsynced video is ready, \u0060rejected\u0060 when the source can\u0027t be lipsynced (too long, no audio, unreadable), or \u0060failed\u0060.",
         "x-ms-enum": {
           "name": "LipsyncResponseStatus",
           "modelAsString": false,
@@ -157323,6 +157517,10 @@
             {
               "value": "failed",
               "name": "Failed"
+            },
+            {
+              "value": "rejected",
+              "name": "Rejected"
             }
           ]
         }
@@ -163312,6 +163510,24 @@
           ]
         }
       },
+      "UpdateMtlsAuthRequestAuthType": {
+        "title": "Auth Type",
+        "enum": [
+          "mtls"
+        ],
+        "type": "string",
+        "x-client-original-const": "mtls",
+        "x-ms-enum": {
+          "name": "UpdateMtlsAuthRequestAuthType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "mtls",
+              "name": "Mtls"
+            }
+          ]
+        }
+      },
       "UpdateMusicFinetuneRequestModelVisibility": {
         "title": "Visibility",
         "description": "Finetune visibility. Only \u0027private\u0027 and \u0027workspace\u0027 can be set.",
@@ -165295,6 +165511,37 @@
             {
               "value": "high",
               "name": "High"
+            }
+          ]
+        }
+      },
+      "DataCollectionJsonSchemaPropertyTypeAnyOf1": {
+        "enum": [
+          "boolean",
+          "string",
+          "integer",
+          "number"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "DataCollectionJsonSchemaPropertyTypeAnyOf1",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "boolean",
+              "name": "Boolean"
+            },
+            {
+              "value": "string",
+              "name": "StringValue"
+            },
+            {
+              "value": "integer",
+              "name": "Integer"
+            },
+            {
+              "value": "number",
+              "name": "Number"
             }
           ]
         }
@@ -208776,6 +209023,10 @@
       "description": "Dub audio and video content into other languages while preserving the original speaker\u0027s voice."
     },
     {
+      "name": "lipsync",
+      "description": "Create and manage lipsync jobs, which re-render the speakers\u0027 lip movements in a video to match an audio track."
+    },
+    {
       "name": "resource",
       "description": "Manage dubbing resources, including segments, speakers, and language tracks."
     },
@@ -214492,6 +214743,71 @@
           "title": "Data Collection Id",
           "type": "string"
         }
+      }
+    },
+    "DataCollectionJsonSchemaProperty": {
+      "title": "DataCollectionJsonSchemaProperty",
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/components/schemas/DataCollectionJsonSchemaPropertyType"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string",
+          "description": "The description of the property. When set, the LLM will provide the value based on this description. Mutually exclusive with dynamic_variable, is_system_provided, constant_value, and is_omitted.",
+          "default": ""
+        },
+        "enum": {
+          "title": "Enum",
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "List of allowed string values for string type parameters"
+        },
+        "is_system_provided": {
+          "title": "Is System Provided",
+          "type": "boolean",
+          "description": "If true, the value will be populated by the system at runtime. Used by API Integration Webhook tools for templating. Mutually exclusive with description, dynamic_variable, constant_value, and is_omitted.",
+          "default": false
+        },
+        "dynamic_variable": {
+          "title": "Dynamic Variable",
+          "type": "string",
+          "description": "The name of the dynamic variable to use for this property\u0027s value. Mutually exclusive with description, is_system_provided, constant_value, and is_omitted.",
+          "default": ""
+        },
+        "allowed_values": {
+          "$ref": "#/components/schemas/AnalysisPropertyAllowedValues"
+        },
+        "allowed_values_dynamic_variable": {
+          "title": "Allowed Values Dynamic Variable",
+          "type": "string",
+          "description": "DEPRECATED: use \u0060allowed_values\u0060 instead. When set, the LLM provides the value but the runtime rejects any value not held by this dynamic variable (a single value, or a JSON array such as [\u0022ws_alpha\u0022, \u0022ws_beta\u0022]). Use to let the LLM pick from a server-verified set (e.g. the IDs the current user is allowed to access). Requires description; mutually exclusive with dynamic_variable, is_system_provided, constant_value, and is_omitted.",
+          "default": "",
+          "deprecated": true
+        },
+        "constant_value": {
+          "$ref": "#/components/schemas/AnalysisPropertyConstantValue"
+        },
+        "is_omitted": {
+          "title": "Is Omitted",
+          "type": "boolean",
+          "description": "If true, this parameter will be completely omitted from the request. Only valid for optional parameters. Mutually exclusive with description, dynamic_variable, is_system_provided, and constant_value.",
+          "default": false
+        }
+      },
+      "description": "Schema property for literal JSON types. IMPORTANT: Only ONE of the following fields can be set: description (LLM provides value), dynamic_variable (value from variable), is_system_provided (system provides value), constant_value (fixed value), or is_omitted (parameter is omitted). These are mutually exclusive.",
+      "example": {
+        "description": "A user-provided message",
+        "type": "string"
       }
     },
     "DeleteAgentProcedureParams": {
@@ -229612,7 +229928,7 @@
         }
       },
       "example": {
-        "background_voice_detection": false
+        "background_voice_detection": true
       }
     },
     "ValidateUserVerificationCodeParams": {
@@ -238679,7 +238995,7 @@
         }
       },
       "example": {
-        "background_voice_detection": false
+        "background_voice_detection": true
       },
       "description": "Configuration for voice activity detection",
       "x-client-original-nullable-union": {
@@ -238913,6 +239229,60 @@
           }
         ]
       }
+    },
+    "DataCollectionJsonSchemaPropertyAllowedValues": {
+      "title": "AllowedValues",
+      "required": [
+        "dynamic_variable"
+      ],
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "dynamic_variable": {
+          "title": "Dynamic Variable",
+          "minLength": 1,
+          "type": "string",
+          "description": "Name of a dynamic variable that must resolve to a single permitted value, e.g. \u0022ws_alpha\u0022, or a JSON array of permitted values, e.g. [\u0022ws_alpha\u0022, \u0022ws_beta\u0022]. System variables work only if they resolve to a value or a list."
+        },
+        "skip_if_missing": {
+          "title": "Skip If Missing",
+          "type": "boolean",
+          "description": "If true, the guard applies only when the dynamic variable is set; when it is missing, the LLM-provided value is accepted. If false, a missing variable rejects the call.",
+          "default": false
+        }
+      },
+      "description": "Server-side rejection guard for an LLM-provided value: the runtime rejects any value outside the permitted set this object names, and the set is not advertised to the LLM as an enum. Only supported when the value source is \u0060description\u0060; combining it with dynamic_variable, is_system_provided, constant_value, or is_omitted is rejected.",
+      "x-client-original-nullable-union": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/AllowedValues"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Server-side rejection guard for an LLM-provided value: the runtime rejects any value outside the permitted set this object names, and the set is not advertised to the LLM as an enum. Only supported when the value source is \u0060description\u0060; combining it with dynamic_variable, is_system_provided, constant_value, or is_omitted is rejected."
+      }
+    },
+    "DataCollectionJsonSchemaPropertyConstantValue": {
+      "title": "Constant Value",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "A constant value to use for this property. Mutually exclusive with description, dynamic_variable, is_system_provided, and is_omitted."
     },
     "DataCollectionValueSchemaAllowedValues": {
       "title": "AllowedValues",
@@ -247892,7 +248262,7 @@
           "$ref": "#/components/schemas/ToolResponseMockConfigInput"
         }
       },
-      "description": "Test-specific response mocks, keyed by tool ID. Applied ahead of the tool\u0027s shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config)."
+      "description": "Test-specific response mocks, keyed by tool ID. Applied ahead of the tool\u0027s shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config). For the escalate tool (\u0027__system_escalate\u0027), a mock\u0027s is_error picks the outcome (false: the conversation is handed over and ends, true: the escalation fails and the rule\u0027s on_failure applies), its mock_result is ignored, and an escalation no mock matches fails. Mocking escalate requires conversation_initiation_source."
     },
     "CreateStringEnvironmentVariableRequestValues": {
       "title": "Values",
@@ -248099,7 +248469,7 @@
           "$ref": "#/components/schemas/ToolResponseMockConfigOutput"
         }
       },
-      "description": "Test-specific response mocks, keyed by tool ID. Applied ahead of the tool\u0027s shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config)."
+      "description": "Test-specific response mocks, keyed by tool ID. Applied ahead of the tool\u0027s shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config). For the escalate tool (\u0027__system_escalate\u0027), a mock\u0027s is_error picks the outcome (false: the conversation is handed over and ends, true: the escalation fails and the rule\u0027s on_failure applies), its mock_result is ignored, and an escalation no mock matches fails. Mocking escalate requires conversation_initiation_source."
     },
     "GetTestsSummariesByIdsResponseModelTests": {
       "title": "Tests",
@@ -248718,7 +249088,7 @@
           "$ref": "#/components/schemas/ToolResponseMockConfigOutput"
         }
       },
-      "description": "Test-specific response mocks, keyed by tool ID. Applied ahead of the tool\u0027s shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config)."
+      "description": "Test-specific response mocks, keyed by tool ID. Applied ahead of the tool\u0027s shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config). For the escalate tool (\u0027__system_escalate\u0027), a mock\u0027s is_error picks the outcome (false: the conversation is handed over and ends, true: the escalation fails and the rule\u0027s on_failure applies), its mock_result is ignored, and an escalation no mock matches fails. Mocking escalate requires conversation_initiation_source."
     },
     "SongSourceContextGenerationSettings": {
       "title": "Generation Settings",
@@ -248910,7 +249280,7 @@
           "$ref": "#/components/schemas/ToolResponseMockConfigInput"
         }
       },
-      "description": "Test-specific response mocks, keyed by tool ID. Applied ahead of the tool\u0027s shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config)."
+      "description": "Test-specific response mocks, keyed by tool ID. Applied ahead of the tool\u0027s shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config). For the escalate tool (\u0027__system_escalate\u0027), a mock\u0027s is_error picks the outcome (false: the conversation is handed over and ends, true: the escalation fails and the rule\u0027s on_failure applies), its mock_result is ignored, and an escalation no mock matches fails. Mocking escalate requires conversation_initiation_source."
     },
     "UpdateStateToolSuccessModelInputUpdates": {
       "title": "Updates",
@@ -249263,6 +249633,7 @@
     "DeleteWhatsappAccount200Response": {},
     "MergeBranchIntoTarget200Response": {},
     "RebaseBranchRoute200Response": {},
+    "RevertBranchRoute200Response": {},
     "CreateAgentDraftRoute200Response": {},
     "DeleteAgentDraftRoute200Response": {},
     "ExportCampaign200CsvResponse": {

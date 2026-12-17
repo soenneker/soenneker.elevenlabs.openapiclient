@@ -9,6 +9,7 @@ using Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.Branches.Item.Mer
 using Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.Branches.Item.Procedures;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.Branches.Item.Rebase;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.Branches.Item.RebasePreview;
+using Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.Branches.Item.Revert;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -46,6 +47,11 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.Branches.Item
         public global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.Branches.Item.RebasePreview.RebasePreviewRequestBuilder RebasePreview
         {
             get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.Branches.Item.RebasePreview.RebasePreviewRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The revert property</summary>
+        public global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.Branches.Item.Revert.RevertRequestBuilder Revert
+        {
+            get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.Branches.Item.Revert.RevertRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.V1.Convai.Agents.Item.Branches.Item.WithBranchItemRequestBuilder"/> and sets the default values.
