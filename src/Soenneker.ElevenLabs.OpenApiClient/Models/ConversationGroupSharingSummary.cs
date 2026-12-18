@@ -11,7 +11,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
     /// How widely a group is shared, besides its owner and workspace admins (who always have access).
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class RealtimeConversationGroupSharingSummary : IAdditionalDataHolder, IParsable
+    public partial class ConversationGroupSharingSummary : IAdditionalDataHolder, IParsable
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
@@ -31,12 +31,12 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>The preset role every workspace member has, when shared with everyone. None for a workspace custom role.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupSharingSummaryEveryoneRole? EveryoneRole { get => _explicitNullValueEveryoneRole; set { _explicitNullValueEveryoneRole = value; AdditionalData?.Remove("everyone_role"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("everyone_role"); else _explicitNullProperties?.Remove("everyone_role"); } }
-        private global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupSharingSummaryEveryoneRole? _explicitNullValueEveryoneRole = default!;
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupSharingSummaryEveryoneRole? EveryoneRole { get => _explicitNullValueEveryoneRole; set { _explicitNullValueEveryoneRole = value; AdditionalData?.Remove("everyone_role"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("everyone_role"); else _explicitNullProperties?.Remove("everyone_role"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupSharingSummaryEveryoneRole? _explicitNullValueEveryoneRole = default!;
 #nullable restore
 #else
-        public global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupSharingSummaryEveryoneRole EveryoneRole { get => _explicitNullValueEveryoneRole; set { _explicitNullValueEveryoneRole = value; AdditionalData?.Remove("everyone_role"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("everyone_role"); else _explicitNullProperties?.Remove("everyone_role"); } }
-        private global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupSharingSummaryEveryoneRole _explicitNullValueEveryoneRole = default!;
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupSharingSummaryEveryoneRole EveryoneRole { get => _explicitNullValueEveryoneRole; set { _explicitNullValueEveryoneRole = value; AdditionalData?.Remove("everyone_role"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("everyone_role"); else _explicitNullProperties?.Remove("everyone_role"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupSharingSummaryEveryoneRole _explicitNullValueEveryoneRole = default!;
 #endif
         /// <summary>Distinct people besides the owner with access, whether shared directly or through a workspace group they belong to.</summary>
         public int? PeopleCount { get => _explicitNullValuePeopleCount; set { _explicitNullValuePeopleCount = value; AdditionalData?.Remove("people_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("people_count"); else _explicitNullProperties?.Remove("people_count"); } }
@@ -45,9 +45,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public bool? SharedWithEveryone { get => _explicitNullValueSharedWithEveryone; set { _explicitNullValueSharedWithEveryone = value; AdditionalData?.Remove("shared_with_everyone"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("shared_with_everyone"); else _explicitNullProperties?.Remove("shared_with_everyone"); } }
         private bool? _explicitNullValueSharedWithEveryone = default!;
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupSharingSummary"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupSharingSummary"/> and sets the default values.
         /// </summary>
-        public RealtimeConversationGroupSharingSummary()
+        public ConversationGroupSharingSummary()
         {
             AdditionalData = new Dictionary<string, object>();
             SharedWithEveryone = false;
@@ -55,12 +55,12 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupSharingSummary"/></returns>
+        /// <returns>A <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupSharingSummary"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupSharingSummary CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupSharingSummary CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupSharingSummary(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupSharingSummary(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -70,7 +70,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "everyone_role", n => { EveryoneRole = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupSharingSummaryEveryoneRole>(global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupSharingSummaryEveryoneRole.CreateFromDiscriminatorValue); } },
+                { "everyone_role", n => { EveryoneRole = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupSharingSummaryEveryoneRole>(global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupSharingSummaryEveryoneRole.CreateFromDiscriminatorValue); } },
                 { "people_count", n => { PeopleCount = n.GetIntValue(); } },
                 { "shared_with_everyone", n => { SharedWithEveryone = n.GetBoolValue(); } },
             };
@@ -82,7 +82,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupSharingSummaryEveryoneRole>("everyone_role", EveryoneRole);
+            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupSharingSummaryEveryoneRole>("everyone_role", EveryoneRole);
             writer.WriteIntValue("people_count", PeopleCount);
             writer.WriteBoolValue("shared_with_everyone", SharedWithEveryone);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

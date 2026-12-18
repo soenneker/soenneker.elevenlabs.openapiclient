@@ -18,6 +18,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("environment_variables") is null) { _explicitNullValueEnvironmentVariables = default!; _explicitNullProperties?.Remove("environment_variables"); }
+            else if (parseNode.GetChildNode("environment_variables") is { } nullNodeEnvironmentVariables && nullNodeEnvironmentVariables.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnvironmentVariables = null;
             if (parseNode.GetChildNode("integration_connections") is null) { _explicitNullValueIntegrationConnections = default!; _explicitNullProperties?.Remove("integration_connections"); }
             else if (parseNode.GetChildNode("integration_connections") is { } nullNodeIntegrationConnections && nullNodeIntegrationConnections.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IntegrationConnections = null;
             if (parseNode.GetChildNode("mcp_servers") is null) { _explicitNullValueMcpServers = default!; _explicitNullProperties?.Remove("mcp_servers"); }
@@ -28,6 +30,16 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The environment_variables property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.DependentEnvironmentVariableIdentifier>? EnvironmentVariables { get => _explicitNullValueEnvironmentVariables; set { _explicitNullValueEnvironmentVariables = value; AdditionalData?.Remove("environment_variables"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("environment_variables"); else _explicitNullProperties?.Remove("environment_variables"); } }
+        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.DependentEnvironmentVariableIdentifier>? _explicitNullValueEnvironmentVariables = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.DependentEnvironmentVariableIdentifier> EnvironmentVariables { get => _explicitNullValueEnvironmentVariables; set { _explicitNullValueEnvironmentVariables = value; AdditionalData?.Remove("environment_variables"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("environment_variables"); else _explicitNullProperties?.Remove("environment_variables"); } }
+        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.DependentEnvironmentVariableIdentifier> _explicitNullValueEnvironmentVariables = default!;
+#endif
         /// <summary>The integration_connections property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -83,8 +95,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
+                { "environment_variables", n => { EnvironmentVariables = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.DependentEnvironmentVariableIdentifier>(global::Soenneker.ElevenLabs.OpenApiClient.Models.DependentEnvironmentVariableIdentifier.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "integration_connections", n => { IntegrationConnections = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.DependentIntegrationConnectionIdentifier>(global::Soenneker.ElevenLabs.OpenApiClient.Models.DependentIntegrationConnectionIdentifier.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "mcp_servers", n => { McpServers = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.AuthConnectionDependenciesMcpServersItem>(global::Soenneker.ElevenLabs.OpenApiClient.Models.AuthConnectionDependenciesMcpServersItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "tools", n => { Tools = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.AuthConnectionDependenciesToolsItem>(global::Soenneker.ElevenLabs.OpenApiClient.Models.AuthConnectionDependenciesToolsItem.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -97,6 +110,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.DependentEnvironmentVariableIdentifier>("environment_variables", EnvironmentVariables);
             writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.DependentIntegrationConnectionIdentifier>("integration_connections", IntegrationConnections);
             writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.AuthConnectionDependenciesMcpServersItem>("mcp_servers", McpServers);
             writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.AuthConnectionDependenciesToolsItem>("tools", Tools);

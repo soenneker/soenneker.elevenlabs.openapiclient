@@ -16,5 +16,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         #pragma warning disable CS1591
         InvalidId,
         #pragma warning restore CS1591
+        [EnumMember(Value = "not_active")]
+        #pragma warning disable CS1591
+        NotActive,
+        #pragma warning restore CS1591
     }
 }

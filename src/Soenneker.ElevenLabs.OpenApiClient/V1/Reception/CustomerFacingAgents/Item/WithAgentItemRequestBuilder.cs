@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.ElevenLabs.OpenApiClient.Models;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.CustomerFacingAgents.Item.Activate;
+using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.CustomerFacingAgents.Item.Conversations;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.CustomerFacingAgents.Item.Procedures;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.CustomerFacingAgents.Item.Rules;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.CustomerFacingAgents.Item.TransferRules;
@@ -25,6 +26,11 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Reception.CustomerFacingAgents.I
         public global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.CustomerFacingAgents.Item.Activate.ActivateRequestBuilder Activate
         {
             get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.CustomerFacingAgents.Item.Activate.ActivateRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The conversations property</summary>
+        public global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.CustomerFacingAgents.Item.Conversations.ConversationsRequestBuilder Conversations
+        {
+            get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.CustomerFacingAgents.Item.Conversations.ConversationsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The procedures property</summary>
         public global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.CustomerFacingAgents.Item.Procedures.ProceduresRequestBuilder Procedures

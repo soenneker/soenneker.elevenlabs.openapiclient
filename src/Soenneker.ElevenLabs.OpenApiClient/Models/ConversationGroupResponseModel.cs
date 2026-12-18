@@ -9,7 +9,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class RealtimeConversationGroupResponseModel : IAdditionalDataHolder, IParsable
+    public partial class ConversationGroupResponseModel : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
@@ -69,12 +69,12 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>How widely a group is shared, besides its owner and workspace admins (who always have access).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupSharingSummary? Sharing { get => _explicitNullValueSharing; set { _explicitNullValueSharing = value; AdditionalData?.Remove("sharing"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sharing"); else _explicitNullProperties?.Remove("sharing"); } }
-        private global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupSharingSummary? _explicitNullValueSharing = default!;
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupSharingSummary? Sharing { get => _explicitNullValueSharing; set { _explicitNullValueSharing = value; AdditionalData?.Remove("sharing"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sharing"); else _explicitNullProperties?.Remove("sharing"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupSharingSummary? _explicitNullValueSharing = default!;
 #nullable restore
 #else
-        public global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupSharingSummary Sharing { get => _explicitNullValueSharing; set { _explicitNullValueSharing = value; AdditionalData?.Remove("sharing"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sharing"); else _explicitNullProperties?.Remove("sharing"); } }
-        private global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupSharingSummary _explicitNullValueSharing = default!;
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupSharingSummary Sharing { get => _explicitNullValueSharing; set { _explicitNullValueSharing = value; AdditionalData?.Remove("sharing"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sharing"); else _explicitNullProperties?.Remove("sharing"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupSharingSummary _explicitNullValueSharing = default!;
 #endif
         /// <summary>The title property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -87,21 +87,21 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         private string _explicitNullValueTitle = default!;
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupResponseModel"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupResponseModel"/> and sets the default values.
         /// </summary>
-        public RealtimeConversationGroupResponseModel()
+        public ConversationGroupResponseModel()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupResponseModel"/></returns>
+        /// <returns>A <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupResponseModel"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupResponseModel CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupResponseModel CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupResponseModel(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupResponseModel(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -115,7 +115,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
                 { "created_at_unix_secs", n => { CreatedAtUnixSecs = n.GetIntValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "sharing", n => { Sharing = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupSharingSummary>(global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupSharingSummary.CreateFromDiscriminatorValue); } },
+                { "sharing", n => { Sharing = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupSharingSummary>(global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupSharingSummary.CreateFromDiscriminatorValue); } },
                 { "title", n => { Title = n.GetStringValue(); } },
             };
         }
@@ -130,7 +130,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             writer.WriteIntValue("created_at_unix_secs", CreatedAtUnixSecs);
             writer.WriteStringValue("description", Description);
             writer.WriteStringValue("id", Id);
-            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupSharingSummary>("sharing", Sharing);
+            writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupSharingSummary>("sharing", Sharing);
             writer.WriteStringValue("title", Title);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

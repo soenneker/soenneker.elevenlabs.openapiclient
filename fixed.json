@@ -5156,6 +5156,18 @@
             }
           },
           {
+            "name": "regenerate_outdated",
+            "in": "query",
+            "description": "Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.",
+            "schema": {
+              "title": "Regenerate Outdated",
+              "type": "boolean",
+              "description": "Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.",
+              "default": false,
+              "x-feature-flagged": true
+            }
+          },
+          {
             "name": "xi-api-key",
             "in": "header",
             "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
@@ -5233,6 +5245,18 @@
               "title": "Chapter Id",
               "type": "string",
               "description": "The ID of the chapter."
+            }
+          },
+          {
+            "name": "regenerate_outdated",
+            "in": "query",
+            "description": "Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.",
+            "schema": {
+              "title": "Regenerate Outdated",
+              "type": "boolean",
+              "description": "Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.",
+              "default": false,
+              "x-feature-flagged": true
             }
           },
           {
@@ -8372,7 +8396,7 @@
           "lipsync"
         ],
         "summary": "Create Lipsync Job",
-        "description": "Create a lipsync job, which re-renders the speakers\u0027 lip movements in a video to match an audio track: the video\u0027s own audio, or separately supplied audio (\u0060audio_file\u0060 or \u0060audio_url\u0060) that replaces it.\n\nReturns as soon as the job exists, before the media has been fetched. The job starts \u0060processing\u0060; fetch it until it is \u0060completed\u0060, when \u0060outputs.synced_video\u0060 holds the lipsynced video, \u0060rejected\u0060 if the source can\u0027t be lipsynced, or \u0060failed\u0060.\n\nThe video can be at most 60 minutes long. The lipsynced video keeps the source\u0027s resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.",
+        "description": "Create a lipsync job, which re-renders the speakers\u0027 lip movements in a video to match an audio track: the video\u0027s own audio, or separately supplied audio (\u0060audio_file\u0060 or \u0060audio_url\u0060) that replaces it.\n\nReturns as soon as the job exists, before the media has been fetched. The job starts \u0060preparing\u0060, is \u0060queued\u0060 until a lipsync worker picks it up, then \u0060processing\u0060; fetch it until it is \u0060completed\u0060, when \u0060outputs.synced_video\u0060 holds the lipsynced video, \u0060rejected\u0060 if the source can\u0027t be lipsynced, or \u0060failed\u0060.\n\nThe video can be at most 60 minutes long. The lipsynced video keeps the source\u0027s resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs in progress at once, or 5 on an enterprise plan.",
         "operationId": "DubbingLipsyncCreate",
         "parameters": [
           {
@@ -38109,7 +38133,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/RealtimeConversationGroupsResponseModel"
+                  "$ref": "#/components/schemas/ConversationGroupsResponseModel"
                 }
               }
             }
@@ -38157,7 +38181,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateRealtimeConversationGroupRequestModel"
+                "$ref": "#/components/schemas/CreateConversationGroupRequestModel"
               }
             }
           },
@@ -38169,7 +38193,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/RealtimeConversationGroupResponseModel"
+                  "$ref": "#/components/schemas/ConversationGroupResponseModel"
                 }
               }
             }
@@ -38232,7 +38256,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/RealtimeConversationGroupResponseModel"
+                  "$ref": "#/components/schemas/ConversationGroupResponseModel"
                 }
               }
             }
@@ -38291,7 +38315,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UpdateRealtimeConversationGroupRequestModel"
+                "$ref": "#/components/schemas/UpdateConversationGroupRequestModel"
               }
             }
           },
@@ -38303,7 +38327,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/RealtimeConversationGroupResponseModel"
+                  "$ref": "#/components/schemas/ConversationGroupResponseModel"
                 }
               }
             }
@@ -51063,6 +51087,416 @@
           "members"
         ],
         "x-fern-sdk-method-name": "remove"
+      }
+    },
+    "/v1/reception/conversations": {
+      "get": {
+        "tags": [
+          "smb",
+          "reception"
+        ],
+        "summary": "List Conversations",
+        "description": "Page through the workspace\u0027s receptionist conversations, newest first.",
+        "operationId": "ReceptionListConversations",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "query",
+            "description": "Only this receptionist\u0027s conversations",
+            "schema": {
+              "title": "Agent Id",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Only this receptionist\u0027s conversations"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Pagination cursor from previous response",
+            "schema": {
+              "title": "Cursor",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Pagination cursor from previous response"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Number of conversations per page",
+            "schema": {
+              "title": "Page Size",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "description": "Number of conversations per page",
+              "default": 30
+            }
+          },
+          {
+            "name": "call_start_after_unix",
+            "in": "query",
+            "description": "Only conversations that started after this Unix time",
+            "schema": {
+              "title": "Call Start After Unix",
+              "type": [
+                "null",
+                "integer"
+              ],
+              "description": "Only conversations that started after this Unix time"
+            }
+          },
+          {
+            "name": "call_start_before_unix",
+            "in": "query",
+            "description": "Only conversations that started before this Unix time",
+            "schema": {
+              "title": "Call Start Before Unix",
+              "type": [
+                "null",
+                "integer"
+              ],
+              "description": "Only conversations that started before this Unix time"
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
+            "schema": {
+              "title": "Xi-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
+            }
+          },
+          {
+            "name": "xi-workspace-id",
+            "in": "header",
+            "description": "The customer workspace a reseller\u0027s API key acts on.",
+            "required": true,
+            "schema": {
+              "title": "Xi-Workspace-Id",
+              "type": "string",
+              "description": "The customer workspace a reseller\u0027s API key acts on."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReceptionConversationsPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "reception",
+          "conversations"
+        ],
+        "x-fern-sdk-method-name": "list"
+      }
+    },
+    "/v1/reception/customer-facing-agents/{agentId}/conversations": {
+      "get": {
+        "tags": [
+          "smb",
+          "reception"
+        ],
+        "summary": "List Receptionist Conversations",
+        "description": "Page through one receptionist\u0027s conversations, newest first.",
+        "operationId": "ReceptionListReceptionistConversations",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "description": "ID of the receptionist. List them with \u0060GET /v1/reception/customer-facing-agents\u0060.",
+            "required": true,
+            "schema": {
+              "examples": [
+                "agent_4801jx8k3m5n7p9q2r4s6t8v0w2y"
+              ],
+              "title": "Agent Id",
+              "type": "string",
+              "description": "ID of the receptionist. List them with \u0060GET /v1/reception/customer-facing-agents\u0060."
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Pagination cursor from previous response",
+            "schema": {
+              "title": "Cursor",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Pagination cursor from previous response"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Number of conversations per page",
+            "schema": {
+              "title": "Page Size",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "description": "Number of conversations per page",
+              "default": 30
+            }
+          },
+          {
+            "name": "call_start_after_unix",
+            "in": "query",
+            "description": "Only conversations that started after this Unix time",
+            "schema": {
+              "title": "Call Start After Unix",
+              "type": [
+                "null",
+                "integer"
+              ],
+              "description": "Only conversations that started after this Unix time"
+            }
+          },
+          {
+            "name": "call_start_before_unix",
+            "in": "query",
+            "description": "Only conversations that started before this Unix time",
+            "schema": {
+              "title": "Call Start Before Unix",
+              "type": [
+                "null",
+                "integer"
+              ],
+              "description": "Only conversations that started before this Unix time"
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
+            "schema": {
+              "title": "Xi-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
+            }
+          },
+          {
+            "name": "xi-workspace-id",
+            "in": "header",
+            "description": "The customer workspace a reseller\u0027s API key acts on.",
+            "required": true,
+            "schema": {
+              "title": "Xi-Workspace-Id",
+              "type": "string",
+              "description": "The customer workspace a reseller\u0027s API key acts on."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReceptionConversationsPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "reception",
+          "receptionists",
+          "conversations"
+        ],
+        "x-fern-sdk-method-name": "list"
+      }
+    },
+    "/v1/reception/conversations/{conversationId}": {
+      "get": {
+        "tags": [
+          "smb",
+          "reception"
+        ],
+        "summary": "Get Conversation",
+        "description": "Read one conversation with its transcript, and the messages and knowledge gaps it left.",
+        "operationId": "ReceptionGetConversation",
+        "parameters": [
+          {
+            "name": "conversationId",
+            "in": "path",
+            "description": "ID of the conversation.",
+            "required": true,
+            "schema": {
+              "title": "Conversation Id",
+              "type": "string",
+              "description": "ID of the conversation."
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
+            "schema": {
+              "title": "Xi-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
+            }
+          },
+          {
+            "name": "xi-workspace-id",
+            "in": "header",
+            "description": "The customer workspace a reseller\u0027s API key acts on.",
+            "required": true,
+            "schema": {
+              "title": "Xi-Workspace-Id",
+              "type": "string",
+              "description": "The customer workspace a reseller\u0027s API key acts on."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReceptionConversationDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "reception",
+          "conversations"
+        ],
+        "x-fern-sdk-method-name": "get"
+      }
+    },
+    "/v1/reception/conversations/{conversationId}/recording": {
+      "get": {
+        "tags": [
+          "smb",
+          "reception"
+        ],
+        "summary": "Get Conversation Recording",
+        "description": "Stream the conversation\u0027s recording.",
+        "operationId": "ReceptionGetConversationRecording",
+        "parameters": [
+          {
+            "name": "conversationId",
+            "in": "path",
+            "description": "ID of the conversation.",
+            "required": true,
+            "schema": {
+              "title": "Conversation Id",
+              "type": "string",
+              "description": "ID of the conversation."
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website.",
+            "schema": {
+              "title": "Xi-Api-Key",
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the \u0027Profile\u0027 tab on the website."
+            }
+          },
+          {
+            "name": "xi-workspace-id",
+            "in": "header",
+            "description": "The customer workspace a reseller\u0027s API key acts on.",
+            "required": true,
+            "schema": {
+              "title": "Xi-Workspace-Id",
+              "type": "string",
+              "description": "The customer workspace a reseller\u0027s API key acts on."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "audio/mpeg": {
+                "schema": {
+                  "description": "Fallback media schema"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "reception",
+          "conversations"
+        ],
+        "x-fern-sdk-method-name": "get_recording"
       }
     },
     "/docs": {
@@ -69304,6 +69738,100 @@
           ]
         }
       },
+      "ConversationGroupResponseModel": {
+        "title": "ConversationGroupResponseModel",
+        "required": [
+          "id",
+          "title",
+          "description",
+          "access_info",
+          "sharing",
+          "created_at_unix_secs"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "access_info": {
+            "$ref": "#/components/schemas/ResourceAccessInfo"
+          },
+          "sharing": {
+            "description": "How widely a group is shared, besides its owner and workspace admins (who always have access).",
+            "$ref": "#/components/schemas/ConversationGroupSharingSummary"
+          },
+          "created_at_unix_secs": {
+            "title": "Created At Unix Secs",
+            "type": "integer"
+          }
+        }
+      },
+      "ConversationGroupSharingSummary": {
+        "title": "ConversationGroupSharingSummary",
+        "required": [
+          "people_count"
+        ],
+        "type": "object",
+        "properties": {
+          "people_count": {
+            "title": "People Count",
+            "type": "integer",
+            "description": "Distinct people besides the owner with access, whether shared directly or through a workspace group they belong to."
+          },
+          "shared_with_everyone": {
+            "title": "Shared With Everyone",
+            "type": "boolean",
+            "description": "Whether every workspace member has access to the group.",
+            "default": false
+          },
+          "everyone_role": {
+            "$ref": "#/components/schemas/ConversationGroupSharingSummaryEveryoneRole"
+          }
+        },
+        "description": "How widely a group is shared, besides its owner and workspace admins (who always have access)."
+      },
+      "ConversationGroupsResponseModel": {
+        "title": "ConversationGroupsResponseModel",
+        "required": [
+          "conversation_groups"
+        ],
+        "type": "object",
+        "properties": {
+          "conversation_groups": {
+            "title": "Conversation Groups",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConversationGroupResponseModel"
+            }
+          },
+          "next_cursor": {
+            "title": "Next Cursor",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Cursor to pass to the next request to fetch the following page."
+          },
+          "has_more": {
+            "title": "Has More",
+            "type": "boolean",
+            "description": "Whether more conversation groups are available beyond this page.",
+            "default": false
+          }
+        }
+      },
       "ConversationHistoryAnalysisCommonModel": {
         "title": "ConversationHistoryAnalysisCommonModel",
         "required": [
@@ -69385,6 +69913,13 @@
           "criteria_id": {
             "title": "Criteria Id",
             "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "result": {
             "$ref": "#/components/schemas/EvaluationSuccessResult"
@@ -72354,6 +72889,29 @@
           }
         }
       },
+      "CreateConversationGroupRequestModel": {
+        "title": "CreateConversationGroupRequestModel",
+        "required": [
+          "title"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "title": "Title",
+            "type": "string",
+            "description": "Name of the conversation group. Names are unique per workspace, ignoring case and extra whitespace, and at most 64 characters."
+          },
+          "description": {
+            "title": "Description",
+            "maxLength": 500,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Optional description of the conversation group."
+          }
+        }
+      },
       "CreateConversationTagRequestModel": {
         "title": "CreateConversationTagRequestModel",
         "required": [
@@ -72968,29 +73526,6 @@
         },
         "example": {
           "status": "ok"
-        }
-      },
-      "CreateRealtimeConversationGroupRequestModel": {
-        "title": "CreateRealtimeConversationGroupRequestModel",
-        "required": [
-          "title"
-        ],
-        "type": "object",
-        "properties": {
-          "title": {
-            "title": "Title",
-            "type": "string",
-            "description": "Name of the conversation group. Names are unique per workspace, ignoring case and extra whitespace, and at most 64 characters."
-          },
-          "description": {
-            "title": "Description",
-            "maxLength": 500,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Optional description of the conversation group."
-          }
         }
       },
       "CreateResponseUnitTestRequest": {
@@ -74598,6 +75133,24 @@
           }
         }
       },
+      "DependentEnvironmentVariableIdentifier": {
+        "title": "DependentEnvironmentVariableIdentifier",
+        "required": [
+          "id",
+          "label"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        }
+      },
       "DependentIntegrationConnectionIdentifier": {
         "title": "DependentIntegrationConnectionIdentifier",
         "required": [
@@ -76112,7 +76665,8 @@
       "EndProcedureToolErrorStatus": {
         "enum": [
           "not_found",
-          "invalid_id"
+          "invalid_id",
+          "not_active"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -76126,6 +76680,10 @@
             {
               "value": "invalid_id",
               "name": "InvalidId"
+            },
+            {
+              "value": "not_active",
+              "name": "NotActive"
             }
           ]
         }
@@ -84271,6 +84829,9 @@
               "boolean"
             ],
             "description": "Whether the voice is bookmarked by the current user. Only relevant when is_added_by_user is True."
+          },
+          "add_blocked_reason": {
+            "$ref": "#/components/schemas/LibraryVoiceResponseModelAddBlockedReason"
           }
         },
         "example": {
@@ -89963,6 +90524,33 @@
           ]
         }
       },
+      "PriorityIntent": {
+        "title": "PriorityIntent",
+        "enum": [
+          "emergency",
+          "urgent",
+          "normal"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PriorityIntent",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "emergency",
+              "name": "Emergency"
+            },
+            {
+              "value": "urgent",
+              "name": "Urgent"
+            },
+            {
+              "value": "normal",
+              "name": "Normal"
+            }
+          ]
+        }
+      },
       "PrivacyConfigInput": {
         "title": "PrivacyConfig",
         "type": "object",
@@ -93363,100 +93951,6 @@
           "resource_type": "read"
         }
       },
-      "RealtimeConversationGroupResponseModel": {
-        "title": "RealtimeConversationGroupResponseModel",
-        "required": [
-          "id",
-          "title",
-          "description",
-          "access_info",
-          "sharing",
-          "created_at_unix_secs"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "title": "Id",
-            "type": "string"
-          },
-          "title": {
-            "title": "Title",
-            "type": "string"
-          },
-          "description": {
-            "title": "Description",
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "access_info": {
-            "$ref": "#/components/schemas/ResourceAccessInfo"
-          },
-          "sharing": {
-            "description": "How widely a group is shared, besides its owner and workspace admins (who always have access).",
-            "$ref": "#/components/schemas/RealtimeConversationGroupSharingSummary"
-          },
-          "created_at_unix_secs": {
-            "title": "Created At Unix Secs",
-            "type": "integer"
-          }
-        }
-      },
-      "RealtimeConversationGroupSharingSummary": {
-        "title": "RealtimeConversationGroupSharingSummary",
-        "required": [
-          "people_count"
-        ],
-        "type": "object",
-        "properties": {
-          "people_count": {
-            "title": "People Count",
-            "type": "integer",
-            "description": "Distinct people besides the owner with access, whether shared directly or through a workspace group they belong to."
-          },
-          "shared_with_everyone": {
-            "title": "Shared With Everyone",
-            "type": "boolean",
-            "description": "Whether every workspace member has access to the group.",
-            "default": false
-          },
-          "everyone_role": {
-            "$ref": "#/components/schemas/RealtimeConversationGroupSharingSummaryEveryoneRole"
-          }
-        },
-        "description": "How widely a group is shared, besides its owner and workspace admins (who always have access)."
-      },
-      "RealtimeConversationGroupsResponseModel": {
-        "title": "RealtimeConversationGroupsResponseModel",
-        "required": [
-          "conversation_groups"
-        ],
-        "type": "object",
-        "properties": {
-          "conversation_groups": {
-            "title": "Conversation Groups",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/RealtimeConversationGroupResponseModel"
-            }
-          },
-          "next_cursor": {
-            "title": "Next Cursor",
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Cursor to pass to the next request to fetch the following page."
-          },
-          "has_more": {
-            "title": "Has More",
-            "type": "boolean",
-            "description": "Whether more conversation groups are available beyond this page.",
-            "default": false
-          }
-        }
-      },
       "RealtimeModel": {
         "title": "RealtimeModel",
         "enum": [
@@ -93946,6 +94440,347 @@
               "number"
             ],
             "description": "Sets the first variant\u0027s price. Ignored when \u0060variants\u0060 is sent."
+          }
+        }
+      },
+      "ReceptionConversation": {
+        "title": "ReceptionConversation",
+        "required": [
+          "conversation_id",
+          "workspace_id",
+          "agent_id",
+          "channel",
+          "direction",
+          "call_sid",
+          "status",
+          "start_time_unix_secs",
+          "call_duration_secs",
+          "usage",
+          "analysis"
+        ],
+        "type": "object",
+        "properties": {
+          "conversation_id": {
+            "title": "Conversation Id",
+            "type": "string"
+          },
+          "workspace_id": {
+            "title": "Workspace Id",
+            "type": "string"
+          },
+          "agent_id": {
+            "title": "Agent Id",
+            "type": "string",
+            "description": "The receptionist that took the conversation."
+          },
+          "channel": {
+            "$ref": "#/components/schemas/UsageChannel"
+          },
+          "direction": {
+            "$ref": "#/components/schemas/ReceptionConversationDirection"
+          },
+          "call_sid": {
+            "title": "Call Sid",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The telephony provider\u0027s id for the inbound leg, e.g. the Twilio CallSid; null off the phone."
+          },
+          "status": {
+            "$ref": "#/components/schemas/ReceptionConversationStatus"
+          },
+          "start_time_unix_secs": {
+            "title": "Start Time Unix Secs",
+            "type": "integer"
+          },
+          "call_duration_secs": {
+            "title": "Call Duration Secs",
+            "type": "integer"
+          },
+          "usage": {
+            "description": "The conversation\u0027s usage, in the same shape as the usage API.",
+            "$ref": "#/components/schemas/ReceptionConversationUsage"
+          },
+          "analysis": {
+            "$ref": "#/components/schemas/ReceptionConversationAnalysis"
+          }
+        }
+      },
+      "ReceptionConversationAnalysis": {
+        "title": "ReceptionConversationAnalysis",
+        "required": [
+          "title",
+          "summary",
+          "intent",
+          "priority",
+          "is_spam"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "title": "Title",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "summary": {
+            "title": "Summary",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "intent": {
+            "title": "Intent",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "What the caller wanted, e.g. Book Appointment."
+          },
+          "priority": {
+            "$ref": "#/components/schemas/ReceptionConversationAnalysisPriority"
+          },
+          "is_spam": {
+            "title": "Is Spam",
+            "type": "boolean",
+            "description": "As the app\u0027s Spam view shows it: the owner\u0027s own decision when they made one, else the call analysis\u0027, which never counts an emergency or a call that produced a booking, order or quote."
+          }
+        }
+      },
+      "ReceptionConversationCallerMessage": {
+        "title": "ReceptionConversationCallerMessage",
+        "required": [
+          "message_id",
+          "body",
+          "from_name",
+          "from_phone",
+          "phone_verified",
+          "label",
+          "priority",
+          "created_at_unix"
+        ],
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "title": "Message Id",
+            "type": "string"
+          },
+          "body": {
+            "title": "Body",
+            "type": "string"
+          },
+          "from_name": {
+            "title": "From Name",
+            "type": "string"
+          },
+          "from_phone": {
+            "title": "From Phone",
+            "type": "string"
+          },
+          "phone_verified": {
+            "title": "Phone Verified",
+            "type": "boolean"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string",
+            "description": "What kind of message this is, e.g. Job request."
+          },
+          "priority": {
+            "$ref": "#/components/schemas/PriorityIntent"
+          },
+          "created_at_unix": {
+            "title": "Created At Unix",
+            "type": "integer"
+          }
+        }
+      },
+      "ReceptionConversationDetail": {
+        "title": "ReceptionConversationDetail",
+        "required": [
+          "conversation_id",
+          "workspace_id",
+          "agent_id",
+          "channel",
+          "direction",
+          "call_sid",
+          "status",
+          "start_time_unix_secs",
+          "call_duration_secs",
+          "usage",
+          "analysis",
+          "recording_available",
+          "transcript",
+          "messages",
+          "knowledge_gaps"
+        ],
+        "type": "object",
+        "properties": {
+          "conversation_id": {
+            "title": "Conversation Id",
+            "type": "string"
+          },
+          "workspace_id": {
+            "title": "Workspace Id",
+            "type": "string"
+          },
+          "agent_id": {
+            "title": "Agent Id",
+            "type": "string",
+            "description": "The receptionist that took the conversation."
+          },
+          "channel": {
+            "$ref": "#/components/schemas/UsageChannel"
+          },
+          "direction": {
+            "$ref": "#/components/schemas/ReceptionConversationDetailDirection"
+          },
+          "call_sid": {
+            "title": "Call Sid",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The telephony provider\u0027s id for the inbound leg, e.g. the Twilio CallSid; null off the phone."
+          },
+          "status": {
+            "$ref": "#/components/schemas/ReceptionConversationDetailStatus"
+          },
+          "start_time_unix_secs": {
+            "title": "Start Time Unix Secs",
+            "type": "integer"
+          },
+          "call_duration_secs": {
+            "title": "Call Duration Secs",
+            "type": "integer"
+          },
+          "usage": {
+            "description": "The conversation\u0027s usage, in the same shape as the usage API.",
+            "$ref": "#/components/schemas/ReceptionConversationUsage"
+          },
+          "analysis": {
+            "$ref": "#/components/schemas/ReceptionConversationAnalysis"
+          },
+          "recording_available": {
+            "title": "Recording Available",
+            "type": "boolean"
+          },
+          "transcript": {
+            "title": "Transcript",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReceptionTranscriptTurn"
+            }
+          },
+          "messages": {
+            "title": "Messages",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReceptionConversationCallerMessage"
+            },
+            "description": "Messages the caller left on the conversation."
+          },
+          "knowledge_gaps": {
+            "title": "Knowledge Gaps",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReceptionConversationKnowledgeGap"
+            },
+            "description": "Questions the receptionist could not answer on the conversation."
+          }
+        }
+      },
+      "ReceptionConversationKnowledgeGap": {
+        "title": "ReceptionConversationKnowledgeGap",
+        "required": [
+          "knowledge_gap_id",
+          "question",
+          "answer",
+          "status",
+          "created_at_unix"
+        ],
+        "type": "object",
+        "properties": {
+          "knowledge_gap_id": {
+            "title": "Knowledge Gap Id",
+            "type": "string"
+          },
+          "question": {
+            "title": "Question",
+            "type": "string",
+            "description": "What the caller asked that the receptionist could not answer."
+          },
+          "answer": {
+            "title": "Answer",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ReceptionKnowledgeGapStatus"
+          },
+          "created_at_unix": {
+            "title": "Created At Unix",
+            "type": "integer"
+          }
+        }
+      },
+      "ReceptionConversationUsage": {
+        "title": "ReceptionConversationUsage",
+        "required": [
+          "channels",
+          "llm_tokens",
+          "state"
+        ],
+        "type": "object",
+        "properties": {
+          "channels": {
+            "title": "Channels",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResellerChannelUsage"
+            }
+          },
+          "llm_tokens": {
+            "title": "Llm Tokens",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResellerLlmTokenUsage"
+            }
+          },
+          "state": {
+            "$ref": "#/components/schemas/ReceptionConversationUsageState"
+          }
+        },
+        "description": "The conversation\u0027s usage, in the same shape as the usage API."
+      },
+      "ReceptionConversationsPage": {
+        "title": "ReceptionConversationsPage",
+        "required": [
+          "conversations",
+          "next_cursor",
+          "has_more"
+        ],
+        "type": "object",
+        "properties": {
+          "conversations": {
+            "title": "Conversations",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReceptionConversation"
+            }
+          },
+          "next_cursor": {
+            "title": "Next Cursor",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "has_more": {
+            "title": "Has More",
+            "type": "boolean"
           }
         }
       },
@@ -94955,6 +95790,33 @@
           }
         },
         "description": "A question the receptionist asks before booking or ordering this item."
+      },
+      "ReceptionKnowledgeGapStatus": {
+        "title": "ReceptionKnowledgeGapStatus",
+        "enum": [
+          "open",
+          "answered",
+          "dismissed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ReceptionKnowledgeGapStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "open",
+              "name": "Open"
+            },
+            {
+              "value": "answered",
+              "name": "Answered"
+            },
+            {
+              "value": "dismissed",
+              "name": "Dismissed"
+            }
+          ]
+        }
       },
       "ReceptionKnowledgeSource": {
         "title": "ReceptionKnowledgeSource",
@@ -96612,6 +97474,50 @@
           }
         }
       },
+      "ReceptionTranscriptRole": {
+        "title": "ReceptionTranscriptRole",
+        "enum": [
+          "receptionist",
+          "caller"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ReceptionTranscriptRole",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "receptionist",
+              "name": "Receptionist"
+            },
+            {
+              "value": "caller",
+              "name": "Caller"
+            }
+          ]
+        }
+      },
+      "ReceptionTranscriptTurn": {
+        "title": "ReceptionTranscriptTurn",
+        "required": [
+          "role",
+          "message",
+          "time_in_call_secs"
+        ],
+        "type": "object",
+        "properties": {
+          "role": {
+            "$ref": "#/components/schemas/ReceptionTranscriptRole"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "time_in_call_secs": {
+            "title": "Time In Call Secs",
+            "type": "integer"
+          }
+        }
+      },
       "ReceptionTransferRule": {
         "title": "ReceptionTransferRule",
         "required": [
@@ -97423,6 +98329,34 @@
           }
         },
         "description": "Request model for updating an existing transfer rule."
+      },
+      "ReceptionUsageState": {
+        "title": "ReceptionUsageState",
+        "enum": [
+          "within_allowance",
+          "overage",
+          "stopped"
+        ],
+        "type": "string",
+        "description": "Where a conversation\u0027s usage last stood against its allowance.",
+        "x-ms-enum": {
+          "name": "ReceptionUsageState",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "within_allowance",
+              "name": "WithinAllowance"
+            },
+            {
+              "value": "overage",
+              "name": "Overage"
+            },
+            {
+              "value": "stopped",
+              "name": "Stopped"
+            }
+          ]
+        }
       },
       "ReceptionVertical": {
         "title": "ReceptionVertical",
@@ -106801,6 +107735,30 @@
           }
         }
       },
+      "UpdateConversationGroupRequestModel": {
+        "title": "UpdateConversationGroupRequestModel",
+        "type": "object",
+        "properties": {
+          "title": {
+            "title": "Title",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name of the conversation group. Names are unique per workspace, ignoring case and extra whitespace, and at most 64 characters."
+          },
+          "description": {
+            "title": "Description",
+            "maxLength": 500,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "New description of the conversation group."
+          }
+        },
+        "description": "Only fields present in the request are applied; \u0060description=None\u0060 clears it."
+      },
       "UpdateDocumentChunkingOverrideRequestModel": {
         "title": "UpdateDocumentChunkingOverrideRequestModel",
         "required": [
@@ -107246,30 +108204,6 @@
             "$ref": "#/components/schemas/UpdateProcedureVisibilityRequestModelVisibility"
           }
         }
-      },
-      "UpdateRealtimeConversationGroupRequestModel": {
-        "title": "UpdateRealtimeConversationGroupRequestModel",
-        "type": "object",
-        "properties": {
-          "title": {
-            "title": "Title",
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Name of the conversation group. Names are unique per workspace, ignoring case and extra whitespace, and at most 64 characters."
-          },
-          "description": {
-            "title": "Description",
-            "maxLength": 500,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "New description of the conversation group."
-          }
-        },
-        "description": "Only fields present in the request are applied; \u0060description=None\u0060 clears it."
       },
       "UpdateResellerWorkspaceRequest": {
         "title": "UpdateResellerWorkspaceRequest",
@@ -117283,6 +118217,14 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/DependentIntegrationConnectionIdentifier"
+            },
+            "default": []
+          },
+          "environment_variables": {
+            "title": "Environment Variables",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DependentEnvironmentVariableIdentifier"
             },
             "default": []
           }
@@ -130982,6 +131924,18 @@
           "description": "The lead\u0027s latest message delivery; set on message campaigns."
         }
       },
+      "LibraryVoiceResponseModelAddBlockedReason": {
+        "title": "Add Blocked Reason",
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/LibraryVoiceResponseModelAddBlockedReasonAnyOf1"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Set when a workspace setting stops the requesting workspace from adding this voice. Null does not guarantee that adding it succeeds. custom_rates_disabled_by_workspace: the voice has a custom rate and the workspace has turned off voices with custom rates."
+      },
       "LipsyncResponseOutputs": {
         "title": "LipsyncOutputs",
         "type": [
@@ -135170,6 +136124,27 @@
           ],
           "description": "Custom availability hours for this asset. Null means follow the assigned location\u0027s operating_hours (requires location_id)."
         }
+      },
+      "ReceptionConversationAnalysisPriority": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/PriorityIntent"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "ReceptionConversationUsageState": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/ReceptionUsageState"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Where the usage stood against the plan\u0027s allowance; null when the conversation drew nothing or ended before this was recorded."
       },
       "ReceptionCreateStaffRequestWorkingHours": {
         "title": "WorkingHours",
@@ -152820,6 +153795,48 @@
           ]
         }
       },
+      "ConversationGroupSharingSummaryEveryoneRole": {
+        "title": "Everyone Role",
+        "description": "The preset role every workspace member has, when shared with everyone. None for a workspace custom role.",
+        "anyOf": [
+          {
+            "title": "Everyone Role",
+            "enum": [
+              "admin",
+              "editor",
+              "commenter",
+              "viewer"
+            ],
+            "type": "string",
+            "description": "The preset role every workspace member has, when shared with everyone. None for a workspace custom role.",
+            "x-ms-enum": {
+              "name": "ConversationGroupSharingSummaryEveryoneRole",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "admin",
+                  "name": "Admin"
+                },
+                {
+                  "value": "editor",
+                  "name": "Editor"
+                },
+                {
+                  "value": "commenter",
+                  "name": "Commenter"
+                },
+                {
+                  "value": "viewer",
+                  "name": "Viewer"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "SipTrunkingType": {
         "title": "Type",
         "enum": [
@@ -157493,7 +158510,7 @@
           "rejected"
         ],
         "type": "string",
-        "description": "\u0060processing\u0060 while the media is being prepared and lipsynced, \u0060completed\u0060 once the lipsynced video is ready, \u0060rejected\u0060 when the source can\u0027t be lipsynced (too long, no audio, unreadable), or \u0060failed\u0060.",
+        "description": "\u0060preparing\u0060 while the media is fetched and prepared, \u0060queued\u0060 while it waits for a lipsync worker, \u0060processing\u0060 while it is lipsynced, \u0060completed\u0060 once the lipsynced video is ready, \u0060rejected\u0060 when the source can\u0027t be lipsynced (too long, no audio, unreadable), or \u0060failed\u0060.",
         "x-ms-enum": {
           "name": "LipsyncResponseStatus",
           "modelAsString": false,
@@ -159484,48 +160501,6 @@
           ]
         }
       },
-      "RealtimeConversationGroupSharingSummaryEveryoneRole": {
-        "title": "Everyone Role",
-        "description": "The preset role every workspace member has, when shared with everyone. None for a workspace custom role.",
-        "anyOf": [
-          {
-            "title": "Everyone Role",
-            "enum": [
-              "admin",
-              "editor",
-              "commenter",
-              "viewer"
-            ],
-            "type": "string",
-            "description": "The preset role every workspace member has, when shared with everyone. None for a workspace custom role.",
-            "x-ms-enum": {
-              "name": "RealtimeConversationGroupSharingSummaryEveryoneRole",
-              "modelAsString": false,
-              "values": [
-                {
-                  "value": "admin",
-                  "name": "Admin"
-                },
-                {
-                  "value": "editor",
-                  "name": "Editor"
-                },
-                {
-                  "value": "commenter",
-                  "name": "Commenter"
-                },
-                {
-                  "value": "viewer",
-                  "name": "Viewer"
-                }
-              ]
-            }
-          },
-          {
-            "type": "null"
-          }
-        ]
-      },
       "ReceptionAgentInfoResponseCurrency": {
         "title": "Currency",
         "enum": [
@@ -159840,6 +160815,144 @@
             {
               "value": "NPR",
               "name": "Npr"
+            }
+          ]
+        }
+      },
+      "ReceptionConversationDirection": {
+        "title": "Direction",
+        "description": "Null off the phone.",
+        "anyOf": [
+          {
+            "title": "Direction",
+            "enum": [
+              "inbound",
+              "outbound"
+            ],
+            "type": "string",
+            "description": "Null off the phone.",
+            "x-ms-enum": {
+              "name": "ReceptionConversationDirection",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "inbound",
+                  "name": "Inbound"
+                },
+                {
+                  "value": "outbound",
+                  "name": "Outbound"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "ReceptionConversationStatus": {
+        "title": "Status",
+        "enum": [
+          "initiated",
+          "in-progress",
+          "processing",
+          "done",
+          "failed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ReceptionConversationStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "initiated",
+              "name": "Initiated"
+            },
+            {
+              "value": "in-progress",
+              "name": "InProgress"
+            },
+            {
+              "value": "processing",
+              "name": "Processing"
+            },
+            {
+              "value": "done",
+              "name": "Done"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            }
+          ]
+        }
+      },
+      "ReceptionConversationDetailDirection": {
+        "title": "Direction",
+        "description": "Null off the phone.",
+        "anyOf": [
+          {
+            "title": "Direction",
+            "enum": [
+              "inbound",
+              "outbound"
+            ],
+            "type": "string",
+            "description": "Null off the phone.",
+            "x-ms-enum": {
+              "name": "ReceptionConversationDetailDirection",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "inbound",
+                  "name": "Inbound"
+                },
+                {
+                  "value": "outbound",
+                  "name": "Outbound"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "ReceptionConversationDetailStatus": {
+        "title": "Status",
+        "enum": [
+          "initiated",
+          "in-progress",
+          "processing",
+          "done",
+          "failed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ReceptionConversationDetailStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "initiated",
+              "name": "Initiated"
+            },
+            {
+              "value": "in-progress",
+              "name": "InProgress"
+            },
+            {
+              "value": "processing",
+              "name": "Processing"
+            },
+            {
+              "value": "done",
+              "name": "Done"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
             }
           ]
         }
@@ -165638,6 +166751,23 @@
             {
               "value": "number",
               "name": "Number"
+            }
+          ]
+        }
+      },
+      "LibraryVoiceResponseModelAddBlockedReasonAnyOf1": {
+        "enum": [
+          "custom_rates_disabled_by_workspace"
+        ],
+        "type": "string",
+        "x-client-original-const": "custom_rates_disabled_by_workspace",
+        "x-ms-enum": {
+          "name": "LibraryVoiceResponseModelAddBlockedReasonAnyOf1",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "custom_rates_disabled_by_workspace",
+              "name": "CustomRatesDisabledByWorkspace"
             }
           ]
         }
@@ -211477,6 +212607,14 @@
             "$ref": "#/components/schemas/DependentIntegrationConnectionIdentifier"
           },
           "default": []
+        },
+        "environment_variables": {
+          "title": "Environment Variables",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/DependentEnvironmentVariableIdentifier"
+          },
+          "default": []
         }
       },
       "description": "Dependencies that use an auth connection"
@@ -233219,6 +234357,14 @@
             "$ref": "#/components/schemas/DependentIntegrationConnectionIdentifier"
           },
           "default": []
+        },
+        "environment_variables": {
+          "title": "Environment Variables",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/DependentEnvironmentVariableIdentifier"
+          },
+          "default": []
         }
       },
       "description": "Dependencies that use an auth connection",
@@ -233482,6 +234628,14 @@
             "$ref": "#/components/schemas/DependentIntegrationConnectionIdentifier"
           },
           "default": []
+        },
+        "environment_variables": {
+          "title": "Environment Variables",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/DependentEnvironmentVariableIdentifier"
+          },
+          "default": []
         }
       },
       "description": "Dependencies that use an auth connection",
@@ -233572,6 +234726,14 @@
           "type": "array",
           "items": {
             "$ref": "#/components/schemas/DependentIntegrationConnectionIdentifier"
+          },
+          "default": []
+        },
+        "environment_variables": {
+          "title": "Environment Variables",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/DependentEnvironmentVariableIdentifier"
           },
           "default": []
         }
@@ -239216,6 +240378,14 @@
             "$ref": "#/components/schemas/DependentIntegrationConnectionIdentifier"
           },
           "default": []
+        },
+        "environment_variables": {
+          "title": "Environment Variables",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/DependentEnvironmentVariableIdentifier"
+          },
+          "default": []
         }
       },
       "description": "Dependencies that use an auth connection",
@@ -242038,6 +243208,14 @@
             "$ref": "#/components/schemas/DependentIntegrationConnectionIdentifier"
           },
           "default": []
+        },
+        "environment_variables": {
+          "title": "Environment Variables",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/DependentEnvironmentVariableIdentifier"
+          },
+          "default": []
         }
       },
       "description": "Dependencies that use an auth connection",
@@ -242156,6 +243334,14 @@
             "$ref": "#/components/schemas/DependentIntegrationConnectionIdentifier"
           },
           "default": []
+        },
+        "environment_variables": {
+          "title": "Environment Variables",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/DependentEnvironmentVariableIdentifier"
+          },
+          "default": []
         }
       },
       "description": "Dependencies that use an auth connection",
@@ -242200,6 +243386,14 @@
             "$ref": "#/components/schemas/DependentIntegrationConnectionIdentifier"
           },
           "default": []
+        },
+        "environment_variables": {
+          "title": "Environment Variables",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/DependentEnvironmentVariableIdentifier"
+          },
+          "default": []
         }
       },
       "description": "Dependencies that use an auth connection",
@@ -242242,6 +243436,14 @@
           "type": "array",
           "items": {
             "$ref": "#/components/schemas/DependentIntegrationConnectionIdentifier"
+          },
+          "default": []
+        },
+        "environment_variables": {
+          "title": "Environment Variables",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/DependentEnvironmentVariableIdentifier"
           },
           "default": []
         }
@@ -242623,6 +243825,14 @@
           "type": "array",
           "items": {
             "$ref": "#/components/schemas/DependentIntegrationConnectionIdentifier"
+          },
+          "default": []
+        },
+        "environment_variables": {
+          "title": "Environment Variables",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/DependentEnvironmentVariableIdentifier"
           },
           "default": []
         }
@@ -243827,6 +245037,14 @@
             "$ref": "#/components/schemas/DependentIntegrationConnectionIdentifier"
           },
           "default": []
+        },
+        "environment_variables": {
+          "title": "Environment Variables",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/DependentEnvironmentVariableIdentifier"
+          },
+          "default": []
         }
       },
       "description": "Dependencies that use an auth connection",
@@ -244338,6 +245556,14 @@
           "type": "array",
           "items": {
             "$ref": "#/components/schemas/DependentIntegrationConnectionIdentifier"
+          },
+          "default": []
+        },
+        "environment_variables": {
+          "title": "Environment Variables",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/DependentEnvironmentVariableIdentifier"
           },
           "default": []
         }
@@ -246414,6 +247640,14 @@
             "$ref": "#/components/schemas/DependentIntegrationConnectionIdentifier"
           },
           "default": []
+        },
+        "environment_variables": {
+          "title": "Environment Variables",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/DependentEnvironmentVariableIdentifier"
+          },
+          "default": []
         }
       },
       "description": "Dependencies that use an auth connection",
@@ -246772,6 +248006,14 @@
           "type": "array",
           "items": {
             "$ref": "#/components/schemas/DependentIntegrationConnectionIdentifier"
+          },
+          "default": []
+        },
+        "environment_variables": {
+          "title": "Environment Variables",
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/DependentEnvironmentVariableIdentifier"
           },
           "default": []
         }

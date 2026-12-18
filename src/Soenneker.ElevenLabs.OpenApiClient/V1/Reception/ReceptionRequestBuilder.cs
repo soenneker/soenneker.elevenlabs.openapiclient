@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.AgentInfo;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Assets;
+using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Conversations;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.CustomerFacingAgents;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Holidays;
 using Soenneker.ElevenLabs.OpenApiClient.V1.Reception.KnowledgeSources;
@@ -36,6 +37,11 @@ namespace Soenneker.ElevenLabs.OpenApiClient.V1.Reception
         public global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Assets.AssetsRequestBuilder Assets
         {
             get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Assets.AssetsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The conversations property</summary>
+        public global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Conversations.ConversationsRequestBuilder Conversations
+        {
+            get => new global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.Conversations.ConversationsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The customerFacingAgents property</summary>
         public global::Soenneker.ElevenLabs.OpenApiClient.V1.Reception.CustomerFacingAgents.CustomerFacingAgentsRequestBuilder CustomerFacingAgents

@@ -9,7 +9,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class RealtimeConversationGroupsResponseModel : IAdditionalDataHolder, IParsable
+    public partial class ConversationGroupsResponseModel : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
@@ -30,12 +30,12 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>The conversation_groups property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupResponseModel>? ConversationGroups { get => _explicitNullValueConversationGroups; set { _explicitNullValueConversationGroups = value; AdditionalData?.Remove("conversation_groups"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("conversation_groups"); else _explicitNullProperties?.Remove("conversation_groups"); } }
-        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupResponseModel>? _explicitNullValueConversationGroups = default!;
+        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupResponseModel>? ConversationGroups { get => _explicitNullValueConversationGroups; set { _explicitNullValueConversationGroups = value; AdditionalData?.Remove("conversation_groups"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("conversation_groups"); else _explicitNullProperties?.Remove("conversation_groups"); } }
+        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupResponseModel>? _explicitNullValueConversationGroups = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupResponseModel> ConversationGroups { get => _explicitNullValueConversationGroups; set { _explicitNullValueConversationGroups = value; AdditionalData?.Remove("conversation_groups"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("conversation_groups"); else _explicitNullProperties?.Remove("conversation_groups"); } }
-        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupResponseModel> _explicitNullValueConversationGroups = default!;
+        public List<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupResponseModel> ConversationGroups { get => _explicitNullValueConversationGroups; set { _explicitNullValueConversationGroups = value; AdditionalData?.Remove("conversation_groups"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("conversation_groups"); else _explicitNullProperties?.Remove("conversation_groups"); } }
+        private List<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupResponseModel> _explicitNullValueConversationGroups = default!;
 #endif
         /// <summary>Whether more conversation groups are available beyond this page.</summary>
         public bool? HasMore { get => _explicitNullValueHasMore; set { _explicitNullValueHasMore = value; AdditionalData?.Remove("has_more"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("has_more"); else _explicitNullProperties?.Remove("has_more"); } }
@@ -51,9 +51,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         private string _explicitNullValueNextCursor = default!;
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupsResponseModel"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupsResponseModel"/> and sets the default values.
         /// </summary>
-        public RealtimeConversationGroupsResponseModel()
+        public ConversationGroupsResponseModel()
         {
             AdditionalData = new Dictionary<string, object>();
             HasMore = false;
@@ -61,12 +61,12 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupsResponseModel"/></returns>
+        /// <returns>A <see cref="global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupsResponseModel"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupsResponseModel CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupsResponseModel CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupsResponseModel(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupsResponseModel(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -76,7 +76,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "conversation_groups", n => { ConversationGroups = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupResponseModel>(global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupResponseModel.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "conversation_groups", n => { ConversationGroups = n.GetCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupResponseModel>(global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupResponseModel.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "has_more", n => { HasMore = n.GetBoolValue(); } },
                 { "next_cursor", n => { NextCursor = n.GetStringValue(); } },
             };
@@ -88,7 +88,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.RealtimeConversationGroupResponseModel>("conversation_groups", ConversationGroups);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.ElevenLabs.OpenApiClient.Models.ConversationGroupResponseModel>("conversation_groups", ConversationGroups);
             writer.WriteBoolValue("has_more", HasMore);
             writer.WriteStringValue("next_cursor", NextCursor);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

@@ -19,6 +19,8 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("accent") is null) { _explicitNullValueAccent = default!; _explicitNullProperties?.Remove("accent"); }
             else if (parseNode.GetChildNode("accent") is { } nullNodeAccent && nullNodeAccent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Accent = null;
+            if (parseNode.GetChildNode("add_blocked_reason") is null) { _explicitNullValueAddBlockedReason = default!; _explicitNullProperties?.Remove("add_blocked_reason"); }
+            else if (parseNode.GetChildNode("add_blocked_reason") is { } nullNodeAddBlockedReason && nullNodeAddBlockedReason.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AddBlockedReason = null;
             if (parseNode.GetChildNode("age") is null) { _explicitNullValueAge = default!; _explicitNullProperties?.Remove("age"); }
             else if (parseNode.GetChildNode("age") is { } nullNodeAge && nullNodeAge.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Age = null;
             if (parseNode.GetChildNode("category") is null) { _explicitNullValueCategory = default!; _explicitNullProperties?.Remove("category"); }
@@ -93,6 +95,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public string Accent { get => _explicitNullValueAccent; set { _explicitNullValueAccent = value; AdditionalData?.Remove("accent"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("accent"); else _explicitNullProperties?.Remove("accent"); } }
         private string _explicitNullValueAccent = default!;
 #endif
+        /// <summary>Set when a workspace setting stops the requesting workspace from adding this voice. Null does not guarantee that adding it succeeds. custom_rates_disabled_by_workspace: the voice has a custom rate and the workspace has turned off voices with custom rates.</summary>
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.LibraryVoiceResponseModelAddBlockedReasonAnyOf1? AddBlockedReason { get => _explicitNullValueAddBlockedReason; set { _explicitNullValueAddBlockedReason = value; AdditionalData?.Remove("add_blocked_reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("add_blocked_reason"); else _explicitNullProperties?.Remove("add_blocked_reason"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.LibraryVoiceResponseModelAddBlockedReasonAnyOf1? _explicitNullValueAddBlockedReason = default!;
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The age of the voice.</summary>
@@ -330,9 +335,10 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(32)
+            return new Dictionary<string, Action<IParseNode>>(33)
             {
                 { "accent", n => { Accent = n.GetStringValue(); } },
+                { "add_blocked_reason", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.LibraryVoiceResponseModelAddBlockedReasonAnyOf1>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAddBlockedReason = default; _explicitNullProperties?.Remove("add_blocked_reason"); AdditionalData["add_blocked_reason"] = unknown; } else { AddBlockedReason = parsed; AdditionalData.Remove("add_blocked_reason"); } } },
                 { "age", n => { Age = n.GetStringValue(); } },
                 { "category", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.LibraryVoiceResponseModelCategory>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueCategory = default; _explicitNullProperties?.Remove("category"); AdditionalData["category"] = unknown; } else { Category = parsed; AdditionalData.Remove("category"); } } },
                 { "cloned_by_count", n => { ClonedByCount = n.GetIntValue(); } },
@@ -374,6 +380,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("accent", Accent);
+            writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.LibraryVoiceResponseModelAddBlockedReasonAnyOf1>("add_blocked_reason", AddBlockedReason);
             writer.WriteStringValue("age", Age);
             writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.LibraryVoiceResponseModelCategory>("category", Category);
             writer.WriteIntValue("cloned_by_count", ClonedByCount);

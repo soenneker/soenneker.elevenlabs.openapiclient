@@ -103,7 +103,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public string Reference { get => _explicitNullValueReference; set { _explicitNullValueReference = value; AdditionalData?.Remove("reference"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reference"); else _explicitNullProperties?.Remove("reference"); } }
         private string _explicitNullValueReference = default!;
 #endif
-        /// <summary>`processing` while the media is being prepared and lipsynced, `completed` once the lipsynced video is ready, `rejected` when the source can&apos;t be lipsynced (too long, no audio, unreadable), or `failed`.</summary>
+        /// <summary>`preparing` while the media is fetched and prepared, `queued` while it waits for a lipsync worker, `processing` while it is lipsynced, `completed` once the lipsynced video is ready, `rejected` when the source can&apos;t be lipsynced (too long, no audio, unreadable), or `failed`.</summary>
         public global::Soenneker.ElevenLabs.OpenApiClient.Models.LipsyncResponseStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private global::Soenneker.ElevenLabs.OpenApiClient.Models.LipsyncResponseStatus? _explicitNullValueStatus = default!;
         /// <summary>
