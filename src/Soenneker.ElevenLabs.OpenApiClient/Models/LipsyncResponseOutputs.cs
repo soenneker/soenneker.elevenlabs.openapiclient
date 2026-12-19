@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.ElevenLabs.OpenApiClient.Models
 {
     /// <summary>
-    /// Signed output URLs; null unless `status` is `completed`.
+    /// Signed output URLs; `null` unless `status` is `completed`.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class LipsyncResponseOutputs : IAdditionalDataHolder, IParsable

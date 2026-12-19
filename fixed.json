@@ -21523,7 +21523,7 @@
       },
       "patch": {
         "summary": "Update Agent Issue",
-        "description": "Update an agent issue\u0027s title, comment, status, priority, and/or assignee. Requires viewer access to the issue\u0027s agent.",
+        "description": "Update an agent issue\u0027s title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue\u0027s agent.",
         "operationId": "UpdateAgentIssueRoute",
         "parameters": [
           {
@@ -22571,7 +22571,7 @@
       },
       "patch": {
         "summary": "Update Agent Issue (Deprecated)",
-        "description": "Update an agent issue\u0027s title, comment, status, priority, and/or assignee. Requires viewer access to the issue\u0027s agent.",
+        "description": "Update an agent issue\u0027s title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue\u0027s agent.",
         "operationId": "UpdateAgentConversationTicketRoute",
         "parameters": [
           {
@@ -84904,7 +84904,7 @@
               "null",
               "number"
             ],
-            "description": "Duration of the source video, in seconds; null until the video has been processed."
+            "description": "Duration of the source video, in seconds; \u0060null\u0060 until the video has been processed."
           },
           "outputs": {
             "$ref": "#/components/schemas/LipsyncResponseOutputs"
@@ -84924,7 +84924,7 @@
               "null",
               "string"
             ],
-            "description": "When the job completed or failed; null while it is in progress.",
+            "description": "When the job completed or failed; \u0060null\u0060 while it is in progress.",
             "format": "date-time"
           },
           "expires_at": {
@@ -84933,7 +84933,7 @@
               "null",
               "string"
             ],
-            "description": "When the job and its output are scheduled for deletion; null while it is in progress.",
+            "description": "When the job and its output are scheduled for deletion; from then on the job can no longer be fetched. \u0060null\u0060 while it is in progress.",
             "format": "date-time"
           }
         }
@@ -89186,6 +89186,18 @@
           },
           "priority": {
             "$ref": "#/components/schemas/PatchAgentIssueRequestModelPriority"
+          },
+          "labels": {
+            "title": "Labels",
+            "maxItems": 20,
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "If provided, replaces the agent issue\u0027s labels with this list. Pass an empty list to remove them all. Omit to leave unchanged. Each label is trimmed and must be 1 to 50 characters; duplicates are dropped."
           }
         }
       },
@@ -131952,7 +131964,7 @@
             "description": "Signed URL for the lipsynced video, in MP4. The link is valid for at least one hour after it is issued; re-read the job for a fresh one."
           }
         },
-        "description": "Signed output URLs; null unless \u0060status\u0060 is \u0060completed\u0060.",
+        "description": "Signed output URLs; \u0060null\u0060 unless \u0060status\u0060 is \u0060completed\u0060.",
         "x-client-original-nullable-union": {
           "anyOf": [
             {
@@ -131962,7 +131974,7 @@
               "type": "null"
             }
           ],
-          "description": "Signed output URLs; null unless \u0060status\u0060 is \u0060completed\u0060."
+          "description": "Signed output URLs; \u0060null\u0060 unless \u0060status\u0060 is \u0060completed\u0060."
         }
       },
       "LipsyncResponseError": {
@@ -131993,7 +132005,7 @@
             "description": "Whether resubmitting the same input could succeed. A value of false means the failure describes the input or the account, so an identical retry will fail the same way."
           }
         },
-        "description": "Why the job failed; null unless \u0060status\u0060 is \u0060failed\u0060 or \u0060rejected\u0060.",
+        "description": "Why the job failed; \u0060null\u0060 unless \u0060status\u0060 is \u0060failed\u0060 or \u0060rejected\u0060.",
         "x-client-original-nullable-union": {
           "anyOf": [
             {
@@ -132003,7 +132015,7 @@
               "type": "null"
             }
           ],
-          "description": "Why the job failed; null unless \u0060status\u0060 is \u0060failed\u0060 or \u0060rejected\u0060."
+          "description": "Why the job failed; \u0060null\u0060 unless \u0060status\u0060 is \u0060failed\u0060 or \u0060rejected\u0060."
         }
       },
       "ListAuthConnectionsResponseAuthConnectionsItem": {

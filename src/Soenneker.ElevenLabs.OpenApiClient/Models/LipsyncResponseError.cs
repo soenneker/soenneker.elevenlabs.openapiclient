@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.ElevenLabs.OpenApiClient.Models
 {
     /// <summary>
-    /// Why the job failed; null unless `status` is `failed` or `rejected`.
+    /// Why the job failed; `null` unless `status` is `failed` or `rejected`.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class LipsyncResponseError : IAdditionalDataHolder, IParsable
