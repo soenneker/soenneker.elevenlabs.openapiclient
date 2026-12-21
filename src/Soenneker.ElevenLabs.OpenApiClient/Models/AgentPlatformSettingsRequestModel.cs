@@ -83,9 +83,9 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         public global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentPlatformSettingsRequestModelAnalysisItems AnalysisItems { get => _explicitNullValueAnalysisItems; set { _explicitNullValueAnalysisItems = value; AdditionalData?.Remove("analysis_items"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("analysis_items"); else _explicitNullProperties?.Remove("analysis_items"); } }
         private global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentPlatformSettingsRequestModelAnalysisItems _explicitNullValueAnalysisItems = default!;
 #endif
-        /// <summary>The analysis_llm property</summary>
-        public global::Soenneker.ElevenLabs.OpenApiClient.Models.Llm? AnalysisLlm { get => _explicitNullValueAnalysisLlm; set { _explicitNullValueAnalysisLlm = value; AdditionalData?.Remove("analysis_llm"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("analysis_llm"); else _explicitNullProperties?.Remove("analysis_llm"); } }
-        private global::Soenneker.ElevenLabs.OpenApiClient.Models.Llm? _explicitNullValueAnalysisLlm = default!;
+        /// <summary>A model for post-call analysis. A model marked as deprecated is being retired: it can no longer be selected, and stays only where it is already in use.</summary>
+        public global::Soenneker.ElevenLabs.OpenApiClient.Models.AnalysisLlm? AnalysisLlm { get => _explicitNullValueAnalysisLlm; set { _explicitNullValueAnalysisLlm = value; AdditionalData?.Remove("analysis_llm"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("analysis_llm"); else _explicitNullProperties?.Remove("analysis_llm"); } }
+        private global::Soenneker.ElevenLabs.OpenApiClient.Models.AnalysisLlm? _explicitNullValueAnalysisLlm = default!;
         /// <summary>Whether the agent is archived</summary>
         public bool? Archived { get => _explicitNullValueArchived; set { _explicitNullValueArchived = value; AdditionalData?.Remove("archived"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("archived"); else _explicitNullProperties?.Remove("archived"); } }
         private bool? _explicitNullValueArchived = default!;
@@ -274,7 +274,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             {
                 { "alerting", n => { Alerting = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentPlatformSettingsRequestModelAlerting>(global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentPlatformSettingsRequestModelAlerting.CreateFromDiscriminatorValue); } },
                 { "analysis_items", n => { AnalysisItems = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentPlatformSettingsRequestModelAnalysisItems>(global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentPlatformSettingsRequestModelAnalysisItems.CreateFromDiscriminatorValue); } },
-                { "analysis_llm", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.Llm>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAnalysisLlm = default; _explicitNullProperties?.Remove("analysis_llm"); AdditionalData["analysis_llm"] = unknown; } else { AnalysisLlm = parsed; AdditionalData.Remove("analysis_llm"); } } },
+                { "analysis_llm", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AnalysisLlm>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAnalysisLlm = default; _explicitNullProperties?.Remove("analysis_llm"); AdditionalData["analysis_llm"] = unknown; } else { AnalysisLlm = parsed; AdditionalData.Remove("analysis_llm"); } } },
                 { "archived", n => { Archived = n.GetBoolValue(); } },
                 { "auth", n => { Auth = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AuthSettings>(global::Soenneker.ElevenLabs.OpenApiClient.Models.AuthSettings.CreateFromDiscriminatorValue); } },
                 { "auto_translate_transcript_to_app_language", n => { AutoTranslateTranscriptToAppLanguage = n.GetBoolValue(); } },
@@ -304,7 +304,7 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentPlatformSettingsRequestModelAlerting>("alerting", Alerting);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AgentPlatformSettingsRequestModelAnalysisItems>("analysis_items", AnalysisItems);
-            writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.Llm>("analysis_llm", AnalysisLlm);
+            writer.WriteEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AnalysisLlm>("analysis_llm", AnalysisLlm);
             writer.WriteBoolValue("archived", Archived);
             writer.WriteObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.AuthSettings>("auth", Auth);
             writer.WriteBoolValue("auto_translate_transcript_to_app_language", AutoTranslateTranscriptToAppLanguage);

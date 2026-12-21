@@ -53834,7 +53834,7 @@
             "$ref": "#/components/schemas/AgentTrustContext"
           },
           "analysis_llm": {
-            "$ref": "#/components/schemas/Llm"
+            "$ref": "#/components/schemas/AnalysisLlm"
           },
           "topic_discovery": {
             "$ref": "#/components/schemas/AgentPlatformSettingsRequestModelTopicDiscovery"
@@ -53922,7 +53922,7 @@
             "$ref": "#/components/schemas/AgentTrustContext"
           },
           "analysis_llm": {
-            "$ref": "#/components/schemas/Llm"
+            "$ref": "#/components/schemas/AnalysisLlm"
           },
           "topic_discovery": {
             "$ref": "#/components/schemas/AgentPlatformSettingsResponseModelTopicDiscovery"
@@ -56003,6 +56003,192 @@
             "title": "Has More",
             "type": "boolean"
           }
+        }
+      },
+      "AnalysisLlm": {
+        "title": "AnalysisLLM",
+        "enum": [
+          "gpt-5",
+          "gpt-5.1",
+          "gpt-5.2",
+          "gpt-5.4-mini",
+          "gpt-5.4-nano",
+          "gpt-5.6-terra",
+          "gpt-5.6-luna",
+          "gpt-6-luna",
+          "gpt-6.1-terra",
+          "gpt-5-mini",
+          "gpt-5-nano",
+          "gemini-2.5-flash-lite",
+          "gemini-2.5-flash",
+          "gemini-3-pro-preview",
+          "gemini-3-flash-preview",
+          "gemini-3.1-pro-preview",
+          "gemini-3.1-flash-lite-preview",
+          "gemini-3.1-flash-lite",
+          "gemini-3.5-flash",
+          "gemini-3.6-flash",
+          "gemini-3.7-flash",
+          "gemini-3.8-flash",
+          "claude-sonnet-4-5",
+          "claude-sonnet-4-6",
+          "claude-sonnet-5-5",
+          "claude-haiku-5-5",
+          "deepseek-v41-flash"
+        ],
+        "type": "string",
+        "description": "A model for post-call analysis. A model marked as deprecated is being retired: it can no longer be selected, and stays only where it is already in use.",
+        "x-fern-enum": {
+          "claude-sonnet-4-5": {
+            "description": "Deprecated: Being retired. It can no longer be selected, and stays only where already in use.",
+            "deprecated": true
+          },
+          "gemini-2.5-flash-lite": {
+            "description": "Deprecated: Being retired. It can no longer be selected, and stays only where already in use.",
+            "deprecated": true
+          },
+          "gemini-3-pro-preview": {
+            "description": "Deprecated: Being retired. It can no longer be selected, and stays only where already in use.",
+            "deprecated": true
+          },
+          "gemini-3.1-flash-lite-preview": {
+            "description": "Deprecated: Being retired. It can no longer be selected, and stays only where already in use.",
+            "deprecated": true
+          },
+          "gemini-3.6-flash": {
+            "description": "Deprecated: Being retired. It can no longer be selected, and stays only where already in use.",
+            "deprecated": true
+          },
+          "gemini-3.7-flash": {
+            "description": "Deprecated: Being retired. It can no longer be selected, and stays only where already in use.",
+            "deprecated": true
+          },
+          "gpt-5": {
+            "description": "Deprecated: Being retired. It can no longer be selected, and stays only where already in use.",
+            "deprecated": true
+          },
+          "gpt-5-mini": {
+            "description": "Deprecated: Being retired. It can no longer be selected, and stays only where already in use.",
+            "deprecated": true
+          },
+          "gpt-5-nano": {
+            "description": "Deprecated: Being retired. It can no longer be selected, and stays only where already in use.",
+            "deprecated": true
+          }
+        },
+        "x-ms-enum": {
+          "name": "AnalysisLlm",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "gpt-5",
+              "name": "Gpt5"
+            },
+            {
+              "value": "gpt-5.1",
+              "name": "Gpt51"
+            },
+            {
+              "value": "gpt-5.2",
+              "name": "Gpt52"
+            },
+            {
+              "value": "gpt-5.4-mini",
+              "name": "Gpt54Mini"
+            },
+            {
+              "value": "gpt-5.4-nano",
+              "name": "Gpt54Nano"
+            },
+            {
+              "value": "gpt-5.6-terra",
+              "name": "Gpt56Terra"
+            },
+            {
+              "value": "gpt-5.6-luna",
+              "name": "Gpt56Luna"
+            },
+            {
+              "value": "gpt-6-luna",
+              "name": "Gpt6Luna"
+            },
+            {
+              "value": "gpt-6.1-terra",
+              "name": "Gpt61Terra"
+            },
+            {
+              "value": "gpt-5-mini",
+              "name": "Gpt5Mini"
+            },
+            {
+              "value": "gpt-5-nano",
+              "name": "Gpt5Nano"
+            },
+            {
+              "value": "gemini-2.5-flash-lite",
+              "name": "Gemini25FlashLite"
+            },
+            {
+              "value": "gemini-2.5-flash",
+              "name": "Gemini25Flash"
+            },
+            {
+              "value": "gemini-3-pro-preview",
+              "name": "Gemini3ProPreview"
+            },
+            {
+              "value": "gemini-3-flash-preview",
+              "name": "Gemini3FlashPreview"
+            },
+            {
+              "value": "gemini-3.1-pro-preview",
+              "name": "Gemini31ProPreview"
+            },
+            {
+              "value": "gemini-3.1-flash-lite-preview",
+              "name": "Gemini31FlashLitePreview"
+            },
+            {
+              "value": "gemini-3.1-flash-lite",
+              "name": "Gemini31FlashLite"
+            },
+            {
+              "value": "gemini-3.5-flash",
+              "name": "Gemini35Flash"
+            },
+            {
+              "value": "gemini-3.6-flash",
+              "name": "Gemini36Flash"
+            },
+            {
+              "value": "gemini-3.7-flash",
+              "name": "Gemini37Flash"
+            },
+            {
+              "value": "gemini-3.8-flash",
+              "name": "Gemini38Flash"
+            },
+            {
+              "value": "claude-sonnet-4-5",
+              "name": "ClaudeSonnet45"
+            },
+            {
+              "value": "claude-sonnet-4-6",
+              "name": "ClaudeSonnet46"
+            },
+            {
+              "value": "claude-sonnet-5-5",
+              "name": "ClaudeSonnet55"
+            },
+            {
+              "value": "claude-haiku-5-5",
+              "name": "ClaudeHaiku55"
+            },
+            {
+              "value": "deepseek-v41-flash",
+              "name": "DeepseekV41Flash"
+            }
+          ]
         }
       },
       "AnalysisProperty": {
@@ -66745,6 +66931,7 @@
           "variant",
           "source",
           "created_at_unix",
+          "created_by_user_id",
           "scheduled_time_unix",
           "updated_at_unix",
           "branch_id",
@@ -66790,6 +66977,11 @@
           "created_at_unix": {
             "title": "Created At Unix",
             "type": "integer"
+          },
+          "created_by_user_id": {
+            "title": "Created By User Id",
+            "type": "string",
+            "description": "The ID of the workspace member who created the campaign."
           },
           "scheduled_time_unix": {
             "title": "Scheduled Time Unix",
@@ -75550,7 +75742,7 @@
             "title": "Warnings",
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/VoicesNotPermittedWarning"
+              "$ref": "#/components/schemas/DubbingLanguageResponseWarningsItem"
             },
             "description": "Non-fatal conditions raised while dubbing this language, empty when there are none. Reflects the latest generation. Conditions raised while preparing the source are reported on the project instead."
           },
@@ -75834,7 +76026,7 @@
             "title": "Warnings",
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/VoicesNotPermittedWarning"
+              "$ref": "#/components/schemas/DubbingLanguageResponseWarningsItem"
             },
             "description": "Non-fatal conditions raised while preparing the source, empty when there are none. Reflects the latest preparation. Conditions raised while dubbing a particular language are reported on that language instead."
           },
@@ -83113,6 +83305,7 @@
           "gemini-4-argon",
           "gemini-4-hydrogen",
           "gemini-4-neon",
+          "gemini-helium",
           "claude-sonnet-4-5",
           "claude-opus-4-6",
           "claude-opus-4-7",
@@ -83376,6 +83569,10 @@
             {
               "value": "gemini-4-neon",
               "name": "Gemini4Neon"
+            },
+            {
+              "value": "gemini-helium",
+              "name": "GeminiHelium"
             },
             {
               "value": "claude-sonnet-4-5",
@@ -110992,33 +111189,6 @@
           }
         }
       },
-      "VoicesNotPermittedWarning": {
-        "title": "VoicesNotPermittedWarning",
-        "required": [
-          "type",
-          "speaker_ids",
-          "message"
-        ],
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/VoicesNotPermittedType"
-          },
-          "speaker_ids": {
-            "title": "Speaker Ids",
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Speakers whose voices were not permitted for cloning. The dub used a replacement voice for each of them; all other speakers are unaffected."
-          },
-          "message": {
-            "title": "Message",
-            "type": "string",
-            "description": "Human-readable description of the warning, for display. The wording may change at any time, so we recommend branching on \u0060type\u0060 instead."
-          }
-        }
-      },
       "WatermarkCheck": {
         "title": "WatermarkCheck",
         "required": [
@@ -118193,7 +118363,7 @@
       "AnalysisPropertyLlm": {
         "anyOf": [
           {
-            "$ref": "#/components/schemas/Llm"
+            "$ref": "#/components/schemas/AnalysisLlm"
           },
           {
             "type": "null"
@@ -119189,7 +119359,7 @@
             "$ref": "#/components/schemas/AgentTrustContext"
           },
           "analysis_llm": {
-            "$ref": "#/components/schemas/Llm"
+            "$ref": "#/components/schemas/AnalysisLlm"
           },
           "topic_discovery": {
             "$ref": "#/components/schemas/AgentPlatformSettingsRequestModelTopicDiscovery"
@@ -125124,7 +125294,8 @@
       "ConversationHistoryMetadataCommonModelWhatsapp": {
         "title": "WhatsAppConversationInfo",
         "required": [
-          "whatsapp_user_id"
+          "whatsapp_user_id",
+          "customer_phone_number"
         ],
         "type": [
           "object",
@@ -125163,6 +125334,15 @@
           },
           "opening_message": {
             "$ref": "#/components/schemas/WhatsAppConversationInfoOpeningMessage"
+          },
+          "customer_phone_number": {
+            "title": "Customer Phone Number",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The customer\u0027s phone number in E.164. Null when WhatsApp identifies them only by a business-scoped user ID (username), or when the conversation is redacted.",
+            "readOnly": true
           }
         },
         "x-client-original-nullable-union": {
@@ -128055,6 +128235,55 @@
           ],
           "description": "Why this language failed; null unless \u0060status\u0060 is \u0060failed\u0060, and also null for the few languages that failed before failure reporting was introduced. A code of \u0060project_failed\u0060 means the parent project failed, so read the project for the underlying cause."
         }
+      },
+      "DubbingLanguageResponseWarningsItem": {
+        "x-client-original-discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "lyrics_not_permitted": "#/components/schemas/LyricsNotPermittedWarning",
+            "voices_not_permitted": "#/components/schemas/VoicesNotPermittedWarning"
+          }
+        },
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "voices_not_permitted": "#/components/schemas/DubbingLanguageResponseWarningsItemVoicesNotPermittedWarning",
+            "lyrics_not_permitted": "#/components/schemas/DubbingLanguageResponseWarningsItemLyricsNotPermittedWarning"
+          }
+        },
+        "x-client-original-tagged-union": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/VoicesNotPermittedWarning"
+            },
+            {
+              "$ref": "#/components/schemas/LyricsNotPermittedWarning"
+            }
+          ],
+          "x-client-original-discriminator": {
+            "propertyName": "type",
+            "mapping": {
+              "lyrics_not_permitted": "#/components/schemas/LyricsNotPermittedWarning",
+              "voices_not_permitted": "#/components/schemas/VoicesNotPermittedWarning"
+            }
+          },
+          "discriminator": {
+            "propertyName": "type",
+            "mapping": {
+              "voices_not_permitted": "#/components/schemas/VoicesNotPermittedWarning",
+              "lyrics_not_permitted": "#/components/schemas/LyricsNotPermittedWarning"
+            }
+          }
+        },
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ]
       },
       "DubbingMetadataResponseMediaMetadata": {
         "title": "DubbingMediaMetadata",
@@ -135899,7 +136128,7 @@
       "PromptEvaluationCriteriaLlm": {
         "anyOf": [
           {
-            "$ref": "#/components/schemas/Llm"
+            "$ref": "#/components/schemas/AnalysisLlm"
           },
           {
             "type": "null"
@@ -142606,7 +142835,7 @@
       "UserDataCollectionAnalysisItemInputLlm": {
         "anyOf": [
           {
-            "$ref": "#/components/schemas/Llm"
+            "$ref": "#/components/schemas/AnalysisLlm"
           },
           {
             "type": "null"
@@ -158522,7 +158751,7 @@
           "rejected"
         ],
         "type": "string",
-        "description": "\u0060preparing\u0060 while the media is fetched and prepared, \u0060queued\u0060 while it waits for a lipsync worker, \u0060processing\u0060 while it is lipsynced, \u0060completed\u0060 once the lipsynced video is ready, \u0060rejected\u0060 when the source can\u0027t be lipsynced (too long, no audio, unreadable), or \u0060failed\u0060.",
+        "description": "\u0060preparing\u0060 while the media is fetched and prepared, \u0060queued\u0060 while it waits for a lipsync worker, \u0060processing\u0060 while it is lipsynced, \u0060completed\u0060 once the lipsynced video is ready, \u0060rejected\u0060 when the source can\u0027t be lipsynced (too long, no audio, unreadable) or the workspace hasn\u0027t enough credits for it, or \u0060failed\u0060.",
         "x-ms-enum": {
           "name": "LipsyncResponseStatus",
           "modelAsString": false,
@@ -158550,6 +158779,25 @@
             {
               "value": "rejected",
               "name": "Rejected"
+            }
+          ]
+        }
+      },
+      "LyricsNotPermittedType": {
+        "title": "Type",
+        "enum": [
+          "lyrics_not_permitted"
+        ],
+        "type": "string",
+        "description": "Identifies this warning; branch on it to read the other fields.",
+        "x-client-original-const": "lyrics_not_permitted",
+        "x-ms-enum": {
+          "name": "LyricsNotPermittedType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "lyrics_not_permitted",
+              "name": "LyricsNotPermitted"
             }
           ]
         }
@@ -181921,6 +182169,74 @@
             "required": [
               "type"
             ]
+          }
+        ]
+      },
+      "DubbingLanguageResponseWarningsItemVoicesNotPermittedWarning": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/DubbingLanguageResponseWarningsItem"
+          },
+          {
+            "title": "VoicesNotPermittedWarning",
+            "required": [
+              "type",
+              "speaker_ids",
+              "message"
+            ],
+            "type": "object",
+            "properties": {
+              "type": {
+                "$ref": "#/components/schemas/VoicesNotPermittedType"
+              },
+              "speaker_ids": {
+                "title": "Speaker Ids",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Speakers whose voices were not permitted for cloning. The dub used a replacement voice for each of them; all other speakers are unaffected."
+              },
+              "message": {
+                "title": "Message",
+                "type": "string",
+                "description": "Human-readable description of the warning, for display. The wording may change at any time, so we recommend branching on \u0060type\u0060 instead."
+              }
+            }
+          }
+        ]
+      },
+      "DubbingLanguageResponseWarningsItemLyricsNotPermittedWarning": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/DubbingLanguageResponseWarningsItem"
+          },
+          {
+            "title": "LyricsNotPermittedWarning",
+            "required": [
+              "type",
+              "segment_ids",
+              "message"
+            ],
+            "type": "object",
+            "properties": {
+              "type": {
+                "$ref": "#/components/schemas/LyricsNotPermittedType"
+              },
+              "segment_ids": {
+                "title": "Segment Ids",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Segments whose lyrics matched licensed music. They were left untranslated."
+              },
+              "message": {
+                "title": "Message",
+                "type": "string",
+                "description": "Human-readable description of the warning, for display. The wording may change at any time, so we recommend branching on \u0060type\u0060 instead."
+              }
+            }
           }
         ]
       },
@@ -220451,6 +220767,33 @@
         }
       }
     },
+    "LyricsNotPermittedWarning": {
+      "title": "LyricsNotPermittedWarning",
+      "required": [
+        "type",
+        "segment_ids",
+        "message"
+      ],
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/components/schemas/LyricsNotPermittedType"
+        },
+        "segment_ids": {
+          "title": "Segment Ids",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Segments whose lyrics matched licensed music. They were left untranslated."
+        },
+        "message": {
+          "title": "Message",
+          "type": "string",
+          "description": "Human-readable description of the warning, for display. The wording may change at any time, so we recommend branching on \u0060type\u0060 instead."
+        }
+      }
+    },
     "McpApprovedToolDefinition": {
       "title": "MCPApprovedToolDefinition",
       "type": "object",
@@ -231913,6 +232256,33 @@
       },
       "description": "End the call when the agent detects a voicemail greeting instead of a human.\n\nThe agent can leave a spoken message before hanging up, run a saved tool\nafter the call ends, do both, or do neither."
     },
+    "VoicesNotPermittedWarning": {
+      "title": "VoicesNotPermittedWarning",
+      "required": [
+        "type",
+        "speaker_ids",
+        "message"
+      ],
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/components/schemas/VoicesNotPermittedType"
+        },
+        "speaker_ids": {
+          "title": "Speaker Ids",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Speakers whose voices were not permitted for cloning. The dub used a replacement voice for each of them; all other speakers are unaffected."
+        },
+        "message": {
+          "title": "Message",
+          "type": "string",
+          "description": "Human-readable description of the warning, for display. The wording may change at any time, so we recommend branching on \u0060type\u0060 instead."
+        }
+      }
+    },
     "WatermarkDetails": {
       "title": "WatermarkDetails",
       "type": "object",
@@ -232336,7 +232706,8 @@
     "WhatsAppConversationInfo": {
       "title": "WhatsAppConversationInfo",
       "required": [
-        "whatsapp_user_id"
+        "whatsapp_user_id",
+        "customer_phone_number"
       ],
       "type": "object",
       "properties": {
@@ -232372,6 +232743,15 @@
         },
         "opening_message": {
           "$ref": "#/components/schemas/WhatsAppConversationInfoOpeningMessage"
+        },
+        "customer_phone_number": {
+          "title": "Customer Phone Number",
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "The customer\u0027s phone number in E.164. Null when WhatsApp identifies them only by a business-scoped user ID (username), or when the conversation is redacted.",
+          "readOnly": true
         }
       }
     },
@@ -240572,6 +240952,30 @@
         ]
       }
     },
+    "DubbingProjectResponseWarningsItem": {
+      "oneOf": [
+        {
+          "$ref": "#/components/schemas/VoicesNotPermittedWarning"
+        },
+        {
+          "$ref": "#/components/schemas/LyricsNotPermittedWarning"
+        }
+      ],
+      "x-client-original-discriminator": {
+        "propertyName": "type",
+        "mapping": {
+          "lyrics_not_permitted": "#/components/schemas/LyricsNotPermittedWarning",
+          "voices_not_permitted": "#/components/schemas/VoicesNotPermittedWarning"
+        }
+      },
+      "discriminator": {
+        "propertyName": "type",
+        "mapping": {
+          "voices_not_permitted": "#/components/schemas/VoicesNotPermittedWarning",
+          "lyrics_not_permitted": "#/components/schemas/LyricsNotPermittedWarning"
+        }
+      }
+    },
     "DubbingResourceBackground": {
       "title": "DubbingMediaReference",
       "required": [
@@ -247677,7 +248081,7 @@
     "UserDataCollectionAnalysisItemOutputLlm": {
       "anyOf": [
         {
-          "$ref": "#/components/schemas/Llm"
+          "$ref": "#/components/schemas/AnalysisLlm"
         },
         {
           "type": "null"
@@ -247688,7 +248092,7 @@
     "UserEvaluationAnalysisItemLlm": {
       "anyOf": [
         {
-          "$ref": "#/components/schemas/Llm"
+          "$ref": "#/components/schemas/AnalysisLlm"
         },
         {
           "type": "null"

@@ -53,6 +53,14 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <summary>The call_result property</summary>
         public global::Soenneker.ElevenLabs.OpenApiClient.Models.CallResult? CallResult { get => _explicitNullValueCallResult; set { _explicitNullValueCallResult = value; AdditionalData?.Remove("call_result"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("call_result"); else _explicitNullProperties?.Remove("call_result"); } }
         private global::Soenneker.ElevenLabs.OpenApiClient.Models.CallResult? _explicitNullValueCallResult = default!;
+        /// <summary>The customer&apos;s phone number in E.164. Null when WhatsApp identifies them only by a business-scoped user ID (username), or when the conversation is redacted.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CustomerPhoneNumber { get; private set; }
+#nullable restore
+#else
+        public string CustomerPhoneNumber { get; private set; }
+#endif
         /// <summary>The direction property</summary>
         public global::Soenneker.ElevenLabs.OpenApiClient.Models.WhatsAppConversationInfoDirection? Direction { get => _explicitNullValueDirection; set { _explicitNullValueDirection = value; AdditionalData?.Remove("direction"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("direction"); else _explicitNullProperties?.Remove("direction"); } }
         private global::Soenneker.ElevenLabs.OpenApiClient.Models.WhatsAppConversationInfoDirection? _explicitNullValueDirection = default!;
@@ -121,11 +129,12 @@ namespace Soenneker.ElevenLabs.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "awaiting_first_user_message", n => { AwaitingFirstUserMessage = n.GetBoolValue(); } },
                 { "call_permission_request", n => { CallPermissionRequest = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.WhatsAppConversationInfoCallPermissionRequest>(global::Soenneker.ElevenLabs.OpenApiClient.Models.WhatsAppConversationInfoCallPermissionRequest.CreateFromDiscriminatorValue); } },
                 { "call_result", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.CallResult>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueCallResult = default; _explicitNullProperties?.Remove("call_result"); AdditionalData["call_result"] = unknown; } else { CallResult = parsed; AdditionalData.Remove("call_result"); } } },
+                { "customer_phone_number", n => { CustomerPhoneNumber = n.GetStringValue(); } },
                 { "direction", n => { var parsed = n.GetEnumValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.WhatsAppConversationInfoDirection>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueDirection = default; _explicitNullProperties?.Remove("direction"); AdditionalData["direction"] = unknown; } else { Direction = parsed; AdditionalData.Remove("direction"); } } },
                 { "opening_message", n => { OpeningMessage = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.WhatsAppConversationInfoOpeningMessage>(global::Soenneker.ElevenLabs.OpenApiClient.Models.WhatsAppConversationInfoOpeningMessage.CreateFromDiscriminatorValue); } },
                 { "recipient", n => { Recipient = n.GetObjectValue<global::Soenneker.ElevenLabs.OpenApiClient.Models.WhatsAppConversationInfoRecipient>(global::Soenneker.ElevenLabs.OpenApiClient.Models.WhatsAppConversationInfoRecipient.CreateFromDiscriminatorValue); } },
